@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>输入框组件参考</title>
+    <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
+    <style>
+      :root {
+        --input-height-sm: 24px;
+        --input-height-md: 32px;
+        --input-height-lg: 40px;
+        --input-padding-inline-sm: 7px;
+        --input-padding-inline-md: 11px;
+        --input-padding-inline-lg: 15px;
+        --input-radius: var(--border-radius-regular);
+        --input-affix-gap: var(--spacing-1);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: var(--spacing-8);
+        background: var(--color-layout-bg-neutral-gray);
+        color: var(--color-text-neutral-gray50);
+        font-family: var(--font-family-primary);
+      }
+
+      .demo-page {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-6);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .demo-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        padding: var(--spacing-6);
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-large);
+        background: var(--color-container-bg-neutral-bright);
+        box-shadow: var(--shadow-small-bottom);
+      }
+
+      .demo-title {
+        margin: 0;
+        font-size: var(--font-size-heading-4);
+        line-height: var(--font-height-tight);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .demo-note {
+        margin: 0;
+        color: var(--color-text-neutral-gray30);
+        font-size: var(--font-size-small);
+        line-height: var(--font-height-regular);
+      }
+
+      .demo-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+      }
+
+      .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: var(--spacing-4);
+      }
+
+      .demo-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-1);
+      }
+
+      .demo-meta {
+        color: var(--color-text-neutral-gray30);
+        font-size: var(--font-size-small);
+      }
+
+      /* ═══════════════════════ 输入框本体 ═══════════════════════ */
+
+      .xft-input {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--input-affix-gap);
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--input-radius);
+        background: var(--color-container-bg-neutral-bright);
+        outline: none;
+        transition:
+          border-color var(--motion-fast) var(--ease-standard),
+          box-shadow var(--motion-fast) var(--ease-standard);
+      }
+
+      .xft-input:focus-within {
+        border-color: var(--color-border-accent-regular);
+        box-shadow: 0 0 0 2px var(--color-bg-accent-light);
+      }
+
+      .xft-input:hover {
+        border-color: var(--color-border-accent-regular-hover);
+      }
+
+      .xft-input.is-error {
+        border-color: var(--color-border-error-regular);
+      }
+
+      .xft-input.is-error:focus-within {
+        box-shadow: 0 0 0 2px var(--color-bg-error-light);
+      }
+
+      .xft-input[disabled],
+      .xft-input.is-disabled {
+        background: var(--color-container-bg-neutral-gray);
+        cursor: not-allowed;
+      }
+
+      .xft-input[disabled] input,
+      .xft-input.is-disabled input {
+        color: var(--color-text-neutral-gray20);
+        cursor: not-allowed;
+      }
+
+      .xft-input-core {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--color-text-neutral-gray50);
+        font-family: var(--font-family-primary);
+        outline: none;
+      }
+
+      .xft-input-core::placeholder {
+        color: var(--color-text-neutral-gray10);
+      }
+
+      .xft-input-sm {
+        height: var(--input-height-sm);
+        padding: 0 var(--input-padding-inline-sm);
+      }
+
+      .xft-input-sm .xft-input-core {
+        font-size: var(--font-size-small);
+        line-height: var(--input-height-sm);
+      }
+
+      .xft-input-md {
+        height: var(--input-height-md);
+        padding: 0 var(--input-padding-inline-md);
+      }
+
+      .xft-input-md .xft-input-core {
+        font-size: var(--font-size-regular);
+        line-height: var(--input-height-md);
+      }
+
+      .xft-input-lg {
+        height: var(--input-height-lg);
+        padding: 0 var(--input-padding-inline-lg);
+      }
+
+      .xft-input-lg .xft-input-core {
+        font-size: var(--font-size-large);
+        line-height: var(--input-height-lg);
+      }
+
+      .xft-input-affix {
+        display: inline-flex;
+        align-items: center;
+        color: var(--color-text-neutral-gray30);
+        font-size: var(--font-size-regular);
+        flex-shrink: 0;
+      }
+
+      .xft-input-clear {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--color-text-neutral-gray20);
+        color: var(--color-container-bg-neutral-bright);
+        font-size: 10px;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="demo-page">
+
+      <section class="demo-card">
+        <h1 class="demo-title">基础形态</h1>
+        <p class="demo-note">标准输入框高度 32px，左右内边距 11px，字号 14px。边框色 15% 黑，placeholder 25% 黑。</p>
+        <div class="demo-stage">
+          <span class="xft-input xft-input-md" style="width:240px;">
+            <input class="xft-input-core" type="text" placeholder="请输入内容" />
+          </span>
+        </div>
+      </section>
+
+      <section class="demo-card">
+        <h2 class="demo-title">尺寸档位</h2>
+        <p class="demo-note">小号 24px / 中号 32px / 大号 40px，高度、内边距、字号同步变化。</p>
+        <div class="demo-stage">
+          <div class="demo-stack">
+            <span class="xft-input xft-input-sm" style="width:240px;">
+              <input class="xft-input-core" type="text" placeholder="小号 24px / 12px 字号" />
+            </span>
+            <span class="demo-meta">小号：24px 高度 / 7px 左右内边距 / 12px 字号</span>
+          </div>
+          <div class="demo-stack">
+            <span class="xft-input xft-input-md" style="width:240px;">
+              <input class="xft-input-core" type="text" placeholder="中号 32px / 14px 字号" />
+            </span>
+            <span class="demo-meta">中号：32px 高度 / 11px 左右内边距 / 14px 字号</span>
+          </div>
+          <div class="demo-stack">
+            <span class="xft-input xft-input-lg" style="width:240px;">
+              <input class="xft-input-core" type="text" placeholder="大号 40px / 16px 字号" />
+            </span>
+            <span class="demo-meta">大号：40px 高度 / 15px 左右内边距 / 16px 字号</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-card">
+        <h2 class="demo-title">状态</h2>
+        <p class="demo-note">默认、hover（边框蓝）、focus（蓝色边框 + 2px 蓝阴影）、error（红色边框）、disabled（灰色背景）。</p>
+        <div class="demo-stage">
+          <div class="demo-row">
+            <div class="demo-stack">
+              <span class="xft-input xft-input-md" style="width:200px;">
+                <input class="xft-input-core" type="text" value="默认态" />
+              </span>
+              <span class="demo-meta">默认</span>
+            </div>
+            <div class="demo-stack">
+              <span class="xft-input xft-input-md" style="width:200px;border-color:var(--color-border-accent-regular-hover);">
+                <input class="xft-input-core" type="text" value="hover 态" />
+              </span>
+              <span class="demo-meta">hover</span>
+            </div>
+          </div>
+          <div class="demo-row">
+            <div class="demo-stack">
+              <span class="xft-input xft-input-md" style="width:200px;border-color:var(--color-border-accent-regular);box-shadow:0 0 0 2px var(--color-bg-accent-light);">
+                <input class="xft-input-core" type="text" value="focus 态" />
+              </span>
+              <span class="demo-meta">focus</span>
+            </div>
+            <div class="demo-stack">
+              <span class="xft-input xft-input-md is-error" style="width:200px;">
+                <input class="xft-input-core" type="text" value="错误内容" />
+              </span>
+              <span class="demo-meta" style="color:var(--color-text-error-regular);">error</span>
+            </div>
+            <div class="demo-stack">
+              <span class="xft-input xft-input-md is-disabled" style="width:200px;">
+                <input class="xft-input-core" type="text" value="禁用态" disabled />
+              </span>
+              <span class="demo-meta">disabled</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-card">
+        <h2 class="demo-title">高频变体</h2>
+        <p class="demo-note">带前缀/后缀装饰、带清除按钮、搜索框是最高频变体。</p>
+        <div class="demo-stage">
+          <span class="xft-input xft-input-md" style="width:280px;">
+            <span class="xft-input-affix">https://</span>
+            <input class="xft-input-core" type="text" placeholder="域名" />
+          </span>
+          <span class="xft-input xft-input-md" style="width:280px;">
+            <input class="xft-input-core" type="text" placeholder="可清除内容" value="点击右侧清除" />
+            <button class="xft-input-clear" type="button" aria-label="清除">&times;</button>
+          </span>
+          <span class="xft-input xft-input-md" style="width:280px;">
+            <span class="xft-input-affix" style="font-size:16px;">&#x1F50D;</span>
+            <input class="xft-input-core" type="text" placeholder="搜索关键词" />
+          </span>
+        </div>
+      </section>
+
+    </main>
+  </body>
+</html>

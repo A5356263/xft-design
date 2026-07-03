@@ -1,132 +1,294 @@
 ---
 name: xft-design
-version: "9.0"
-description: Convert enterprise B-end requirements into constrained page, region, overlay, shell, runtime, and icon assignments from fixed local assets.
-triggers:
-  - B端页面
-  - 后台页面
-  - 表格页
-  - 详情页
-  - 表单页
-  - 弹窗
-  - 管理后台
+version: "11.0"
+description: 基于页面组织规则、区域职责规则、稳定资产块与设计系统，直接生成企业 B 端 HTML 高保真原型。
 ---
 
-# XFT Design Skill
+# XFT 设计技能
 
-## Positioning
+## 定位
 
-This skill is a constrained prototype generator for enterprise B-end pages.
+本技能用于生成企业 B 端页面的高保真 HTML 原型。
 
-It is not:
-- a free-form HTML generator
-- a visual invention engine
-- a custom JS authoring workflow
-- a system that lets AI invent spacing, size, class names, or runtime behavior
+本技能同时支持：
 
-It works like this:
+- 单区域生成
+- 整页生成
 
-`Requirement -> Intent Tags -> Page Decomposition -> Retrieval -> Schema -> Template Assignment -> HTML Assembly Plan`
+但主线优先以整页组装为目标。
 
-For maintenance and asset-boundary rules, see [ARCHITECTURE.md](./ARCHITECTURE.md).
+本技能不是：
 
-## Inputs
+- 模板检索系统
+- 模板分配系统
+- slot 填充系统
+- schema 编译主线
+- React 组件装配器
+- 运行时组件库集成器
 
-The skill reads:
-- requirement text
-- optional structured `page_spec.md`
-- fixed local resources from:
-  - `design-systems/`
-  - `templates/`
-  - `assets/shells/`
-  - `assets/runtime/`
-  - `assets/icons/`
-  - `data/retrieval/*.csv`
+本技能也不是让 AI 从零发明控件的自由生成器。
 
-## Stable Flow
+更准确地说：
 
-1. Read requirement text.
-2. Read optional `page_spec.md`.
-3. Parse stable intent tags.
-4. Decompose the requirement into one or more page nodes.
-5. Retrieve page, region, overlay, shell, runtime, and icon candidates from CSV registries.
-6. Compile a minimal schema.
-7. Assign fixed local templates.
-8. Assemble preview HTML from registered assets only.
+> 系统先提供稳定的页面壳、区域块、设计系统和轻交互契约，AI 再根据需求选择、组合、改写这些预制资产，输出页面原型。
 
-## Retrieval Order
+这里的“改写”必须理解为：
 
-Always resolve assets in this order:
+> AI 先读取页面组织规则、区域职责规则和布局硬规则，再以稳定资产块为可信底座进行精准改写。
 
-1. `page-routes.csv`
-2. page template from `template-registry.csv`
-3. `region-routes.csv`
-4. `overlay-routes.csv`
-5. `shell-registry.csv`
-6. `runtime-registry.csv`
-7. `icon-registry.csv`
+不是：
 
-## What AI May Do
+- 先匹配最像的块再机械套用
+- 先命中模板再填空
+- 先找相似结构再局部替换文案
 
-AI may:
-- understand requirement intent
-- derive stable tags and signals
-- choose page decomposition from registered rules
-- retrieve registered page, region, overlay, shell, runtime, and icon assets
-- fill registered copy and slot content
-- hide or show registered regions based on signals
+## 工作流
 
-## What AI Must Not Do
+### Step 0
 
-AI must not:
-- invent new page structure outside registered templates
-- invent spacing, size, layout scales, or utility classes
-- rewrite template CSS structure or class naming systems
-- inject new JS behavior when a registered runtime should be used
-- create page-specific interaction code ad hoc
-- bypass registered slots from `data/retrieval/rewrite-slots.csv`
+读取 `SYSTEM.md` 与用户需求，先判断页面主任务与生成范围。
 
-## Runtime And Template Rules
+### Step 1
 
-- Reuse registered runtime behavior first.
-- Use `runtime.basic` for supported interactions such as:
-  - collapse
-  - overlay open and close
-  - tabs
-  - anchor
-  - switch
-- Template HTML may declare only registered `data-*` interaction contracts.
-- If a requirement exceeds current runtime capability, do not improvise JS in the generated page.
+读取 `rules/page-types/` 下相关文件，确定页面类型。
 
-## Current Working Skeleton
+### Step 2
 
-- `pipeline/intent_parser.py`
-- `pipeline/page_decomposer.py`
-- `pipeline/retrieval_engine.py`
-- `pipeline/schema_compiler.py`
-- `pipeline/template_registry.py`
-- `pipeline/html_assembler.py`
-- `scripts/vnext_run.py`
+读取 `rules/page-structure/page-organization.md`，确定页面组织方式。
 
-## Current Registry Inputs
+### Step 3
 
-- `data/retrieval/intent-tags.csv`
-- `data/retrieval/page-routes.csv`
-- `data/retrieval/region-routes.csv`
-- `data/retrieval/overlay-routes.csv`
-- `data/retrieval/template-registry.csv`
-- `data/retrieval/rewrite-slots.csv`
-- `data/retrieval/shell-registry.csv`
-- `data/retrieval/runtime-registry.csv`
-- `data/retrieval/icon-registry.csv`
+读取 `rules/page-structure/region-placement.md`，确定区域列表与区域职责。
 
-## Output Expectation
+### Step 4
 
-The skill should be able to output:
-- normalized intent tags
-- decomposed page list
-- retrieval context
-- schema skeleton
-- template assignment list
-- HTML assembly plan
-- previewable HTML pages from registered assets
+读取 `rules/page-structure/priority-rules.md`，处理区域优先级、冲突与回退。
+
+### Step 5
+
+读取 `rules/asset-boundaries/component-baselines.md`，确定哪些内容属于实现常量，必须继承稳定基线。
+
+### Step 6
+
+读取 `rules/asset-boundaries/reference-rewrite-boundaries.md`，确定哪些 `references` 内容允许改写，哪些默认冻结。
+
+### Step 7
+
+按页面涉及的模块读取 `rules/modules/` 下的相关文件。
+
+### Step 8
+
+读取 `references/` 下的相关资产：
+
+- `layouts/`
+- `chrome/`
+- `blocks/`
+- `overlays/`
+- `components/`
+
+这些文件是可信的预制资产，不是必须命中的模板。
+其中稳定默认实现优先继承 `references/`，结构取舍仍由 `rules/` 决定。
+
+### Step 9
+
+读取 `design-systems/`，应用 token、间距、排版、尺寸与视觉边界。
+
+### Step 10
+
+组合并改写页面 HTML。
+
+要求：
+
+- 优先组装整页
+- 单区域生成视为整页主线下的局部裁剪能力
+- 结构决策必须来自规则
+- 资产块只能作为稳定底座，不作为匹配目标
+- 控件实现必须继承稳定基线，不自由重写
+- 最终产物统一输出到项目根目录 `outout/`
+
+### Step 11
+
+仅接入 `runtime/basic-interactions.js` 已支持的轻交互。
+
+### Step 12
+
+读取 `checklists/` 下的相关清单，自检并修正：
+
+- `checklists/modules/`
+- `checklists/page/`
+- `checklists/demand/`
+
+### Step 13
+
+输出最终 HTML。
+
+## 输入
+
+本技能读取：
+
+- 用户需求
+- `design-systems/`
+- `SYSTEM.md`
+- `rules/`
+- `references/`
+- `runtime/`
+- `assets/`
+- `test-inputs/`（用于固定测试输入时）
+
+## 输出
+
+默认输出为：
+
+- 可预览的 HTML
+- 遵循 `design-systems/` 的样式
+- 仅使用 `runtime/basic-interactions.js` 支持的轻交互
+- 满足对应 `checklists/` 的结构、视觉与交互自检
+- 统一落到项目根目录 `outout/`
+
+## 资产边界
+
+### `design-systems/`
+
+负责：
+
+- 视觉 token
+- 间距尺度
+- 排版规则
+- 组件尺寸规则
+- 产品视觉语言
+
+不负责：
+
+- 页面结构组织
+- 区域职责判断
+- 布局组合决策
+
+### `rules/`
+
+负责：
+
+- 页面类型判断
+- 页面组织与区域落位
+- 模块边界规则
+- 资产改写护栏
+
+不负责：
+
+- 视觉样式实现
+- 参考代码存档
+- 轻交互实现
+- 大部分稳定默认实现说明
+
+补充边界：
+
+- 若某条信息主要用于避免 AI 写漂，而不是避免 AI 判断错，应优先沉到 `references/`
+
+### `references/`
+
+负责：
+
+- 稳定的框架级界面块
+- 内容区布局骨架资源
+- 稳定的区域资产块
+- 稳定的弹层参考
+- 本地组件参考资料
+
+这些文件的长期定位是：
+
+> AI 允许拿来组合和改写的预制块资产。
+
+同时它也承担一部分稳定默认实现职责，例如：
+
+- menu / topbar / page-tabs 这类固定落位框架块
+- 内容区默认区域顺序与组合骨架
+- 区域默认骨架
+- 稳定的字段排布写法
+- 已验证过的动作区落位
+- 不需要每次重新推理的结构默认值
+- 已支持轻交互的默认接法
+
+不是：
+
+- 硬匹配模板
+- 必须命中的块
+- 机械填空入口
+
+### `runtime/`
+
+负责：
+
+- 预览级轻交互胶水
+- 稳定的 `data-*` 行为契约
+
+### `assets/`
+
+负责：
+
+- 图标
+- 最外层 shell 外框资源
+
+### `test-inputs/`
+
+负责：
+
+- 固定 Skill 测试输入
+- 保持测试口径一致
+
+它是测试辅助层，不是核心知识资产层。
+
+## 目录约束
+
+当前技能目录只保留以下结构：
+
+- `SYSTEM.md`
+- `design-systems/`
+- `assets/icons/`
+- `assets/shells/`
+- `checklists/`
+- `runtime/`
+- `references/`
+- `rules/`
+- `test-inputs/`
+
+以下旧结构已废弃，不允许重新引入：
+
+- 检索注册表
+- 模板分配主线
+- schema 编译
+- slot 改写系统
+- `foundation.css` 这类额外样式抽象层
+- 额外的双入口说明文件
+
+## 必读顺序
+
+1. `SYSTEM.md`
+2. `rules/page-types/` 下相关文件
+3. `rules/page-structure/page-organization.md`
+4. `rules/page-structure/region-placement.md`
+5. `rules/page-structure/priority-rules.md`
+6. `rules/asset-boundaries/component-baselines.md`
+7. `rules/asset-boundaries/reference-rewrite-boundaries.md`
+8. `rules/modules/` 下相关文件
+9. `references/` 下相关文件
+10. `checklists/` 下相关文件
+
+## 不可违反的约束
+
+- 不要重新引入模板检索与模板分发逻辑
+- 不要把参考块当成必须命中的模板
+- 不要把稳定资产块当成匹配目标
+- 不要创建类似 `foundation.css` 的第二层样式抽象
+- 不要在 `runtime/` 之外发明新的交互系统
+- 不要为了“更聪明”不断叠加中间机制
+- 不要让不同目录共同承担同一类决策职责
+- 稳定性来自硬规则、稳定资产块和设计系统，不来自模板匹配
+
+## 自检要求
+
+- 页面组织方式必须匹配主任务
+- 每个区域必须只有清晰职责
+- 布局决策必须来自显式规则
+- token 必须来自 `design-systems/`
+- 视觉节奏不得偏离 `design-systems/`
+- 交互能力不得超出 `runtime/`
+- 最终输出必须通过对应 checklist

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>表格组件参考</title>
+    <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
+    <style>
+      :root {
+        --table-row-height-compact: 40px;
+        --table-row-height-default: 48px;
+        --table-row-height-relaxed: 56px;
+        --table-cell-padding-inline: var(--spacing-4);
+        --table-cell-padding-block-compact: var(--spacing-2);
+        --table-cell-padding-block-default: var(--spacing-3);
+        --table-cell-padding-block-relaxed: var(--spacing-4);
+        --table-action-gap: var(--spacing-3);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: var(--spacing-8);
+        background: var(--color-layout-bg-neutral-gray);
+        color: var(--color-text-neutral-gray50);
+        font-family: var(--font-family-primary);
+      }
+
+      .table-demo-page {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-6);
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      .table-demo-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        padding: var(--spacing-6);
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-large);
+        background: var(--color-container-bg-neutral-bright);
+        box-shadow: var(--shadow-small-bottom);
+      }
+
+      .table-demo-title {
+        margin: 0;
+        font-size: var(--font-size-heading-4);
+        line-height: var(--font-height-tight);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .table-demo-note {
+        margin: 0;
+        color: var(--color-text-neutral-gray30);
+        font-size: var(--font-size-small);
+        line-height: var(--font-height-regular);
+      }
+
+      .table-demo-stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+      }
+
+      .xft-table-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-4);
+        flex-wrap: wrap;
+      }
+
+      .xft-table-toolbar-title {
+        margin: 0;
+        font-size: var(--font-size-regular);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .xft-table-toolbar-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--spacing-3);
+      }
+
+      .xft-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 14px;
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-regular);
+        background: var(--color-container-bg-neutral-bright);
+        color: var(--color-text-neutral-gray40);
+        font-size: var(--font-size-regular);
+        font-weight: var(--font-weight-regular);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .xft-btn-primary {
+        border-color: var(--color-border-accent-regular);
+        background: var(--color-bg-accent-regular);
+        color: var(--color-text-neutral-inverse50);
+      }
+
+      .xft-table-wrap {
+        overflow: hidden;
+        border: 1px solid var(--color-divider-neutral);
+        border-radius: var(--border-radius-large);
+        background: var(--color-container-bg-neutral-bright);
+      }
+
+      .xft-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: var(--font-size-regular);
+      }
+
+      .xft-table thead th {
+        height: var(--table-row-height-default);
+        padding: 0 var(--table-cell-padding-inline);
+        border-bottom: 1px solid var(--color-divider-neutral);
+        background: var(--color-container-bg-neutral-lightgray);
+        color: var(--color-text-neutral-gray40);
+        font-weight: var(--font-weight-bold);
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      .xft-table tbody td {
+        height: var(--table-row-height-default);
+        padding: 0 var(--table-cell-padding-inline);
+        border-bottom: 1px solid var(--color-divider-neutral);
+        color: var(--color-text-neutral-gray50);
+        vertical-align: middle;
+      }
+
+      .xft-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .xft-table-compact thead th,
+      .xft-table-compact tbody td {
+        height: var(--table-row-height-compact);
+      }
+
+      .xft-table-default thead th,
+      .xft-table-default tbody td {
+        height: var(--table-row-height-default);
+      }
+
+      .xft-table-relaxed thead th,
+      .xft-table-relaxed tbody td {
+        height: var(--table-row-height-relaxed);
+      }
+
+      .xft-table-cell {
+        display: flex;
+        align-items: center;
+        min-height: inherit;
+        padding-block: var(--table-cell-padding-block-default);
+      }
+
+      .xft-table-compact .xft-table-cell {
+        padding-block: var(--table-cell-padding-block-compact);
+      }
+
+      .xft-table-relaxed .xft-table-cell {
+        padding-block: var(--table-cell-padding-block-relaxed);
+      }
+
+      .xft-table-check-col {
+        width: 48px;
+      }
+
+      .xft-checkbox {
+        width: 16px;
+        height: 16px;
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-small);
+        background: var(--color-container-bg-neutral-bright);
+      }
+
+      .xft-checkbox.is-checked {
+        border-color: var(--color-border-accent-regular);
+        background: var(--color-bg-accent-regular);
+      }
+
+      .xft-table-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 64px;
+        height: 24px;
+        padding: 0 var(--spacing-2);
+        border-radius: var(--border-radius-small);
+        font-size: var(--font-size-small);
+        line-height: 1;
+      }
+
+      .xft-table-status-success {
+        background: var(--color-bg-success-light);
+        color: var(--color-text-success-regular);
+      }
+
+      .xft-table-status-warning {
+        background: var(--color-bg-warning-light);
+        color: var(--color-text-warning-regular);
+      }
+
+      .xft-table-status-error {
+        background: var(--color-bg-error-light);
+        color: var(--color-text-error-regular);
+      }
+
+      .xft-table-actions {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--table-action-gap);
+      }
+
+      .xft-table-link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--color-text-accent-regular);
+        font-size: var(--font-size-regular);
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .xft-table-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-2);
+        padding: var(--spacing-8) var(--spacing-6);
+        border: 1px dashed var(--color-divider-neutral);
+        border-radius: var(--border-radius-large);
+        color: var(--color-text-neutral-gray30);
+        text-align: center;
+      }
+
+      .xft-table-empty-title {
+        margin: 0;
+        color: var(--color-text-neutral-gray50);
+        font-size: var(--font-size-heading-5);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .xft-table-empty-note {
+        margin: 0;
+        font-size: var(--font-size-regular);
+      }
+
+      .xft-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-4);
+        margin-top: var(--spacing-4);
+      }
+
+      .xft-pagination-total {
+        color: var(--color-text-neutral-gray30);
+        font-size: var(--font-size-small);
+      }
+
+      .xft-pagination-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-1);
+      }
+
+      .xft-page-btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 var(--spacing-2);
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-regular);
+        background: var(--color-container-bg-neutral-bright);
+        color: var(--color-text-neutral-gray40);
+        font-size: var(--font-size-small);
+        cursor: pointer;
+      }
+
+      .xft-page-btn.is-active {
+        border-color: var(--color-border-accent-regular);
+        background: var(--color-bg-accent-regular);
+        color: var(--color-text-neutral-inverse50);
+      }
+
+      @media (max-width: 900px) {
+        .xft-pagination,
+        .xft-table-toolbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="table-demo-page">
+      <section class="table-demo-card">
+        <h1 class="table-demo-title">基础形态</h1>
+        <p class="table-demo-note">这一组用于表达工具栏、表头、表体、操作列和分页之间的标准层级关系。</p>
+        <div class="table-demo-stack">
+          <div class="xft-table-toolbar">
+            <h2 class="xft-table-toolbar-title">成员列表</h2>
+            <div class="xft-table-toolbar-actions">
+              <button class="xft-btn" type="button">导出</button>
+              <button class="xft-btn xft-btn-primary" type="button">新增成员</button>
+            </div>
+          </div>
+          <div class="xft-table-wrap">
+            <table class="xft-table xft-table-default">
+              <thead>
+                <tr>
+                  <th class="xft-table-check-col"><div class="xft-table-cell"><span class="xft-checkbox is-checked"></span></div></th>
+                  <th><div class="xft-table-cell">姓名</div></th>
+                  <th><div class="xft-table-cell">手机号</div></th>
+                  <th><div class="xft-table-cell">部门</div></th>
+                  <th><div class="xft-table-cell">角色</div></th>
+                  <th><div class="xft-table-cell">状态</div></th>
+                  <th><div class="xft-table-cell">操作</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="xft-table-check-col"><div class="xft-table-cell"><span class="xft-checkbox"></span></div></td>
+                  <td><div class="xft-table-cell">王琳</div></td>
+                  <td><div class="xft-table-cell">138****1024</div></td>
+                  <td><div class="xft-table-cell">华东运营</div></td>
+                  <td><div class="xft-table-cell">运营主管</div></td>
+                  <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-success">已启用</span></div></td>
+                  <td>
+                    <div class="xft-table-cell">
+                      <div class="xft-table-actions">
+                        <span class="xft-table-link">查看</span>
+                        <span class="xft-table-link">编辑</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="xft-table-check-col"><div class="xft-table-cell"><span class="xft-checkbox"></span></div></td>
+                  <td><div class="xft-table-cell">赵敏</div></td>
+                  <td><div class="xft-table-cell">139****3388</div></td>
+                  <td><div class="xft-table-cell">品牌中心</div></td>
+                  <td><div class="xft-table-cell">设计经理</div></td>
+                  <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-warning">待确认</span></div></td>
+                  <td>
+                    <div class="xft-table-cell">
+                      <div class="xft-table-actions">
+                        <span class="xft-table-link">查看</span>
+                        <span class="xft-table-link">编辑</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="xft-pagination">
+            <span class="xft-pagination-total">共 135 条</span>
+            <div class="xft-pagination-actions">
+              <button class="xft-page-btn" type="button">上一页</button>
+              <button class="xft-page-btn is-active" type="button">1</button>
+              <button class="xft-page-btn" type="button">2</button>
+              <button class="xft-page-btn" type="button">3</button>
+              <button class="xft-page-btn" type="button">下一页</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-demo-card">
+        <h2 class="table-demo-title">密度档位</h2>
+        <p class="table-demo-note">这一组用于表达紧凑、标准、宽松三种行高与单元格纵向节奏差异。</p>
+        <div class="table-demo-stack">
+          <div>
+            <p class="table-demo-note">紧凑：40px 行高 / 8px 单元格上下内边距</p>
+            <div class="xft-table-wrap">
+              <table class="xft-table xft-table-compact">
+                <thead>
+                  <tr>
+                    <th><div class="xft-table-cell">成员</div></th>
+                    <th><div class="xft-table-cell">角色</div></th>
+                    <th><div class="xft-table-cell">状态</div></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="xft-table-cell">周浩</div></td>
+                    <td><div class="xft-table-cell">开发工程师</div></td>
+                    <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-success">正常</span></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="table-demo-note">标准：48px 行高 / 12px 单元格上下内边距</p>
+            <div class="xft-table-wrap">
+              <table class="xft-table xft-table-default">
+                <thead>
+                  <tr>
+                    <th><div class="xft-table-cell">成员</div></th>
+                    <th><div class="xft-table-cell">角色</div></th>
+                    <th><div class="xft-table-cell">状态</div></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="xft-table-cell">周浩</div></td>
+                    <td><div class="xft-table-cell">开发工程师</div></td>
+                    <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-success">正常</span></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="table-demo-note">宽松：56px 行高 / 16px 单元格上下内边距</p>
+            <div class="xft-table-wrap">
+              <table class="xft-table xft-table-relaxed">
+                <thead>
+                  <tr>
+                    <th><div class="xft-table-cell">成员</div></th>
+                    <th><div class="xft-table-cell">角色</div></th>
+                    <th><div class="xft-table-cell">状态</div></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="xft-table-cell">周浩</div></td>
+                    <td><div class="xft-table-cell">开发工程师</div></td>
+                    <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-success">正常</span></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-demo-card">
+        <h2 class="table-demo-title">空状态</h2>
+        <p class="table-demo-note">空状态应独立于表格主体，不要伪装成空白表格。</p>
+        <div class="xft-table-empty">
+          <h3 class="xft-table-empty-title">暂无数据</h3>
+          <p class="xft-table-empty-note">当前筛选条件下没有可展示的记录。</p>
+        </div>
+      </section>
+      <section class="table-demo-card">
+        <h2 class="table-demo-title">高频变体</h2>
+        <p class="table-demo-note">批量操作栏 + 多选态是最常见的管理后台表格形态。选中行后工具栏出现批量操作按钮。</p>
+        <div class="table-demo-stack">
+          <div class="xft-table-toolbar">
+            <div style="display:flex;align-items:center;gap:var(--spacing-3);">
+              <span class="xft-table-toolbar-title" style="font-size:var(--font-size-small);color:var(--color-text-neutral-gray30);">已选 2 项</span>
+              <button class="xft-btn" type="button">批量删除</button>
+              <button class="xft-btn" type="button">批量导出</button>
+            </div>
+            <div class="xft-table-toolbar-actions">
+              <button class="xft-btn xft-btn-primary" type="button">新增</button>
+            </div>
+          </div>
+          <div class="xft-table-wrap">
+            <table class="xft-table xft-table-default">
+              <thead>
+                <tr>
+                  <th class="xft-table-check-col"><div class="xft-table-cell"><span class="xft-checkbox is-checked"></span></div></th>
+                  <th><div class="xft-table-cell">名称</div></th>
+                  <th><div class="xft-table-cell">状态</div></th>
+                  <th><div class="xft-table-cell">操作</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:var(--color-bg-accent-subtle);">
+                  <td class="xft-table-check-col"><div class="xft-table-cell"><span class="xft-checkbox is-checked"></span></div></td>
+                  <td><div class="xft-table-cell">项目 Alpha</div></td>
+                  <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-success">正常</span></div></td>
+                  <td><div class="xft-table-cell"><div class="xft-table-actions"><span class="xft-table-link">编辑</span></div></div></td>
+                </tr>
+                <tr style="background:var(--color-bg-accent-subtle);">
+                  <td class="xft-table-check-col"><div class="xft-table-cell"><span class="xft-checkbox is-checked"></span></div></td>
+                  <td><div class="xft-table-cell">项目 Beta</div></td>
+                  <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-warning">待确认</span></div></td>
+                  <td><div class="xft-table-cell"><div class="xft-table-actions"><span class="xft-table-link">编辑</span></div></div></td>
+                </tr>
+                <tr>
+                  <td class="xft-table-check-col"><div class="xft-table-cell"><span class="xft-checkbox"></span></div></td>
+                  <td><div class="xft-table-cell">项目 Gamma</div></td>
+                  <td><div class="xft-table-cell"><span class="xft-table-status xft-table-status-success">正常</span></div></td>
+                  <td><div class="xft-table-cell"><div class="xft-table-actions"><span class="xft-table-link">编辑</span></div></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </body>
+</html>

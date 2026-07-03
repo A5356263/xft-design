@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>抽屉组件参考</title>
+    <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
+    <style>
+      :root {
+        --drawer-width-small: 378px;
+        --drawer-width-default: 500px;
+        --drawer-width-large: 736px;
+        --drawer-header-padding-y: var(--spacing-4);
+        --drawer-header-padding-x: var(--spacing-6);
+        --drawer-body-padding: var(--spacing-6);
+        --drawer-footer-padding-y: 10px;
+        --drawer-footer-padding-x: var(--spacing-4);
+        --drawer-footer-gap: var(--spacing-2);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: var(--spacing-8);
+        background: var(--color-layout-bg-neutral-gray);
+        color: var(--color-text-neutral-gray50);
+        font-family: var(--font-family-primary);
+      }
+
+      .demo-page {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-6);
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      .demo-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        padding: var(--spacing-6);
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-large);
+        background: var(--color-container-bg-neutral-bright);
+        box-shadow: var(--shadow-small-bottom);
+      }
+
+      .demo-title {
+        margin: 0;
+        font-size: var(--font-size-heading-4);
+        line-height: var(--font-height-tight);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .demo-note {
+        margin: 0;
+        color: var(--color-text-neutral-gray30);
+        font-size: var(--font-size-small);
+        line-height: var(--font-height-regular);
+      }
+
+      .demo-stage {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+        padding: var(--spacing-6);
+        background: rgba(19, 34, 64, 0.3);
+        border-radius: var(--border-radius-large);
+        min-height: 320px;
+      }
+
+      .demo-stage-stack {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-6);
+      }
+
+      /* ═══════════════════════ 抽屉本体 ═══════════════════════ */
+
+      .xft-drawer {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 280px;
+        background: var(--color-container-bg-neutral-bright);
+        box-shadow: var(--shadow-large-left);
+      }
+
+      .xft-drawer-small   { width: var(--drawer-width-small); }
+      .xft-drawer-default { width: var(--drawer-width-default); }
+      .xft-drawer-large   { width: var(--drawer-width-large); }
+
+      .xft-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-2);
+        padding: var(--drawer-header-padding-y) var(--drawer-header-padding-x);
+        border-bottom: 1px solid var(--color-divider-neutral);
+        flex-shrink: 0;
+      }
+
+      .xft-drawer-title {
+        margin: 0;
+        font-size: var(--font-size-heading-5);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--font-height-tight);
+      }
+
+      .xft-drawer-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--color-text-neutral-gray30);
+        font-size: var(--font-size-large);
+        line-height: 1;
+        cursor: pointer;
+        border-radius: var(--border-radius-small);
+        flex-shrink: 0;
+      }
+
+      .xft-drawer-close:hover {
+        background: var(--color-container-bg-neutral-gray);
+        color: var(--color-text-neutral-gray40);
+      }
+
+      .xft-drawer-body {
+        padding: var(--drawer-body-padding);
+        font-size: var(--font-size-regular);
+        line-height: var(--font-height-regular);
+        color: var(--color-text-neutral-gray40);
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .xft-drawer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--drawer-footer-gap);
+        padding: var(--drawer-footer-padding-y) var(--drawer-footer-padding-x);
+        border-top: 1px solid var(--color-divider-neutral);
+        flex-shrink: 0;
+      }
+
+      .xft-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 14px;
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-regular);
+        background: var(--color-container-bg-neutral-bright);
+        color: var(--color-text-neutral-gray40);
+        font-size: var(--font-size-regular);
+        font-weight: var(--font-weight-regular);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .xft-btn-primary {
+        border-color: var(--color-border-accent-regular);
+        background: var(--color-bg-accent-regular);
+        color: var(--color-text-neutral-inverse50);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="demo-page">
+
+      <section class="demo-card">
+        <h1 class="demo-title">基础形态（默认宽度 500px）</h1>
+        <p class="demo-note">从右侧滑入。结构与弹窗一致：标题栏 + 正文区 + 底部动作栏。关闭按钮在标题栏右侧。高度占满视口。</p>
+        <div class="demo-stage">
+          <div class="xft-drawer xft-drawer-default">
+            <div class="xft-drawer-header">
+              <h2 class="xft-drawer-title">查看详情</h2>
+              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
+            </div>
+            <div class="xft-drawer-body">
+              <p>这里是抽屉主体内容区域。可以承载详情信息、多字段表单或复杂配置。</p>
+              <p>与弹窗相比，抽屉更适合较大体量内容，保留右侧空间感。</p>
+            </div>
+            <div class="xft-drawer-footer">
+              <button class="xft-btn" type="button">取消</button>
+              <button class="xft-btn xft-btn-primary" type="button">保存</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-card">
+        <h2 class="demo-title">尺寸档位</h2>
+        <p class="demo-note">小号 378px / 默认 500px / 大号 736px。根据内容复杂度选择，不应无边界扩张。</p>
+        <div class="demo-stage demo-stage-stack">
+          <div class="xft-drawer xft-drawer-small">
+            <div class="xft-drawer-header">
+              <h2 class="xft-drawer-title">小号 378px</h2>
+              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
+            </div>
+            <div class="xft-drawer-body">
+              <p>适合简单信息确认或单个字段编辑。</p>
+            </div>
+            <div class="xft-drawer-footer">
+              <button class="xft-btn" type="button">取消</button>
+              <button class="xft-btn xft-btn-primary" type="button">确定</button>
+            </div>
+          </div>
+          <div class="xft-drawer xft-drawer-large">
+            <div class="xft-drawer-header">
+              <h2 class="xft-drawer-title">大号 736px</h2>
+              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
+            </div>
+            <div class="xft-drawer-body">
+              <p>适合多字段表单、复杂配置面板或需要更多横向空间的场景。</p>
+            </div>
+            <div class="xft-drawer-footer">
+              <button class="xft-btn" type="button">取消</button>
+              <button class="xft-btn xft-btn-primary" type="button">提交</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-card">
+        <h2 class="demo-title">状态</h2>
+        <p class="demo-note">详情查看态（只读内容）与表单承载态（可编辑控件）。两者的头尾结构不变，仅正文区内容类型不同。</p>
+        <div class="demo-stage demo-stage-stack">
+          <div class="xft-drawer xft-drawer-default">
+            <div class="xft-drawer-header">
+              <h2 class="xft-drawer-title">详情查看（只读）</h2>
+              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
+            </div>
+            <div class="xft-drawer-body">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div><span style="color:var(--color-text-neutral-gray30);">姓名：</span>王琳</div>
+                <div><span style="color:var(--color-text-neutral-gray30);">部门：</span>华东运营</div>
+                <div><span style="color:var(--color-text-neutral-gray30);">角色：</span>运营主管</div>
+              </div>
+            </div>
+            <div class="xft-drawer-footer">
+              <button class="xft-btn" type="button">关闭</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-card">
+        <h2 class="demo-title">高频变体</h2>
+        <p class="demo-note">表单承载型抽屉：嵌入表单字段，footer 含提交/取消按钮。是抽屉最高频使用场景。</p>
+        <div class="demo-stage">
+          <div class="xft-drawer xft-drawer-default">
+            <div class="xft-drawer-header">
+              <h2 class="xft-drawer-title">编辑成员</h2>
+              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
+            </div>
+            <div class="xft-drawer-body">
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <label style="font-size:14px;color:var(--color-text-neutral-gray40);">姓名</label>
+                  <input type="text" value="王琳" style="height:32px;padding:0 11px;border:1px solid var(--color-border-neutral);border-radius:6px;font-size:14px;outline:none;width:100%;box-sizing:border-box;" />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <label style="font-size:14px;color:var(--color-text-neutral-gray40);">手机号</label>
+                  <input type="text" value="138****1024" style="height:32px;padding:0 11px;border:1px solid var(--color-border-neutral);border-radius:6px;font-size:14px;outline:none;width:100%;box-sizing:border-box;" />
+                </div>
+              </div>
+            </div>
+            <div class="xft-drawer-footer">
+              <button class="xft-btn" type="button">取消</button>
+              <button class="xft-btn xft-btn-primary" type="button">保存</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </body>
+</html>
