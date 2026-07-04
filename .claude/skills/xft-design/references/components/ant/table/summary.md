@@ -19,6 +19,6 @@
 
 ## 4. 关联规则
 
-- 结果区组织受 `rules/modules/table-toolbar.md` 和页面结构规则约束。
+- 结果区组织受 `rules/modules/action-bar.md` 和页面结构规则约束。
 - 分页、筛选、工具栏与表格的关系应由页面结构决定，不在表格摘要层重写。
 - 真实默认实现以 `component.html` 为准。
