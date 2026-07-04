@@ -80,6 +80,7 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 
 读取 `references/` 下的相关资产：
 
+- `shells/`
 - `layouts/`
 - `chrome/`
 - `blocks/`
@@ -187,6 +188,7 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 
 负责：
 
+- 稳定的最外层页面壳
 - 稳定的框架级界面块
 - 内容区布局骨架资源
 - 稳定的区域资产块
@@ -225,7 +227,10 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 负责：
 
 - 图标
-- 最外层 shell 外框资源
+- 图片
+- Logo
+- 插画
+- 其他仅引用、不参与结构推理与改写的原始静态资源
 
 ### `test-inputs/`
 
@@ -243,7 +248,6 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 - `SYSTEM.md`
 - `design-systems/`
 - `assets/icons/`
-- `assets/shells/`
 - `checklists/`
 - `runtime/`
 - `references/`
@@ -269,8 +273,11 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 6. `rules/asset-boundaries/component-baselines.md`
 7. `rules/asset-boundaries/reference-rewrite-boundaries.md`
 8. `rules/modules/` 下相关文件
-9. `references/` 下相关文件
-10. `checklists/` 下相关文件
+9. `references/shells/` 下相关文件
+10. `references/chrome/` 下相关文件
+11. `references/layouts/` 下相关文件
+12. `references/blocks/`、`references/overlays/`、`references/components/` 下相关文件
+13. `checklists/` 下相关文件
 
 ## 不可违反的约束
 

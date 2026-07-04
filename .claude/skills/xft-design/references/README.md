@@ -32,8 +32,28 @@
 
 ## 目录职责
 
+- `shells/`：最外层页面壳与整页宿主结构
 - `layouts/`：内容区布局骨架资源
 - `chrome/`：框架级界面块，如侧边菜单、顶部导航、页签栏
 - `blocks/`：区域级 HTML 参考块
 - `overlays/`：弹窗与结果态示例
 - `components/`：本地组件实现基线与参考资料
+
+## shells 边界
+
+`references/shells/` 负责：
+
+- 最外层页面宿主结构
+- shell 内主要区域槽位
+- 页面整体滚动与宿主关系
+- chrome、content、overlay 的装配位置
+
+`references/shells/` 不负责：
+
+- topbar 具体实现
+- sidebar 具体实现
+- page-tabs 具体实现
+- 主内容区业务结构
+- 单个业务模块实现
+
+shell 中的框架块应继续由 `references/chrome/` 提供。

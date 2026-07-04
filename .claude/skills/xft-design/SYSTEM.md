@@ -24,12 +24,13 @@
 ## 系统原则
 
 - `references/` 承接稳定默认实现，包括结构、样式、轻交互和已验证的适配机制。
-- `assets/shells/` 只承接最外层页面壳，不承接 menu、topbar、page-tabs 这类框架块本体。
+- `references/shells/` 承接最外层页面壳，只负责整页宿主结构，不承接 menu、topbar、page-tabs 这类框架块本体。
 - `rules/` 只承接判断边界、职责边界与改写护栏。
 - `checklists/` 独立承接生成完成后的最终验收。
 - `design-systems/` 承接 token、视觉语言和控件档位。
 - `runtime/` 只承接已支持的轻交互契约。
 - `references/layouts/` 只承接内容区布局骨架，不承接壳层布局与完整整页实例。
+- `assets/` 只承接图标、图片、Logo、插画等原始静态资源，不承接需要 AI 理解、组合和改写的结构实现。
 
 ## 组件层底线
 
@@ -58,7 +59,12 @@
 
 - 页面结构先判断，再选模块，再改写资产。
 - 默认优先继承稳定资产，不主动重写稳定实现常量。
-- 整页外壳优先继承 `assets/shells/`，框架级界面块优先继承 `references/chrome/`。
+- `references/shells/` 负责最外层页面宿主。
+- `references/chrome/` 负责框架级界面块。
+- `references/layouts/` 负责主内容区骨架。
+- `references/blocks/` 负责业务区域块。
+- `references/components/` 负责控件基线。
+- 整页外壳优先继承 `references/shells/`，框架级界面块优先继承 `references/chrome/`。
 - 所有页面产物统一输出到项目根目录的 `outout/`。
 - 若需求与参考资产冲突，优先保留页面职责和模块边界，对资产做最小改动。
 
