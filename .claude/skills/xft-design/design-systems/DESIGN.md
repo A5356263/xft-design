@@ -162,8 +162,8 @@ Skill 内默认尺寸基线由 `references/components/`、`references/chrome/` �
 
 | 组件 | 默认宽度 |
 |------|---------|
-| Modal | 520px（宽屏 720px） |
-| Drawer | 372px |
+| Modal | 默认 740px（高频轻任务 480px；高信息量任务 1060px / 1200px） |
+| Drawer | 默认 740px（高频轻任务 480px；高信息量任务 1060px / 1200px） |
 | Notification | 384px |
 | Tooltip / Popover | 最大 250px |
 

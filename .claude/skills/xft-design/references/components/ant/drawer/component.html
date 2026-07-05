@@ -3,22 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>抽屉组件参考</title>
+    <title>Drawer Component Reference</title>
     <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
     <style>
       :root {
-        --drawer-width-small: 378px;
-        --drawer-width-default: 500px;
-        --drawer-width-large: 736px;
-        --drawer-header-padding-y: var(--spacing-4);
-        --drawer-header-padding-x: var(--spacing-6);
-        --drawer-body-padding: var(--spacing-6);
-        --drawer-footer-padding-y: 10px;
-        --drawer-footer-padding-x: var(--spacing-4);
-        --drawer-footer-gap: var(--spacing-2);
+        --drawer-width-480: 480px;
+        --drawer-width-740: 740px;
+        --drawer-width-1060: 1060px;
+        --drawer-width-1200: 1200px;
+        --drawer-max-height: calc(100vh - 64px);
       }
 
-      * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
 
       body {
         margin: 0;
@@ -32,7 +30,7 @@
         display: flex;
         flex-direction: column;
         gap: var(--spacing-6);
-        max-width: 1160px;
+        max-width: 1280px;
         margin: 0 auto;
       }
 
@@ -61,43 +59,82 @@
         line-height: var(--font-height-regular);
       }
 
-      .demo-stage {
+      .demo-actions {
         display: flex;
-        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: var(--spacing-3);
+      }
+
+      .xft-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 88px;
+        height: 32px;
+        padding: 0 14px;
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-regular);
+        background: var(--color-container-bg-neutral-bright);
+        color: var(--color-text-neutral-gray40);
+        font-size: var(--font-size-regular);
+        font-weight: var(--font-weight-regular);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .xft-btn-primary {
+        border-color: var(--color-border-accent-regular);
+        background: var(--color-bg-accent-regular);
+        color: var(--color-text-neutral-inverse50);
+      }
+
+      .xft-drawer-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: stretch;
         justify-content: flex-end;
-        padding: var(--spacing-6);
-        background: rgba(19, 34, 64, 0.3);
-        border-radius: var(--border-radius-large);
-        min-height: 320px;
+        padding: 0;
+        background: rgba(19, 34, 64, 0.36);
+        z-index: 1000;
       }
 
-      .demo-stage-stack {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: var(--spacing-6);
+      .xft-drawer-overlay[hidden] {
+        display: none;
       }
-
-      /* ═══════════════════════ 抽屉本体 ═══════════════════════ */
 
       .xft-drawer {
         display: flex;
         flex-direction: column;
+        width: min(100%, var(--drawer-width-740));
         height: 100%;
-        min-height: 280px;
         background: var(--color-container-bg-neutral-bright);
         box-shadow: var(--shadow-large-left);
+        overflow: hidden;
       }
 
-      .xft-drawer-small   { width: var(--drawer-width-small); }
-      .xft-drawer-default { width: var(--drawer-width-default); }
-      .xft-drawer-large   { width: var(--drawer-width-large); }
+      .xft-drawer-480 {
+        width: min(100%, var(--drawer-width-480));
+      }
+
+      .xft-drawer-740 {
+        width: min(100%, var(--drawer-width-740));
+      }
+
+      .xft-drawer-1060 {
+        width: min(100%, var(--drawer-width-1060));
+      }
+
+      .xft-drawer-1200 {
+        width: min(100%, var(--drawer-width-1200));
+      }
 
       .xft-drawer-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--spacing-2);
-        padding: var(--drawer-header-padding-y) var(--drawer-header-padding-x);
+        gap: var(--spacing-3);
+        padding: var(--spacing-4) var(--spacing-5);
         border-bottom: 1px solid var(--color-divider-neutral);
         flex-shrink: 0;
       }
@@ -105,24 +142,25 @@
       .xft-drawer-title {
         margin: 0;
         font-size: var(--font-size-heading-5);
-        font-weight: var(--font-weight-bold);
         line-height: var(--font-height-tight);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-text-neutral-gray50);
       }
 
       .xft-drawer-close {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         padding: 0;
         border: 0;
+        border-radius: var(--border-radius-small);
         background: transparent;
         color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-large);
+        font-size: 18px;
         line-height: 1;
         cursor: pointer;
-        border-radius: var(--border-radius-small);
         flex-shrink: 0;
       }
 
@@ -132,156 +170,292 @@
       }
 
       .xft-drawer-body {
-        padding: var(--drawer-body-padding);
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: var(--spacing-5);
+        overflow-y: auto;
+        color: var(--color-text-neutral-gray40);
         font-size: var(--font-size-regular);
         line-height: var(--font-height-regular);
-        color: var(--color-text-neutral-gray40);
-        flex: 1;
-        overflow-y: auto;
+      }
+
+      .xft-drawer-body > :first-child {
+        margin-top: 0;
+      }
+
+      .xft-drawer-body > :last-child {
+        margin-bottom: 0;
       }
 
       .xft-drawer-footer {
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: var(--drawer-footer-gap);
-        padding: var(--drawer-footer-padding-y) var(--drawer-footer-padding-x);
+        gap: var(--spacing-2);
+        padding: 12px var(--spacing-5);
         border-top: 1px solid var(--color-divider-neutral);
         flex-shrink: 0;
       }
 
-      .xft-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      .xft-drawer-detail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-3);
+      }
+
+      .xft-drawer-detail-row {
+        display: flex;
+        gap: var(--spacing-2);
+      }
+
+      .xft-drawer-detail-label {
+        color: var(--color-text-neutral-gray30);
+      }
+
+      .xft-drawer-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spacing-4);
+      }
+
+      .xft-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .xft-field label {
+        font-size: var(--font-size-regular);
+        font-weight: var(--font-weight-regular);
+        color: var(--color-text-neutral-gray40);
+      }
+
+      .xft-field input,
+      .xft-field select {
+        width: 100%;
         height: 32px;
-        padding: 0 14px;
+        padding: 0 11px;
         border: 1px solid var(--color-border-neutral);
         border-radius: var(--border-radius-regular);
         background: var(--color-container-bg-neutral-bright);
-        color: var(--color-text-neutral-gray40);
-        font-size: var(--font-size-regular);
-        font-weight: var(--font-weight-regular);
-        cursor: pointer;
-        white-space: nowrap;
+        color: var(--color-text-neutral-gray50);
+        font: inherit;
       }
 
-      .xft-btn-primary {
-        border-color: var(--color-border-accent-regular);
-        background: var(--color-bg-accent-regular);
-        color: var(--color-text-neutral-inverse50);
+      .xft-field input::placeholder {
+        color: var(--color-text-neutral-gray20);
+      }
+
+      @media (max-width: 900px) {
+        .xft-drawer-form {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: var(--spacing-4);
+        }
+      }
+
+      @media (max-height: 560px) {
+        .xft-drawer-overlay {
+          align-items: flex-start;
+          padding-top: 16px;
+        }
+
+        .xft-drawer {
+          height: min(100%, var(--drawer-max-height));
+        }
       }
     </style>
   </head>
   <body>
     <main class="demo-page">
-
       <section class="demo-card">
-        <h1 class="demo-title">基础形态（默认宽度 500px）</h1>
-        <p class="demo-note">从右侧滑入。结构与弹窗一致：标题栏 + 正文区 + 底部动作栏。关闭按钮在标题栏右侧。高度占满视口。</p>
-        <div class="demo-stage">
-          <div class="xft-drawer xft-drawer-default">
-            <div class="xft-drawer-header">
-              <h2 class="xft-drawer-title">查看详情</h2>
-              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-drawer-body">
-              <p>这里是抽屉主体内容区域。可以承载详情信息、多字段表单或复杂配置。</p>
-              <p>与弹窗相比，抽屉更适合较大体量内容，保留右侧空间感。</p>
-            </div>
-            <div class="xft-drawer-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">保存</button>
-            </div>
-          </div>
+        <h1 class="demo-title">基础形态</h1>
+        <p class="demo-note">默认基线使用 740 宽度档位，抽屉从右侧贴边展开，保持 header、body、footer actions 三段结构，打开关闭交给 runtime overlay 契约。</p>
+        <div class="demo-actions">
+          <button class="xft-btn xft-btn-primary" type="button" data-overlay-open="drawer-demo-basic">打开基础抽屉</button>
         </div>
       </section>
 
       <section class="demo-card">
-        <h2 class="demo-title">尺寸档位</h2>
-        <p class="demo-note">小号 378px / 默认 500px / 大号 736px。根据内容复杂度选择，不应无边界扩张。</p>
-        <div class="demo-stage demo-stage-stack">
-          <div class="xft-drawer xft-drawer-small">
-            <div class="xft-drawer-header">
-              <h2 class="xft-drawer-title">小号 378px</h2>
-              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-drawer-body">
-              <p>适合简单信息确认或单个字段编辑。</p>
-            </div>
-            <div class="xft-drawer-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">确定</button>
-            </div>
-          </div>
-          <div class="xft-drawer xft-drawer-large">
-            <div class="xft-drawer-header">
-              <h2 class="xft-drawer-title">大号 736px</h2>
-              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-drawer-body">
-              <p>适合多字段表单、复杂配置面板或需要更多横向空间的场景。</p>
-            </div>
-            <div class="xft-drawer-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">提交</button>
-            </div>
-          </div>
+        <h2 class="demo-title">宽度档位</h2>
+        <p class="demo-note">740 是默认主档位，480 是高频轻任务档位；1060 / 1200 只在内容信息量确实增加时再使用。</p>
+        <div class="demo-actions">
+          <button class="xft-btn xft-btn-primary" type="button" data-overlay-open="drawer-demo-740">默认 740</button>
+          <button class="xft-btn" type="button" data-overlay-open="drawer-demo-480">高频 480</button>
+          <button class="xft-btn" type="button" data-overlay-open="drawer-demo-1060">1060</button>
+          <button class="xft-btn" type="button" data-overlay-open="drawer-demo-1200">1200</button>
         </div>
       </section>
 
       <section class="demo-card">
-        <h2 class="demo-title">状态</h2>
-        <p class="demo-note">详情查看态（只读内容）与表单承载态（可编辑控件）。两者的头尾结构不变，仅正文区内容类型不同。</p>
-        <div class="demo-stage demo-stage-stack">
-          <div class="xft-drawer xft-drawer-default">
-            <div class="xft-drawer-header">
-              <h2 class="xft-drawer-title">详情查看（只读）</h2>
-              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-drawer-body">
-              <div style="display:flex;flex-direction:column;gap:12px;">
-                <div><span style="color:var(--color-text-neutral-gray30);">姓名：</span>王琳</div>
-                <div><span style="color:var(--color-text-neutral-gray30);">部门：</span>华东运营</div>
-                <div><span style="color:var(--color-text-neutral-gray30);">角色：</span>运营主管</div>
-              </div>
-            </div>
-            <div class="xft-drawer-footer">
-              <button class="xft-btn" type="button">关闭</button>
-            </div>
-          </div>
+        <h2 class="demo-title">状态 / 内容承载</h2>
+        <p class="demo-note">详情查看适合承载更长的只读内容，结构不变，只变化 body 内容类型。</p>
+        <div class="demo-actions">
+          <button class="xft-btn" type="button" data-overlay-open="drawer-demo-detail">只读详情</button>
         </div>
       </section>
 
       <section class="demo-card">
         <h2 class="demo-title">高频变体</h2>
-        <p class="demo-note">表单承载型抽屉：嵌入表单字段，footer 含提交/取消按钮。是抽屉最高频使用场景。</p>
-        <div class="demo-stage">
-          <div class="xft-drawer xft-drawer-default">
-            <div class="xft-drawer-header">
-              <h2 class="xft-drawer-title">编辑成员</h2>
-              <button class="xft-drawer-close" type="button" aria-label="关闭">&times;</button>
+        <p class="demo-note">表单承载是抽屉高频场景，适合在保留页面上下文时完成更长的录入或配置任务。</p>
+        <div class="demo-actions">
+          <button class="xft-btn" type="button" data-overlay-open="drawer-demo-form">表单承载</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="xft-drawer-overlay" id="drawer-demo-basic" data-overlay aria-hidden="true" hidden>
+      <div class="xft-drawer xft-drawer-740">
+        <header class="xft-drawer-header">
+          <h2 class="xft-drawer-title">基础抽屉</h2>
+          <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-drawer-body">
+          <p>这里是默认抽屉正文，可承载详情、表单、配置项或较长说明内容。</p>
+        </div>
+        <footer class="xft-drawer-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">保存</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-drawer-overlay" id="drawer-demo-480" data-overlay aria-hidden="true" hidden>
+      <div class="xft-drawer xft-drawer-480">
+        <header class="xft-drawer-header">
+          <h2 class="xft-drawer-title">简单确认</h2>
+          <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-drawer-body">
+          <p>480 适合轻量确认、较短说明或少量配置项。</p>
+        </div>
+        <footer class="xft-drawer-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">确定</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-drawer-overlay" id="drawer-demo-740" data-overlay aria-hidden="true" hidden>
+      <div class="xft-drawer xft-drawer-740">
+        <header class="xft-drawer-header">
+          <h2 class="xft-drawer-title">默认 740</h2>
+          <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-drawer-body">
+          <p>740 适合标准后台配置、较完整表单与中等信息量任务。</p>
+        </div>
+        <footer class="xft-drawer-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">保存</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-drawer-overlay" id="drawer-demo-1060" data-overlay aria-hidden="true" hidden>
+      <div class="xft-drawer xft-drawer-1060">
+        <header class="xft-drawer-header">
+          <h2 class="xft-drawer-title">复杂配置</h2>
+          <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-drawer-body">
+          <p>1060 适合需要更丰富横向空间的配置、对比或复合信息查看场景。</p>
+        </div>
+        <footer class="xft-drawer-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">提交</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-drawer-overlay" id="drawer-demo-1200" data-overlay aria-hidden="true" hidden>
+      <div class="xft-drawer xft-drawer-1200">
+        <header class="xft-drawer-header">
+          <h2 class="xft-drawer-title">宽内容查看</h2>
+          <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-drawer-body">
+          <p>1200 只用于内容信息量明显增加时的查看或配置任务，不作为默认档位。</p>
+        </div>
+        <footer class="xft-drawer-footer">
+          <button class="xft-btn" type="button" data-overlay-close>关闭</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-drawer-overlay" id="drawer-demo-detail" data-overlay aria-hidden="true" hidden>
+      <div class="xft-drawer xft-drawer-740">
+        <header class="xft-drawer-header">
+          <h2 class="xft-drawer-title">成员详情</h2>
+          <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-drawer-body">
+          <div class="xft-drawer-detail">
+            <div class="xft-drawer-detail-row">
+              <span class="xft-drawer-detail-label">姓名：</span>
+              <span>王琳</span>
             </div>
-            <div class="xft-drawer-body">
-              <div style="display:flex;flex-direction:column;gap:16px;">
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:14px;color:var(--color-text-neutral-gray40);">姓名</label>
-                  <input type="text" value="王琳" style="height:32px;padding:0 11px;border:1px solid var(--color-border-neutral);border-radius:6px;font-size:14px;outline:none;width:100%;box-sizing:border-box;" />
-                </div>
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:14px;color:var(--color-text-neutral-gray40);">手机号</label>
-                  <input type="text" value="138****1024" style="height:32px;padding:0 11px;border:1px solid var(--color-border-neutral);border-radius:6px;font-size:14px;outline:none;width:100%;box-sizing:border-box;" />
-                </div>
-              </div>
+            <div class="xft-drawer-detail-row">
+              <span class="xft-drawer-detail-label">部门：</span>
+              <span>华东运营</span>
             </div>
-            <div class="xft-drawer-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">保存</button>
+            <div class="xft-drawer-detail-row">
+              <span class="xft-drawer-detail-label">角色：</span>
+              <span>运营主管</span>
+            </div>
+            <div class="xft-drawer-detail-row">
+              <span class="xft-drawer-detail-label">更新时间：</span>
+              <span>2026-07-05 16:20</span>
             </div>
           </div>
         </div>
-      </section>
+        <footer class="xft-drawer-footer">
+          <button class="xft-btn" type="button" data-overlay-close>关闭</button>
+        </footer>
+      </div>
+    </section>
 
-    </main>
+    <section class="xft-drawer-overlay" id="drawer-demo-form" data-overlay aria-hidden="true" hidden>
+      <div class="xft-drawer xft-drawer-740">
+        <header class="xft-drawer-header">
+          <h2 class="xft-drawer-title">编辑成员</h2>
+          <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-drawer-body">
+          <div class="xft-drawer-form">
+            <div class="xft-field">
+              <label for="drawer-name">姓名</label>
+              <input id="drawer-name" type="text" value="王琳" />
+            </div>
+            <div class="xft-field">
+              <label for="drawer-mobile">手机号</label>
+              <input id="drawer-mobile" type="text" value="138****1024" />
+            </div>
+            <div class="xft-field">
+              <label for="drawer-dept">部门</label>
+              <select id="drawer-dept">
+                <option>华东运营</option>
+              </select>
+            </div>
+            <div class="xft-field">
+              <label for="drawer-role">角色</label>
+              <select id="drawer-role">
+                <option>运营主管</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <footer class="xft-drawer-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">保存</button>
+        </footer>
+      </div>
+    </section>
+
+    <script src="../../../../runtime/basic-interactions.js"></script>
   </body>
 </html>
