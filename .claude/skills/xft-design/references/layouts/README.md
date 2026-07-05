@@ -1,13 +1,11 @@
 # Layout References
 
 本目录存放主内容区布局骨架资源。
-
 它用于帮助 AI 在已经完成页面类型判断后，稳定组织主内容区的区域顺序与区域组合。
 
 ## 1. 职责
 
 `references/layouts/` 负责：
-
 - 主内容区内部的区域组织骨架
 - 页面主线下的默认区域顺序
 - 可直接改写的极简 HTML 骨架
@@ -16,7 +14,6 @@
 ## 2. 不负责
 
 `references/layouts/` 不负责：
-
 - 最外层页面壳
 - topbar / sidebar / page-tabs 这类框架块
 - 单个业务块的具体实现
@@ -52,4 +49,5 @@
 - 若只是局部区域变化，优先改写 blocks，不新增 layout。
 - 若只是控件变化，优先继承 components，不新增 layout。
 - 不是每个 layout 区域都必须对应一个 block；若区域主体本身就是单一复杂组件，应直接映射到 component。
+- `modal-task.md` 只承接覆盖层内部任务内容骨架，不承接 Modal 通用实现与打开关闭。
 - 若 layout 与 rules 冲突，以 rules 为准。

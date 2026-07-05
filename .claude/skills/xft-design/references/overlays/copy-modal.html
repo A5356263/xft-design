@@ -1,4 +1,4 @@
-﻿<style>
+<style>
   .xftv0-checkbox-chip {
     display: inline-flex;
     align-items: center;
@@ -8,29 +8,37 @@
     border: 1px solid var(--color-divider-neutral);
     background: var(--color-container-bg-neutral-lightgray);
     color: var(--color-text-neutral-gray50);
-    cursor: pointer;
+  }
+
+  .xftv0-checkbox-chip input {
+    margin: 0;
   }
 </style>
 
-<section class="xftv0-overlay overlay-mask" id="copy-modal" data-overlay aria-hidden="true" hidden data-template-id="overlay.copy-modal">
+<section class="xftv0-overlay overlay-mask" id="copy-modal" data-overlay aria-hidden="true" hidden>
   <div class="xftv0-overlay-card modal">
     <header class="xftv0-overlay-head overlay-header">
-      <h2 class="xftv0-overlay-title overlay-title">{{overlay_title}}</h2>
+      <h2 class="xftv0-overlay-title overlay-title">复制配置</h2>
       <button class="xftv0-button xftv0-button-subtle btn btn-text" type="button" data-overlay-close>关闭</button>
     </header>
     <div class="xftv0-overlay-body overlay-body">
-      <div class="xftv0-inline-note">{{source_text}}</div>
+      <div class="xftv0-inline-note">从“华东大区标准模板”复制基础配置到当前对象。</div>
       <div class="xftv0-checkbox-group">
-        <!-- copy_options -->
+        <label class="xftv0-checkbox-chip"><input type="checkbox" checked />复制基础信息</label>
+        <label class="xftv0-checkbox-chip"><input type="checkbox" checked />复制权限配置</label>
+        <label class="xftv0-checkbox-chip"><input type="checkbox" />复制提醒规则</label>
       </div>
       <div class="xftv0-tag-row">
-        <!-- target_tags -->
+        <span class="xftv0-tag">组织架构</span>
+        <span class="xftv0-tag">审批流</span>
+        <span class="xftv0-tag">通知设置</span>
       </div>
     </div>
     <footer class="xftv0-overlay-foot overlay-footer">
       <span class="xftv0-inline-note">仅支持轻交互原型展示，不承载真实业务校验。</span>
       <div class="xftv0-button-row">
-        <!-- overlay_actions -->
+        <button class="xftv0-button xftv0-button-secondary btn btn-secondary" type="button" data-overlay-close>取消</button>
+        <button class="xftv0-button xftv0-button-primary btn btn-primary" type="button">开始复制</button>
       </div>
     </footer>
   </div>

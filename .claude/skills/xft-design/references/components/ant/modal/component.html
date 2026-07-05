@@ -3,22 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>弹窗组件参考</title>
+    <title>Modal Component Reference</title>
     <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
     <style>
       :root {
-        --modal-width-default: 520px;
-        --modal-width-wide: 720px;
-        --modal-header-padding-y: var(--spacing-4);
-        --modal-header-padding-x: var(--spacing-6);
-        --modal-body-padding: var(--spacing-6);
-        --modal-footer-padding-y: 10px;
-        --modal-footer-padding-x: var(--spacing-4);
-        --modal-footer-gap: var(--spacing-2);
-        --modal-close-size: 22px;
+        --modal-width-480: 480px;
+        --modal-width-740: 740px;
+        --modal-width-1060: 1060px;
+        --modal-width-1200: 1200px;
+        --modal-min-height: 480px;
+        --modal-max-height: min(600px, calc(100vh - 64px));
+        --modal-header-height: 46px;
+        --modal-footer-height: 56px;
+        --modal-body-padding: 20px;
       }
 
-      * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
 
       body {
         margin: 0;
@@ -32,7 +34,7 @@
         display: flex;
         flex-direction: column;
         gap: var(--spacing-6);
-        max-width: 1160px;
+        max-width: 1280px;
         margin: 0 auto;
       }
 
@@ -61,102 +63,17 @@
         line-height: var(--font-height-regular);
       }
 
-      /* ── 演示舞台（模拟遮罩背景）── */
-      .demo-stage {
+      .demo-actions {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: var(--spacing-8) var(--spacing-6);
-        background: rgba(19, 34, 64, 0.3);
-        border-radius: var(--border-radius-large);
+        flex-wrap: wrap;
+        gap: var(--spacing-3);
       }
 
-      .demo-stage-stack {
-        flex-direction: column;
-        gap: var(--spacing-6);
-      }
-
-      /* ═══════════════════════ 弹窗本体 ═══════════════════════ */
-
-      .xft-modal {
-        display: flex;
-        flex-direction: column;
-        background: var(--color-container-bg-neutral-bright);
-        border-radius: var(--border-radius-large);
-        box-shadow: var(--shadow-regular-bottom);
-      }
-
-      .xft-modal-default { width: var(--modal-width-default); }
-      .xft-modal-wide    { width: var(--modal-width-wide); }
-
-      /* header */
-      .xft-modal-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--spacing-2);
-        padding: var(--modal-header-padding-y) var(--modal-header-padding-x);
-        border-bottom: 1px solid var(--color-divider-neutral);
-        flex-shrink: 0;
-      }
-
-      .xft-modal-title {
-        margin: 0;
-        font-size: var(--font-size-heading-5);
-        font-weight: var(--font-weight-bold);
-        line-height: var(--font-height-tight);
-      }
-
-      .xft-modal-close {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: var(--modal-close-size);
-        height: var(--modal-close-size);
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-large);
-        line-height: 1;
-        cursor: pointer;
-        border-radius: var(--border-radius-small);
-        flex-shrink: 0;
-      }
-
-      .xft-modal-close:hover {
-        background: var(--color-container-bg-neutral-gray);
-        color: var(--color-text-neutral-gray40);
-      }
-
-      /* body */
-      .xft-modal-body {
-        padding: var(--modal-body-padding);
-        font-size: var(--font-size-regular);
-        line-height: var(--font-height-regular);
-        color: var(--color-text-neutral-gray40);
-        overflow-y: auto;
-      }
-
-      .xft-modal-body > :first-child { margin-top: 0; }
-      .xft-modal-body > :last-child  { margin-bottom: 0; }
-
-      /* footer */
-      .xft-modal-footer {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: var(--modal-footer-gap);
-        padding: var(--modal-footer-padding-y) var(--modal-footer-padding-x);
-        border-top: 1px solid var(--color-divider-neutral);
-        flex-shrink: 0;
-      }
-
-      /* ── 内嵌按钮（仅在弹窗 demo 内使用，不定义全局 btn）── */
       .xft-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        min-width: 88px;
         height: 32px;
         padding: 0 14px;
         border: 1px solid var(--color-border-neutral);
@@ -165,8 +82,8 @@
         color: var(--color-text-neutral-gray40);
         font-size: var(--font-size-regular);
         font-weight: var(--font-weight-regular);
-        cursor: pointer;
         white-space: nowrap;
+        cursor: pointer;
       }
 
       .xft-btn-primary {
@@ -181,7 +98,120 @@
         color: var(--color-text-neutral-inverse50);
       }
 
-      /* ── 确认型弹窗正文 ── */
+      .xft-modal-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+        background: rgba(19, 34, 64, 0.36);
+        z-index: 1000;
+      }
+
+      .xft-modal-overlay[hidden] {
+        display: none;
+      }
+
+      .xft-modal {
+        display: flex;
+        flex-direction: column;
+        width: min(100%, var(--modal-width-740));
+        min-height: var(--modal-min-height);
+        max-height: var(--modal-max-height);
+        background: var(--color-container-bg-neutral-bright);
+        border-radius: var(--border-radius-large);
+        box-shadow: var(--shadow-regular-bottom);
+        overflow: hidden;
+      }
+
+      .xft-modal-480 {
+        width: min(100%, var(--modal-width-480));
+      }
+
+      .xft-modal-740 {
+        width: min(100%, var(--modal-width-740));
+      }
+
+      .xft-modal-1060 {
+        width: min(100%, var(--modal-width-1060));
+      }
+
+      .xft-modal-1200 {
+        width: min(100%, var(--modal-width-1200));
+      }
+
+      .xft-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-3);
+        min-height: var(--modal-header-height);
+        height: var(--modal-header-height);
+        padding: 0 20px;
+        border-bottom: 1px solid var(--color-divider-neutral);
+        flex-shrink: 0;
+      }
+
+      .xft-modal-title {
+        margin: 0;
+        font-size: var(--font-size-heading-5);
+        line-height: var(--font-height-tight);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-text-neutral-gray50);
+      }
+
+      .xft-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--border-radius-small);
+        background: transparent;
+        color: var(--color-text-neutral-gray30);
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .xft-modal-close:hover {
+        background: var(--color-container-bg-neutral-gray);
+        color: var(--color-text-neutral-gray40);
+      }
+
+      .xft-modal-body {
+        flex: 1 1 auto;
+        padding: var(--modal-body-padding);
+        overflow-y: auto;
+        color: var(--color-text-neutral-gray40);
+        font-size: var(--font-size-regular);
+        line-height: var(--font-height-regular);
+      }
+
+      .xft-modal-body > :first-child {
+        margin-top: 0;
+      }
+
+      .xft-modal-body > :last-child {
+        margin-bottom: 0;
+      }
+
+      .xft-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--spacing-2);
+        min-height: var(--modal-footer-height);
+        height: var(--modal-footer-height);
+        padding: 0 20px;
+        border-top: 1px solid var(--color-divider-neutral);
+        flex-shrink: 0;
+      }
+
       .xft-modal-confirm-body {
         display: flex;
         align-items: flex-start;
@@ -210,160 +240,290 @@
         color: var(--color-text-error-regular);
       }
 
-      .xft-modal-confirm-text {
+      .xft-modal-confirm-copy {
         display: flex;
         flex-direction: column;
         gap: var(--spacing-2);
       }
 
-      .xft-modal-confirm-text strong {
+      .xft-modal-confirm-copy strong {
         font-size: var(--font-size-heading-5);
-        font-weight: var(--font-weight-bold);
+        line-height: var(--font-height-tight);
+        color: var(--color-text-neutral-gray50);
       }
 
-      .xft-modal-confirm-text span {
-        font-size: var(--font-size-regular);
+      .xft-modal-confirm-copy span {
         color: var(--color-text-neutral-gray30);
-        line-height: var(--font-height-regular);
+      }
+
+      .xft-modal-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-3);
+      }
+
+      .xft-modal-list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-3);
+      }
+
+      .xft-modal-list-toolbar strong {
+        font-size: var(--font-size-regular);
+        color: var(--color-text-neutral-gray50);
+      }
+
+      .xft-modal-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--color-border-neutral);
+        border-radius: var(--border-radius-regular);
+        overflow: hidden;
+      }
+
+      .xft-modal-table th,
+      .xft-modal-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--color-divider-neutral);
+        text-align: left;
+        font-size: var(--font-size-regular);
+      }
+
+      .xft-modal-table th {
+        background: var(--color-container-bg-neutral-lightgray);
+        color: var(--color-text-neutral-gray40);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .xft-modal-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: var(--spacing-4);
+        }
+
+        .xft-modal-overlay {
+          padding: 16px;
+        }
       }
     </style>
   </head>
   <body>
     <main class="demo-page">
-
-      <!-- ═══════════ 基础形态 ═══════════ -->
       <section class="demo-card">
-        <h1 class="demo-title">基础形态（默认宽度 520px）</h1>
-        <p class="demo-note">标题栏 16px/600 字重，上内边距 16px 左右 24px；正文区 24px 内边距；底部按钮右对齐、间距 8px。</p>
-        <div class="demo-stage">
-          <div class="xft-modal xft-modal-default">
-            <div class="xft-modal-header">
-              <h2 class="xft-modal-title">编辑成员</h2>
-              <button class="xft-modal-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-modal-body">
-              <p>这里是弹窗主体内容区域。可承载表单、确认信息或结果反馈。</p>
-            </div>
-            <div class="xft-modal-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">确定</button>
-            </div>
-          </div>
+        <h1 class="demo-title">基础形态</h1>
+        <p class="demo-note">默认基线使用 740 宽度档位，只提供 header、空 body 容器和 footer actions 三段结构，打开关闭交给 runtime overlay 契约。</p>
+        <div class="demo-actions">
+          <button class="xft-btn xft-btn-primary" type="button" data-overlay-open="modal-demo-basic">打开基础弹窗</button>
         </div>
       </section>
 
-      <!-- ═══════════ 宽度档位 ═══════════ -->
       <section class="demo-card">
         <h2 class="demo-title">宽度档位</h2>
-        <p class="demo-note">默认 520px 适合简单表单/确认；宽屏 720px 适合多字段表单或含列表的复杂内容。弹窗宽度应固定，不随内容无边界扩张。</p>
-        <div class="demo-stage demo-stage-stack">
-          <div class="xft-modal xft-modal-default">
-            <div class="xft-modal-header">
-              <h2 class="xft-modal-title">默认宽度 520px</h2>
-              <button class="xft-modal-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-modal-body">
-              <p>适合简单表单或确认操作。</p>
-            </div>
-            <div class="xft-modal-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">确定</button>
-            </div>
-          </div>
-
-          <div class="xft-modal xft-modal-wide">
-            <div class="xft-modal-header">
-              <h2 class="xft-modal-title">宽屏 720px</h2>
-              <button class="xft-modal-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-modal-body">
-              <p>适合多字段表单或含列表/详情的复杂内容。</p>
-            </div>
-            <div class="xft-modal-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">确定</button>
-            </div>
-          </div>
+        <p class="demo-note">740 是默认主档位，480 是高频轻任务档位；1060 / 1200 只在内容信息量确实增加时再使用，不随正文内容自由膨胀。</p>
+        <div class="demo-actions">
+          <button class="xft-btn xft-btn-primary" type="button" data-overlay-open="modal-demo-740">默认 740</button>
+          <button class="xft-btn" type="button" data-overlay-open="modal-demo-480">高频 480</button>
+          <button class="xft-btn" type="button" data-overlay-open="modal-demo-1060">1060</button>
+          <button class="xft-btn" type="button" data-overlay-open="modal-demo-1200">1200</button>
         </div>
       </section>
 
-      <!-- ═══════════ 状态 ═══════════ -->
       <section class="demo-card">
         <h2 class="demo-title">状态</h2>
-        <p class="demo-note">警告确认（warning 图标 + 主按钮）与危险确认（danger 图标 + 危险按钮）。正文区用图标+文字左右结构，图标 48px 圆形。头尾结构不变，仅正文图标色与底部按钮色跟随状态变化。</p>
-        <div class="demo-stage demo-stage-stack">
-          <div class="xft-modal xft-modal-default">
-            <div class="xft-modal-header">
-              <h2 class="xft-modal-title">确认操作</h2>
-              <button class="xft-modal-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-modal-body">
-              <div class="xft-modal-confirm-body">
-                <span class="xft-modal-confirm-icon xft-modal-confirm-icon-warning">!</span>
-                <div class="xft-modal-confirm-text">
-                  <strong>确定要提交当前配置吗？</strong>
-                  <span>提交后配置将立即生效，请确认无误。</span>
-                </div>
-              </div>
-            </div>
-            <div class="xft-modal-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">确定</button>
-            </div>
-          </div>
-
-          <div class="xft-modal xft-modal-default">
-            <div class="xft-modal-header">
-              <h2 class="xft-modal-title">删除确认</h2>
-              <button class="xft-modal-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-modal-body">
-              <div class="xft-modal-confirm-body">
-                <span class="xft-modal-confirm-icon xft-modal-confirm-icon-danger">!</span>
-                <div class="xft-modal-confirm-text">
-                  <strong>确定要删除该成员吗？</strong>
-                  <span>删除后数据不可恢复，请谨慎操作。</span>
-                </div>
-              </div>
-            </div>
-            <div class="xft-modal-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-danger" type="button">删除</button>
-            </div>
-          </div>
+        <p class="demo-note">警告确认与危险确认只改正文状态表达和主动作样式，不改 modal 基础关系。</p>
+        <div class="demo-actions">
+          <button class="xft-btn" type="button" data-overlay-open="modal-demo-warning">警告确认</button>
+          <button class="xft-btn" type="button" data-overlay-open="modal-demo-danger">危险确认</button>
         </div>
       </section>
 
-      <!-- ═══════════ 高频变体 ═══════════ -->
       <section class="demo-card">
-        <h2 class="demo-title">高频变体</h2>
-        <p class="demo-note">表单承载型弹窗是最高频变体，弹窗内嵌入表单字段。适用于新建、编辑等轻量数据录入场景。</p>
-        <div class="demo-stage">
-          <div class="xft-modal xft-modal-default">
-            <div class="xft-modal-header">
-              <h2 class="xft-modal-title">新建成员</h2>
-              <button class="xft-modal-close" type="button" aria-label="关闭">&times;</button>
-            </div>
-            <div class="xft-modal-body">
-              <div style="display:flex;flex-direction:column;gap:16px;">
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:14px;color:var(--color-text-neutral-gray40);">姓名</label>
-                  <input type="text" placeholder="请输入姓名" style="height:32px;padding:0 11px;border:1px solid var(--color-border-neutral);border-radius:6px;font-size:14px;outline:none;width:100%;box-sizing:border-box;" />
-                </div>
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label style="font-size:14px;color:var(--color-text-neutral-gray40);">手机号</label>
-                  <input type="text" placeholder="请输入手机号" style="height:32px;padding:0 11px;border:1px solid var(--color-border-neutral);border-radius:6px;font-size:14px;outline:none;width:100%;box-sizing:border-box;" />
-                </div>
-              </div>
-            </div>
-            <div class="xft-modal-footer">
-              <button class="xft-btn" type="button">取消</button>
-              <button class="xft-btn xft-btn-primary" type="button">确定</button>
+        <h2 class="demo-title">承载示例</h2>
+        <p class="demo-note">表单、列表这类内容属于 body 承载示例，不属于 modal 基线本身；这里只保留一个列表型示例说明更大信息量时如何挂载内容。</p>
+        <div class="demo-actions">
+          <button class="xft-btn" type="button" data-overlay-open="modal-demo-list">列表型示例</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="xft-modal-overlay" id="modal-demo-basic" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-740">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">基础弹窗</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <div></div>
+        </div>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">确定</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-modal-overlay" id="modal-demo-480" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-480">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">简单确认</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <p>480 适合单步确认、轻说明或极少字段的临时任务。</p>
+        </div>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">继续</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-modal-overlay" id="modal-demo-740" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-740">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">默认 740</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <div></div>
+        </div>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">保存</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-modal-overlay" id="modal-demo-1060" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-1060">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">复杂选择</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <p>1060 适合需要短列表、筛选或更丰富上下文，但仍然属于覆盖层内完成的任务。</p>
+        </div>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">确认选择</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-modal-overlay" id="modal-demo-1200" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-1200">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">宽内容查看</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <p>1200 只用于确实需要更宽信息承载的查看或选择任务，不作为默认档位。</p>
+        </div>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>关闭</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-modal-overlay" id="modal-demo-warning" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-480">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">确认操作</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <div class="xft-modal-confirm-body">
+            <span class="xft-modal-confirm-icon xft-modal-confirm-icon-warning">!</span>
+            <div class="xft-modal-confirm-copy">
+              <strong>确定要提交当前配置吗？</strong>
+              <span>提交后配置将立即生效，请确认信息无误。</span>
             </div>
           </div>
         </div>
-      </section>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">确定</button>
+        </footer>
+      </div>
+    </section>
 
-    </main>
+    <section class="xft-modal-overlay" id="modal-demo-danger" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-480">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">删除确认</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <div class="xft-modal-confirm-body">
+            <span class="xft-modal-confirm-icon xft-modal-confirm-icon-danger">!</span>
+            <div class="xft-modal-confirm-copy">
+              <strong>确定要删除该成员吗？</strong>
+              <span>删除后不可恢复，请确认当前操作符合预期。</span>
+            </div>
+          </div>
+        </div>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-danger" type="button">删除</button>
+        </footer>
+      </div>
+    </section>
+
+    <section class="xft-modal-overlay" id="modal-demo-list" data-overlay aria-hidden="true" hidden>
+      <div class="xft-modal xft-modal-1060">
+        <header class="xft-modal-header">
+          <h2 class="xft-modal-title">选择复制对象</h2>
+          <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+        </header>
+        <div class="xft-modal-body">
+          <div class="xft-modal-list">
+            <div class="xft-modal-list-toolbar">
+              <strong>候选对象</strong>
+              <span>共 3 条</span>
+            </div>
+            <table class="xft-modal-table">
+              <thead>
+                <tr>
+                  <th>名称</th>
+                  <th>类型</th>
+                  <th>负责人</th>
+                  <th>更新时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>华东大区模板</td>
+                  <td>组织模板</td>
+                  <td>刘晨</td>
+                  <td>2026-07-05 10:30</td>
+                </tr>
+                <tr>
+                  <td>客服权限基线</td>
+                  <td>权限模板</td>
+                  <td>王宁</td>
+                  <td>2026-07-03 18:12</td>
+                </tr>
+                <tr>
+                  <td>审批流标准包</td>
+                  <td>流程模板</td>
+                  <td>周冉</td>
+                  <td>2026-07-01 09:08</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <footer class="xft-modal-footer">
+          <button class="xft-btn" type="button" data-overlay-close>取消</button>
+          <button class="xft-btn xft-btn-primary" type="button">确认选择</button>
+        </footer>
+      </div>
+    </section>
+
+    <script src="../../../../runtime/basic-interactions.js"></script>
   </body>
 </html>
