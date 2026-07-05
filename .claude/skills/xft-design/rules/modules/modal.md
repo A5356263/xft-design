@@ -38,7 +38,7 @@
 - Related References：
   - `references/overlays/copy-modal.html`
   - `references/blocks/form-section.html`
-  - `references/blocks/table-region.html`
+  - `references/components/ant/table/component.html`
 - Required Boundaries：
   - `rules/asset-boundaries/reference-rewrite-boundaries.md`
   - `rules/asset-boundaries/component-baselines.md`

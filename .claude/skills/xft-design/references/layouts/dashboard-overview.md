@@ -55,13 +55,13 @@ header -> key metrics -> primary work area -> secondary panels
 - 组件尺寸与状态基线。
 - 图表真实渲染能力不在 layout 层伪造。
 
-## 6. Block Mapping
+## 6. Asset Mapping
 
 推荐映射：
 
 - header：`references/blocks/page-header.html`
 - key metrics：`references/blocks/metric-cards.html`
-- primary work area：按任务继承 `table-region.html`、`action-bar.html`、`detail-section.html`
+- primary work area：按任务继承 `references/blocks/action-bar.html`、`references/components/ant/table/component.html`、`references/components/ant/pagination/component.html`、`references/blocks/detail-section.html`
 - secondary panels：`references/blocks/info-panel.html` 或后续稳定资产
 
 如果 block 不存在，不要在 layout 中补完整实现；应先创建稳定 block。

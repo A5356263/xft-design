@@ -70,7 +70,7 @@ pane header -> filter/action/form/detail/table
 - header：`references/blocks/page-header.html`
 - master pane：`references/blocks/tree-panel.html` 或 `references/blocks/list-panel.html`
 - detail pane header：`references/blocks/page-header.html`
-- detail pane content：按任务继承 `filter-bar.html`、`action-bar.html`、`table-region.html`、`form-section.html`、`detail-section.html`
+- detail pane content：按任务继承 `filter-bar.html`、`action-bar.html`、`table component`、`pagination component`、`form-section.html`、`detail-section.html`
 
 如果相关 pane block 不存在，应先补 block，而不是让 layout 承担完整实现。
 

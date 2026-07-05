@@ -61,7 +61,7 @@ modal header -> modal body -> footer actions
 
 - modal frame：`references/overlays/modal.html`
 - form body：`references/blocks/form-section.html`
-- list body：`references/blocks/table-region.html`
+- list body：`references/components/ant/table/component.html`
 - footer actions：`references/blocks/footer-actions.html`
 
 如果对应 overlay 或 block 不存在，应优先补对应资产。

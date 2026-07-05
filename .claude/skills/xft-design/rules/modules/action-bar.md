@@ -59,7 +59,7 @@
 ## 6. Reference Binding
 
 - Primary Reference：`references/blocks/action-bar.html`
-- Related Reference：`references/blocks/table-region.html`
+- Related Reference：`references/components/ant/table/component.html`
 - Required Boundaries：
   - `rules/asset-boundaries/reference-rewrite-boundaries.md`
   - `rules/asset-boundaries/component-baselines.md`

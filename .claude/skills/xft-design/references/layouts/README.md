@@ -11,7 +11,7 @@
 - 主内容区内部的区域组织骨架
 - 页面主线下的默认区域顺序
 - 可直接改写的极简 HTML 骨架
-- layout 与 blocks 的映射关系
+- layout 与稳定资产的映射关系
 
 ## 2. 不负责
 
@@ -29,7 +29,8 @@
 1. 先读 `rules/page-types/`，判断页面类型。
 2. 再读 `rules/page-structure/`，确认区域落位、先后顺序与冲突优先级。
 3. 再选择一个最接近的 layout 文件。
-4. 再使用 `references/blocks/`、`references/chrome/` 替换 layout 中的占位块。
+4. 再根据区域职责选择合适的 `references` 资产：
+   `blocks/`、`chrome/`、`components/`
 5. 最后使用 `design-systems/`、`runtime/`、`checklists/` 完成样式、交互和验收。
 
 ## 4. Layout Map
@@ -50,4 +51,5 @@
 - 不为了覆盖所有组合而新增大量相似 layout。
 - 若只是局部区域变化，优先改写 blocks，不新增 layout。
 - 若只是控件变化，优先继承 components，不新增 layout。
+- 不是每个 layout 区域都必须对应一个 block；若区域主体本身就是单一复杂组件，应直接映射到 component。
 - 若 layout 与 rules 冲突，以 rules 为准。

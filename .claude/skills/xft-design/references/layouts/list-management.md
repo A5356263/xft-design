@@ -36,7 +36,7 @@ header -> filter -> action area -> primary data area -> pagination
 
 - 无筛选条件时，可移除 filter。
 - 无页面级操作时，可移除 action area。
-- 分页由 table-region 内部承接时，不额外拆 pagination。
+- 无分页时，可移除 pagination。
 - 若筛选很轻，可在视觉上靠近 action area，但职责仍需区分。
 
 ## 5. Allowed Changes
@@ -59,16 +59,17 @@ header -> filter -> action area -> primary data area -> pagination
 - 控件尺寸、颜色、状态样式。
 - runtime data-* 契约。
 
-## 6. Block Mapping
+## 6. Asset Mapping
 
 推荐映射：
 
 - header：`references/blocks/page-header.html`
 - filter：`references/blocks/filter-bar.html`
 - action area：`references/blocks/action-bar.html`
-- primary data area：`references/blocks/table-region.html`
+- primary data area：`references/components/ant/table/component.html`
+- pagination：`references/components/ant/pagination/component.html`
 
-如果某个 block 不存在，不要在 layout 中补完整实现；应创建或修复对应 block。
+如果某个稳定资产不存在，不要在 layout 中补完整实现；应先创建或修复对应资产。
 
 ## 7. HTML Skeleton
 
@@ -87,7 +88,8 @@ header -> filter -> action area -> primary data area -> pagination
   </section>
 
   <section data-region="primary-data-area">
-    <!-- TABLE_REGION_BLOCK -->
+    <!-- table component -->
+    <!-- pagination component (optional) -->
   </section>
 </div>
 ```
@@ -100,4 +102,5 @@ header -> filter -> action area -> primary data area -> pagination
 - filter 是否只承担筛选职责。
 - action area 是否只承担结果集相关页面操作。
 - primary data area 是否为结果主体。
+- 有分页时是否紧随 table 组件。
 - 同一窗口是否只有一个主视觉主按钮。
