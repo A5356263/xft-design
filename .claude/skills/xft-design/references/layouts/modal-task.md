@@ -32,9 +32,13 @@ modal header -> modal body -> footer actions
 可裁剪：
 
 - 轻量确认可简化 body。
-- 补录任务可在 body 内承载 form section。
+- 补录任务可在 body 内承载 form component。
 - 选择任务可在 body 内承载 list 或 table component。
 - 内容复杂到需要完整导航时，应退回整页 layout。
+
+补充约束：
+
+- 当 modal body 承载 form component 且外层已经提供 footer actions 时，Form 内部不重复承载最终动作。
 
 ## 5. Allowed Changes
 
@@ -55,7 +59,7 @@ modal header -> modal body -> footer actions
 
 推荐映射：
 - modal frame：`references/components/ant/modal/component.html`
-- form body：`references/blocks/form-section.html`
+- form body：`references/components/ant/form/component.html`
 - list body：`references/components/ant/table/component.html`
 
 如果对应 asset 不存在，应优先补对应资产。

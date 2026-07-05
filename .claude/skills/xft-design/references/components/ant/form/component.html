@@ -82,12 +82,6 @@
         width: 100%;
       }
 
-      .xft-form-inline {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: flex-start;
-      }
-
       /* ── 表单字段项 ── */
       .xft-form-item {
         display: flex;
@@ -318,7 +312,7 @@
             <div class="xft-form-item">
               <label class="xft-form-label">备注</label>
               <div class="xft-form-control-wrap">
-                <span class="xft-form-textarea" contenteditable="true"></span>
+                <textarea class="xft-form-textarea" placeholder="请输入备注"></textarea>
                 <p class="xft-form-help">最多输入 200 个字符</p>
               </div>
             </div>
@@ -347,7 +341,7 @@
             <div class="xft-form-item">
               <label class="xft-form-label">多行文本</label>
               <div class="xft-form-control-wrap">
-                <span class="xft-form-textarea" contenteditable="true" style="width:200px;">最小高度 64px</span>
+                <textarea class="xft-form-textarea" style="width:200px;">最小高度 64px</textarea>
                 <p class="xft-form-help">textarea 最小高度 64px，可拖拽扩展</p>
               </div>
             </div>
@@ -417,30 +411,48 @@
         </div>
       </section>
 
-      <!-- ═══════════ 内联表单（筛选栏） ═══════════ -->
+      <!-- ═══════════ 字段分组 ═══════════ -->
       <section class="demo-card">
-        <h2 class="demo-title">内联表单（筛选栏）</h2>
-        <p class="demo-note">字段横向排列，适合搜索筛选场景。控件高度统一 32px。</p>
-        <div class="demo-stage" style="max-width: 100%;">
-          <form class="xft-form xft-form-inline">
+        <h2 class="demo-title">字段分组</h2>
+        <p class="demo-note">字段较多时，可在同一表单任务内分为多个分组，但仍保持一个明确的提交主线。</p>
+        <div class="demo-stage demo-stage-wide">
+          <form class="xft-form xft-form-horizontal">
+            <h3 class="xft-form-section-title">基础信息</h3>
+
             <div class="xft-form-item">
+              <label class="xft-form-label xft-form-required">姓名</label>
               <div class="xft-form-control-wrap">
-                <input class="xft-form-input" type="text" placeholder="姓名" style="width: 160px;" />
+                <input class="xft-form-input" type="text" placeholder="请输入姓名" />
               </div>
             </div>
+
             <div class="xft-form-item">
+              <label class="xft-form-label">部门</label>
               <div class="xft-form-control-wrap">
-                <span class="xft-form-select" style="width: 160px;">全部部门</span>
+                <span class="xft-form-select">请选择部门</span>
               </div>
             </div>
+
+            <h3 class="xft-form-section-title">联系信息</h3>
+
             <div class="xft-form-item">
+              <label class="xft-form-label xft-form-required">手机号</label>
               <div class="xft-form-control-wrap">
-                <input class="xft-form-input" type="text" placeholder="角色" style="width: 160px;" />
+                <input class="xft-form-input" type="text" placeholder="请输入手机号" />
               </div>
             </div>
-            <div class="xft-form-actions" style="padding-left: 0;">
-              <button class="xft-btn xft-btn-primary" type="button">查询</button>
-              <button class="xft-btn" type="button">重置</button>
+
+            <div class="xft-form-item">
+              <label class="xft-form-label">邮箱</label>
+              <div class="xft-form-control-wrap">
+                <input class="xft-form-input" type="text" placeholder="请输入邮箱" />
+                <p class="xft-form-help">用于接收通知邮件</p>
+              </div>
+            </div>
+
+            <div class="xft-form-actions">
+              <button class="xft-btn xft-btn-primary" type="button">保存</button>
+              <button class="xft-btn" type="button">取消</button>
             </div>
           </form>
         </div>

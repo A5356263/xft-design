@@ -36,7 +36,7 @@
 - Primary Reference：`references/components/ant/modal/component.html`
 - Related References：
   - `references/layouts/modal-task.md`
-  - `references/blocks/form-section.html`
+  - `references/components/ant/form/component.html`
   - `references/components/ant/table/component.html`
   - `references/overlays/copy-modal.html`
 - Required Boundaries：
