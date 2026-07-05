@@ -239,10 +239,10 @@
   }
 </style>
 
-<div class="xftv0-filter-region-wrapper" style="{{filter_wrapper_style}}">
-  <div class="xftv0-filter-region" data-template-id="region.filter-bar" data-collapse-root data-collapse-expanded="false" style="{{filter_region_style}}">
-    <section class="xftv0-filter-region-fields" data-slot="all_fields_slot">
-      <div class="xftv0-filter-region-slot-group" data-slot="base_fields_slot">
+<div class="xftv0-filter-region-wrapper">
+  <div class="xftv0-filter-region" data-collapse-root data-collapse-expanded="false">
+    <section class="xftv0-filter-region-fields">
+      <div class="xftv0-filter-region-slot-group">
         <div class="xftv0-filter-region-field-item">
           <span class="xftv0-filter-region-field-label">姓名</span>
           <div class="xftv0-filter-region-field-control">
@@ -265,7 +265,7 @@
         </div>
       </div>
 
-      <div class="xftv0-filter-region-slot-group" data-slot="expanded_fields_slot" id="{{advanced_panel_id}}" hidden>
+      <div class="xftv0-filter-region-slot-group" id="filter-bar-advanced" hidden>
         <div class="xftv0-filter-region-field-item">
           <span class="xftv0-filter-region-field-label">状态</span>
           <div class="xftv0-filter-region-field-control">
@@ -291,10 +291,10 @@
       </div>
     </section>
 
-    <nav class="xftv0-filter-region-actions" data-slot="actions_slot">
+    <nav class="xftv0-filter-region-actions">
       <button class="xftv0-button btn" type="button">重置</button>
       <button class="xftv0-button xftv0-button-primary btn btn-primary" type="button">查询</button>
-      <button class="xftv0-filter-region-toggle-button" type="button" data-collapse-toggle="{{advanced_panel_id}}" aria-expanded="false">
+      <button class="xftv0-filter-region-toggle-button" type="button" data-collapse-toggle="filter-bar-advanced" aria-expanded="false">
         <span class="xftv0-filter-region-toggle-collapsed">更多筛选</span>
         <span class="xftv0-filter-region-toggle-expanded">收起筛选</span>
         <span class="xftv0-filter-region-toggle-arrow">▼</span>
@@ -370,41 +370,7 @@
       root.setAttribute("data-filter-cols", String(chosenCols));
     }
 
-    function bindStandaloneCollapse(root) {
-      if (
-        !root ||
-        root.getAttribute("data-collapse-bound") === "true" ||
-        root.getAttribute("data-collapse-runtime") === "true"
-      ) {
-        return;
-      }
-
-      root.setAttribute("data-collapse-bound", "true");
-      root.addEventListener("click", function (event) {
-        var toggle = event.target.closest("[data-collapse-toggle]");
-        if (!toggle || !root.contains(toggle)) {
-          return;
-        }
-
-        var panelId = toggle.getAttribute("data-collapse-toggle");
-        var panel = panelId ? document.getElementById(panelId) : null;
-        if (!panel) {
-          return;
-        }
-
-        var expanded = toggle.getAttribute("aria-expanded") === "true";
-        var nextExpanded = !expanded;
-        toggle.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
-        panel.hidden = !nextExpanded;
-        root.setAttribute("data-collapse-expanded", nextExpanded ? "true" : "false");
-        requestAnimationFrame(function () {
-          computeFieldMetrics(root);
-        });
-      });
-    }
-
     function setupFilterRegion(root) {
-      bindStandaloneCollapse(root);
       computeFieldMetrics(root);
       root.querySelectorAll("select").forEach(function (select) {
         syncSelectPlaceholder(select);
@@ -412,6 +378,16 @@
           syncSelectPlaceholder(select);
         });
       });
+
+      var panel = root.querySelector("#filter-bar-advanced");
+      if (panel && typeof MutationObserver !== "undefined") {
+        var observer = new MutationObserver(function () {
+          requestAnimationFrame(function () {
+            computeFieldMetrics(root);
+          });
+        });
+        observer.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+      }
     }
 
     document.querySelectorAll(".xftv0-filter-region[data-collapse-root]").forEach(setupFilterRegion);

@@ -54,3 +54,21 @@ Must Not:
 
 Fallback:
 - 若摘要信息极少，可并入第一个详情 section
+
+### 页面壳选择
+
+- `Rule ID`：`PAGE_STRUCTURE.SHELL`
+
+When:
+- 生成产品内业务页面
+
+Must:
+- 默认使用 `admin-side-shell`
+- 明确为消息、待办等无持续侧边导航的独立页面时，使用 `admin-top-shell`
+
+Must Not:
+- 不因需求未描述 Sider（侧边栏）而主动去除 Sider
+
+Fallback:
+- 无法确认时使用 `admin-side-shell`
+- 需要保持现有父页面结构时，继承父页面已有 Shell（页面壳）
