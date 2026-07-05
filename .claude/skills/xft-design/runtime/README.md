@@ -1,19 +1,19 @@
 # Runtime Contracts
 
-本目录承接 xft-design 已支持的预览级轻交互契约。
-
+本目录承接 `xft-design` 已支持的公共轻交互契约。
 当前唯一运行时实现为：
 
 ```text
 runtime/basic-interactions.js
 ```
 
-AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得新增 runtime 之外的 JS。
+Runtime 承接公共轻交互，不是页面交互能力上限。
+页面本地 JavaScript 可以实现需求特有业务状态，但不得重写 Runtime 已支持能力，也不得修改 Runtime 本身。
 
 ## 唯一状态源
 
-- 同一交互状态只能由一套来源维护，默认由 `runtime/basic-interactions.js` 负责。
-- Reference 资产可以提供初始结构、初始 `aria-*`、初始 `hidden` 与默认激活态，但不要再用本地脚本重复改写同一状态。
+- 同一公共交互状态只能由一套来源维护，默认由 `runtime/basic-interactions.js` 负责。
+- Reference 资产可以提供初始结构、初始 `aria-*`、初始 `hidden` 与默认激活态，但不要再用本地脚本重复改写同一公共状态。
 - 不允许同时存在“Runtime 维护一份状态”和“Reference 本地脚本再维护一份同状态”的双源结构。
 - 需要静态预览回退时，只保留一个当前状态，不把互斥状态同时展开给用户。
 
@@ -45,12 +45,11 @@ AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得�
 
 规则：
 
-- `data-collapse-toggle` 的值必须等于 panel 的 `id`。
-- trigger 必须维护 `aria-expanded` 初始值。
-- panel 初始收起时使用 `hidden`。
-- 不要使用第二个 toggle 维护同一 panel 状态。
-- runtime 会同步根节点的 `data-collapse-expanded`。
-- 不要新增自定义 JS。
+- `data-collapse-toggle` 的值必须等于 panel 的 `id`
+- trigger 必须维护 `aria-expanded` 初始值
+- panel 初始收起时使用 `hidden`
+- 不要使用第二个 toggle 维护同一 panel 状态
+- runtime 会同步根节点的 `data-collapse-expanded`
 
 ## 3. Overlay 契约
 
@@ -70,33 +69,31 @@ AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得�
 
 规则：
 
-- `data-overlay-open` 的值必须等于 overlay 的 `id`。
-- overlay 根节点必须带 `data-overlay`。
-- 初始关闭时使用 `hidden` 与 `aria-hidden="true"`。
-- 关闭按钮必须在 overlay 内部，使用 `data-overlay-close`。
-- runtime 会同步 overlay 的 `hidden` 与 `aria-hidden`。
-- 不要新增自定义弹窗 JS。
+- `data-overlay-open` 的值必须等于 overlay 的 `id`
+- overlay 根节点必须带 `data-overlay`
+- 初始关闭时使用 `hidden` 与 `aria-hidden="true"`
+- 关闭按钮必须在 overlay 内部，使用 `data-overlay-close`
+- runtime 会同步 overlay 的 `hidden` 与 `aria-hidden`
 
 ## 4. Tabs 契约
 
 ```html
 <div data-tabs-root>
   <button type="button" data-tab-trigger aria-selected="true" class="is-active">
-    页签一
+    标签一
   </button>
   <button type="button" data-tab-trigger aria-selected="false">
-    页签二
+    标签二
   </button>
 </div>
 ```
 
 规则：
 
-- tabs 根节点必须使用 `data-tabs-root`。
-- trigger 必须使用 `data-tab-trigger`。
-- runtime 会切换 trigger 的 `active`、`is-active` 与 `aria-selected`。
-- 当前 runtime 不自动切换 panel 内容。
-- 如果需要切换内容，应在预览中保持清晰静态表达，不要伪造复杂行为。
+- tabs 根节点必须使用 `data-tabs-root`
+- trigger 必须使用 `data-tab-trigger`
+- runtime 会切换 trigger 的 `active`、`is-active` 与 `aria-selected`
+- 当前 runtime 不自动切换 panel 内容
 
 ## 5. Switch 契约
 
@@ -110,10 +107,9 @@ AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得�
 
 规则：
 
-- trigger 必须带 `data-switch`。
-- trigger 必须使用 `aria-checked` 表达状态。
-- runtime 会切换 `aria-checked` 与 `is-active`。
-- 不要新增自定义 switch JS。
+- trigger 必须带 `data-switch`
+- trigger 必须使用 `aria-checked` 表达状态
+- runtime 会切换 `aria-checked` 与 `is-active`
 
 ## 6. Anchor 契约
 
@@ -131,10 +127,9 @@ AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得�
 
 规则：
 
-- `data-anchor-target` 的值必须等于目标区域 `id`。
-- runtime 会切换 trigger 的 `is-active` 与 `aria-current`。
-- runtime 会调用 `scrollIntoView`。
-- 不要用 anchor 承担复杂路由切换。
+- `data-anchor-target` 的值必须等于目标区域 `id`
+- runtime 会切换 trigger 的 `is-active` 与 `aria-current`
+- runtime 会调用 `scrollIntoView`
 
 ## 7. Menu 契约
 
@@ -159,12 +154,11 @@ AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得�
 
 规则：
 
-- 菜单根节点必须带 `data-menu-root`。
-- 菜单项使用 `data-menu-item`。
-- 可展开分组使用 `data-menu-group`、`data-menu-toggle`、`data-menu-panel`。
-- runtime 会切换当前菜单项的 `is-active` 与 `aria-current`。
-- runtime 会切换分组 trigger 的 `aria-expanded`，并控制 `data-menu-panel` 的 `hidden`。
-- 不要把局部业务筛选写成 menu。
+- 菜单根节点必须带 `data-menu-root`
+- 菜单项使用 `data-menu-item`
+- 可展开分组使用 `data-menu-group`、`data-menu-toggle`、`data-menu-panel`
+- runtime 会切换当前菜单项的 `is-active` 与 `aria-current`
+- runtime 会切换分组 trigger 的 `aria-expanded`，并控制 `data-menu-panel` 的 `hidden`
 
 ## 8. Disclosure 契约
 
@@ -180,31 +174,35 @@ AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得�
 
 规则：
 
-- trigger 必须同时有 `data-disclosure-trigger` 与 `data-disclosure-id`。
-- panel 必须使用 `data-disclosure-panel="同一 id"`。
-- 初始收起时应使用 `hidden` 与 `aria-hidden="true"`。
-- runtime 会在打开当前 disclosure 时关闭其他 disclosure。
-- runtime 会切换 trigger 的 `aria-expanded` 与 `is-active`。
-- 不要用 disclosure 伪造复杂弹窗，复杂覆盖层应使用 overlay。
+- trigger 必须同时有 `data-disclosure-trigger` 与 `data-disclosure-id`
+- panel 必须使用 `data-disclosure-panel="同一 id"`
+- 初始收起时应使用 `hidden` 与 `aria-hidden="true"`
+- runtime 会在打开当前 disclosure 时关闭其他 disclosure
+- runtime 会切换 trigger 的 `aria-expanded` 与 `is-active`
 
 ## 9. 禁止事项
 
 AI 生成 HTML 时禁止：
 
-- 禁止新增 runtime 之外的 JS。
-- 禁止发明未声明的 `data-*` 契约。
-- 禁止同一个状态由两个 trigger 分别维护。
-- 禁止使用复杂业务交互伪装为真实可运行。
-- 禁止把 runtime 当成完整组件库。
-- 禁止修改 `runtime/basic-interactions.js`，除非另有明确任务。
+- 发明未声明的 `data-*` 契约
+- 同一个公共状态由两个 trigger 分别维护
+- 使用复杂业务交互伪装为真实可运行
+- 把 runtime 当成完整组件库
+- 修改 `runtime/basic-interactions.js`，除非另有明确任务
+
+页面本地 JavaScript 额外禁止：
+
+- 重写 overlay / tabs / collapse / menu / disclosure 等 Runtime 已支持能力
+- 新增公共状态机、公共事件总线或跨页面公共交互框架
+- 为未来页面预先抽象机制
 
 ## 10. 失败回退
 
-当需求中的复杂交互超出当前 runtime 能力时：
+当需求中的复杂交互超出当前 Runtime 公共能力时：
 
-- 不要新增 JS。
-- 不要伪造完整交互。
-- 应退化为清晰的静态预览表达。
-- 静态预览同一时刻只展示一个当前状态。
-- 互斥状态不得同时可见。
-- 或明确使用当前已支持的最接近契约。
+- 不要改 Runtime
+- 不要伪造真实后端过程
+- 可以使用页面本地 JavaScript 实现当前页面确定性业务状态
+- 静态预览同一时刻只展示一个当前状态
+- 互斥状态不得同时可见
+- 如必须退化，应退化为清晰的原型状态表达
