@@ -188,29 +188,4 @@
     </button>
   </div>
 
-  <script>
-    (function () {
-      var root = document.currentScript && document.currentScript.parentElement;
-      if (!root || root.dataset.tabsBound === "true") {
-        return;
-      }
-      root.dataset.tabsBound = "true";
-
-      root.addEventListener("click", function (event) {
-        if (event.target.closest("[data-tab-close]")) {
-          event.stopPropagation();
-          return;
-        }
-        var trigger = event.target.closest("[data-tab-trigger]");
-        if (!trigger || !root.contains(trigger)) {
-          return;
-        }
-        root.querySelectorAll("[data-tab-trigger]").forEach(function (item) {
-          var active = item === trigger;
-          item.classList.toggle("is-active", active);
-          item.setAttribute("aria-selected", active ? "true" : "false");
-        });
-      });
-    })();
-  </script>
 </div>

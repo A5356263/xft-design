@@ -224,43 +224,4 @@
     </button>
   </div>
 
-  <script>
-    (function () {
-      var root = document.currentScript && document.currentScript.parentElement;
-      if (!root || root.dataset.chromeBound === "true") {
-        return;
-      }
-      root.dataset.chromeBound = "true";
-
-      function closePanels(exceptId) {
-        root.querySelectorAll("[data-disclosure-panel]").forEach(function (panel) {
-          var match = panel.getAttribute("data-disclosure-panel");
-          var keep = match === exceptId;
-          panel.hidden = !keep;
-          if (!keep) {
-            panel.setAttribute("aria-hidden", "true");
-          }
-        });
-        root.querySelectorAll("[data-disclosure-trigger]").forEach(function (trigger) {
-          var active = trigger.getAttribute("data-disclosure-id") === exceptId;
-          trigger.setAttribute("aria-expanded", active ? "true" : "false");
-          trigger.classList.toggle("is-active", active);
-        });
-      }
-
-      root.addEventListener("click", function (event) {
-        var trigger = event.target.closest("[data-disclosure-trigger]");
-        if (trigger && root.contains(trigger)) {
-          var id = trigger.getAttribute("data-disclosure-id");
-          var expanded = trigger.getAttribute("aria-expanded") === "true";
-          closePanels(expanded ? null : id);
-          return;
-        }
-
-        if (!event.target.closest("[data-disclosure-panel]")) {
-          closePanels(null);
-        }
-      });
-    })();
-  </script>
 </header>

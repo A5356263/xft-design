@@ -91,7 +91,7 @@
       transition: transform 0.2s ease;
     }
 
-    .xftv0-sidebar-arrow.is-collapsed {
+    .xftv0-sidebar-group-title[aria-expanded="false"] .xftv0-sidebar-arrow {
       transform: rotate(-180deg);
     }
   </style>
@@ -143,7 +143,7 @@
           <circle cx="4.5" cy="17.5" r=".8" fill="currentColor" stroke="none" />
         </svg>
         <span class="xftv0-sidebar-label">系统设置</span>
-        <svg class="xftv0-sidebar-arrow is-collapsed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <svg class="xftv0-sidebar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="m6 15 6-6 6 6" />
         </svg>
       </button>
@@ -155,41 +155,4 @@
     </section>
   </div>
 
-  <script>
-    (function () {
-      var root = document.currentScript && document.currentScript.parentElement;
-      if (!root || root.dataset.menuBound === "true") {
-        return;
-      }
-      root.dataset.menuBound = "true";
-
-      root.addEventListener("click", function (event) {
-        var item = event.target.closest("[data-menu-item]");
-        if (item && root.contains(item)) {
-          root.querySelectorAll("[data-menu-item]").forEach(function (candidate) {
-            var active = candidate === item;
-            candidate.classList.toggle("is-active", active);
-            candidate.setAttribute("aria-current", active ? "page" : "false");
-          });
-        }
-
-        var toggle = event.target.closest("[data-menu-toggle]");
-        if (!toggle || !root.contains(toggle)) {
-          return;
-        }
-        var panel = toggle.parentElement.querySelector("[data-menu-panel]");
-        var expanded = toggle.getAttribute("aria-expanded") === "true";
-        var nextExpanded = !expanded;
-        toggle.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
-        toggle.classList.toggle("is-selected", nextExpanded);
-        if (panel) {
-          panel.hidden = !nextExpanded;
-        }
-        var arrow = toggle.querySelector(".xftv0-sidebar-arrow");
-        if (arrow) {
-          arrow.classList.toggle("is-collapsed", !nextExpanded);
-        }
-      });
-    })();
-  </script>
 </aside>

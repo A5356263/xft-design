@@ -10,6 +10,13 @@ runtime/basic-interactions.js
 
 AI 生成 HTML 时，只能接入本文件已声明的 `data-*` 契约，不得新增 runtime 之外的 JS。
 
+## 唯一状态源
+
+- 同一交互状态只能由一套来源维护，默认由 `runtime/basic-interactions.js` 负责。
+- Reference 资产可以提供初始结构、初始 `aria-*`、初始 `hidden` 与默认激活态，但不要再用本地脚本重复改写同一状态。
+- 不允许同时存在“Runtime 维护一份状态”和“Reference 本地脚本再维护一份同状态”的双源结构。
+- 需要静态预览回退时，只保留一个当前状态，不把互斥状态同时展开给用户。
+
 ## 1. 支持能力总览
 
 | Capability | 用途 | Root | Trigger | Target / Panel |
@@ -198,4 +205,6 @@ AI 生成 HTML 时禁止：
 - 不要新增 JS。
 - 不要伪造完整交互。
 - 应退化为清晰的静态预览表达。
+- 静态预览同一时刻只展示一个当前状态。
+- 互斥状态不得同时可见。
 - 或明确使用当前已支持的最接近契约。

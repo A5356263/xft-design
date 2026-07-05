@@ -1,52 +1,55 @@
 ---
 name: xft-design
-version: "11.0"
-description: 基于页面组织规则、区域职责规则、稳定资产块与设计系统，直接生成企业 B 端 HTML 高保真原型。
+version: "11.1"
+description: 基于页面组织规则、区域职责规则、稳定参考资产与设计系统，直接生成企业 B 端 HTML 高保真原型。
 ---
 
 # XFT 设计技能
-
 ## 定位
 
 本技能用于生成企业 B 端页面的高保真 HTML 原型。
-
 本技能同时支持：
 
 - 单区域生成
 - 整页生成
 
 但主线优先以整页组装为目标。
-
 本技能不是：
 
 - 模板检索系统
 - 模板分配系统
-- slot 填充系统
+- slot 填空系统
 - schema 编译主线
 - React 组件装配器
 - 运行时组件库集成器
 
 本技能也不是让 AI 从零发明控件的自由生成器。
-
 更准确地说：
 
-> 系统先提供稳定的页面壳、区域块、设计系统和轻交互契约，AI 再根据需求选择、组合、改写这些预制资产，输出页面原型。
+> 系统先提供稳定的页面壳、内容骨架、功能模块、设计系统与轻交互契约，AI 再根据需求去选择、组合、裁剪、改写这些预制资产，输出页面原型。
 
-这里的“改写”必须理解为：
+这里的“改写”指的是：
 
-> AI 先读取页面组织规则、区域职责规则和布局硬规则，再以稳定资产块为可信底座进行精准改写。
+> AI 先读取页面类型、页面组织、区域职责、模块边界与改写边界，再在稳定资产上做需求相关调整。
 
 不是：
 
-- 先匹配最像的块再机械套用
 - 先命中模板再填空
-- 先找相似结构再局部替换文案
+- 先找相似块再机械套用
+- 先自由生成再回头补样式
+
+## 生成总纲
+
+- 先判断主任务，再判断页面类型、页面组织与区域职责。
+- 先继承稳定资产，再做必要改写；不要先自由生成再回头对样式。
+- 结构判断来自 `rules/`，稳定默认实现来自 `references/`，视觉基线来自 `design-systems/`，轻交互只来自 `runtime/`。
+- 不做模板命中，不做 slot 填空，不做 schema 编译；按需求组合、裁剪、改写现有资产。
 
 ## 工作流
 
 ### Step 0
 
-读取 `SYSTEM.md` 与用户需求，先判断页面主任务与生成范围。
+读取用户需求，先判断页面主任务、生成范围与交付粒度。
 
 ### Step 1
 
@@ -78,7 +81,7 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 
 ### Step 8
 
-读取 `references/` 下的相关资产：
+按生成目标读取 `references/` 下的相关资产：
 
 - `shells/`
 - `layouts/`
@@ -87,8 +90,13 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 - `overlays/`
 - `components/`
 
-这些文件是可信的预制资产，不是必须命中的模板。
-其中稳定默认实现优先继承 `references/`，结构取舍仍由 `rules/` 决定。
+并遵守以下主线：
+
+- 已有稳定资产可承接时，优先继承并改写对应资产
+- 需要多个稳定资产组合时，先定结构关系，再组合资产
+- 没有现成资产时，允许直接生成，但仍必须遵守 `rules/`、`design-systems/` 与 `runtime/`
+
+这些文件是可信的默认实现，不是必须命中的模板；优先继承稳定资产，不重复发明同职责结构。
 
 ### Step 9
 
@@ -97,19 +105,24 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 ### Step 10
 
 组合并改写页面 HTML。
-
 要求：
 
 - 优先组装整页
 - 单区域生成视为整页主线下的局部裁剪能力
 - 结构决策必须来自规则
-- 资产块只能作为稳定底座，不作为匹配目标
-- 控件实现必须继承稳定基线，不自由重写
+- 资产块作为稳定底座，不作匹配目标
+- 已有稳定资产优先继承，不重写同职责第二套实现
+- 只改需求相关部分，不改无关稳定基线
 - 最终产物统一输出到项目根目录 `outout/`
 
 ### Step 11
 
 仅接入 `runtime/basic-interactions.js` 已支持的轻交互。
+
+- 不新增 Runtime 之外的状态脚本
+- 不让 Reference 本地脚本与 Runtime 重复维护同一状态
+- 静态回退时，同一时刻只展示一个当前状态
+- 互斥状态不得同时可见
 
 ### Step 12
 
@@ -129,7 +142,6 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 
 - 用户需求
 - `design-systems/`
-- `SYSTEM.md`
 - `rules/`
 - `references/`
 - `runtime/`
@@ -145,6 +157,14 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 - 仅使用 `runtime/basic-interactions.js` 支持的轻交互
 - 满足对应 `checklists/` 的结构、视觉与交互自检
 - 统一落到项目根目录 `outout/`
+
+## 生成前自问
+
+- 这个需求的主任务是什么，页面类型是否已经判断清楚？
+- 当前页面组织是否已有稳定资产可直接承接？
+- 哪些内容属于需求改写，哪些属于必须继承的稳定基线？
+- 这次交互是否完全落在 `runtime/basic-interactions.js` 已声明能力内？
+- 当前方案是否重复实现了已有资产或重复维护了同一状态？
 
 ## 资产边界
 
@@ -188,12 +208,12 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 
 负责：
 
-- 稳定的最外层页面壳
+- 稳定的页面壳
 - 稳定的框架级界面块
 - 内容区布局骨架资源
-- 稳定的区域资产块
-- 稳定的弹层参考
-- 本地组件参考资料
+- 稳定的功能模块块
+- 稳定的覆盖层参考
+- 本地组件参考资产
 
 这些文件的长期定位是：
 
@@ -265,19 +285,20 @@ description: 基于页面组织规则、区域职责规则、稳定资产块与�
 
 ## 必读顺序
 
-1. `SYSTEM.md`
-2. `rules/page-types/` 下相关文件
-3. `rules/page-structure/page-organization.md`
-4. `rules/page-structure/region-placement.md`
-5. `rules/page-structure/priority-rules.md`
-6. `rules/asset-boundaries/component-baselines.md`
-7. `rules/asset-boundaries/reference-rewrite-boundaries.md`
-8. `rules/modules/` 下相关文件
-9. `references/shells/` 下相关文件
-10. `references/chrome/` 下相关文件
-11. `references/layouts/` 下相关文件
-12. `references/blocks/`、`references/overlays/`、`references/components/` 下相关文件
-13. `checklists/` 下相关文件
+1. `rules/page-types/` 下相关文件
+2. `rules/page-structure/page-organization.md`
+3. `rules/page-structure/region-placement.md`
+4. `rules/page-structure/priority-rules.md`
+5. `rules/asset-boundaries/component-baselines.md`
+6. `rules/asset-boundaries/reference-rewrite-boundaries.md`
+7. `rules/modules/` 下相关文件
+8. `references/shells/` 下相关文件
+9. `references/chrome/` 下相关文件
+10. `references/layouts/` 下相关文件
+11. `references/blocks/`、`references/overlays/`、`references/components/` 下相关文件
+12. `design-systems/` 下相关文件
+13. `runtime/README.md`
+14. `checklists/` 下相关文件
 
 ## 不可违反的约束
 

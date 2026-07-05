@@ -19,7 +19,8 @@
 ## 3. 改写边界
 
 - 可改：标题、空 body 中实际承载的内容、宽度档位、底部动作文案、body 承载的表单/表格/详情内容。
-- 默认不改：overlay 与 modal 的层级关系、header/body/footer 结构、关闭入口位置、body 滚动方式、footer 位置、runtime 契约、多状态切换不得重复或嵌套完整 Modal 结构，也不得由状态容器接管 body 的滚动职责。
+- 默认不改：overlay 与 modal 的层级关系、header/body/footer 结构、关闭入口位置、body 滚动方式、footer 位置、runtime 契约。
+- 多状态切换不得重复或嵌套完整 Modal 结构，也不得由状态容器接管 body 的滚动职责。
 
 ## 4. 关联规则
 
