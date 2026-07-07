@@ -74,25 +74,51 @@ header -> filter -> action area -> primary data area -> pagination
 ## 7. HTML Skeleton
 
 ```html
+<!-- EDITABLE: 区域组合 - 按需求裁剪区域是否出现、调整区域顺序 -->
 <div class="xftv0-layout xftv0-layout-list-management">
-  <section data-region="header">
-    <!-- PAGE_HEADER_BLOCK -->
-  </section>
+  <!-- Surface 1：筛选 + 操作，共享一个卡片 -->
+  <div class="xftv0-surface">
+    <div class="xftv0-wrapper">
+      <section data-region="header">
+        <!-- EDITABLE: 此处使用 references/blocks/page-header.html -->
+      </section>
 
-  <section data-region="filter">
-    <!-- FILTER_BAR_BLOCK -->
-  </section>
+      <section data-region="filter">
+        <!-- EDITABLE: 此处使用 references/blocks/filter-bar.html -->
+      </section>
 
-  <section data-region="action-area">
-    <!-- ACTION_BAR_BLOCK -->
-  </section>
+      <section data-region="action-area">
+        <!-- EDITABLE: 此处使用 references/blocks/action-bar.html -->
+      </section>
+    </div>
+  </div>
 
-  <section data-region="primary-data-area">
-    <!-- table component -->
-    <!-- pagination component (optional) -->
-  </section>
+  <!-- Surface 2：数据主体，独立卡片 -->
+  <div class="xftv0-surface">
+    <section data-region="primary-data-area">
+      <!-- EDITABLE: 此处使用 references/components/ant/table/component.html -->
+      <!-- EDITABLE: 此处使用 references/components/ant/pagination/component.html（可选） -->
+    </section>
+  </div>
 </div>
+<!-- /EDITABLE -->
 ```
+
+## 7.1 Composition
+
+默认包裹策略：
+
+- Surface 1 包裹 header + filter + action-area：筛选和操作是"输入条件 → 触发操作"的逻辑组。
+- Surface 2 包裹 primary-data-area（表格 + 分页）：数据主体需要独立的阅读焦点。
+- 两个 Surface 之间由 Shell 的 `content-inner` gap（spacing-6, 24px）自动产生间距。
+- Surface 1 内部使用 `.xftv0-wrapper`（gap: spacing-4, 16px）控制区域间距。
+
+裁剪规则：
+
+- 无 header 时，Surface 1 直接从 filter 开始。
+- 无 filter 时，Surface 1 只包含 action-area。
+- 无 action-area 时，Surface 1 只包含 filter（此时可考虑与 Surface 2 合并为一个 Surface）。
+- 若筛选很轻（1-2 个字段），filter 和 action-area 可视觉合并，但职责仍需区分。
 
 ## 8. Checklist
 

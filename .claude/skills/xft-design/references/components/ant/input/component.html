@@ -6,6 +6,7 @@
     <title>输入框组件参考</title>
     <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
     <style>
+      /* FROZEN: CSS变量、输入框样式、尺寸档位、状态样式 */
       :root {
         --input-height-sm: 24px;
         --input-height-md: 32px;
@@ -13,24 +14,24 @@
         --input-padding-inline-sm: 7px;
         --input-padding-inline-md: 11px;
         --input-padding-inline-lg: 15px;
-        --input-radius: var(--border-radius-regular);
-        --input-affix-gap: var(--spacing-1);
+        --input-radius: var(--radius-md);
+        --input-affix-gap: var(--space-1);
       }
 
       * { box-sizing: border-box; }
 
       body {
         margin: 0;
-        padding: var(--spacing-8);
-        background: var(--color-layout-bg-neutral-gray);
-        color: var(--color-text-neutral-gray50);
-        font-family: var(--font-family-primary);
+        padding: var(--space-8);
+        background: var(--page-bg);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
       }
 
       .demo-page {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-6);
+        gap: var(--space-6);
         max-width: 800px;
         margin: 0 auto;
       }
@@ -38,52 +39,52 @@
       .demo-card {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-4);
-        padding: var(--spacing-6);
-        border: 1px solid var(--color-border-neutral);
-        border-radius: var(--border-radius-large);
-        background: var(--color-container-bg-neutral-bright);
-        box-shadow: var(--shadow-small-bottom);
+        gap: var(--space-4);
+        padding: var(--space-6);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-lg);
+        background: var(--card-bg);
+        box-shadow: var(--shadow-toast);
       }
 
       .demo-title {
         margin: 0;
-        font-size: var(--font-size-heading-4);
-        line-height: var(--font-height-tight);
-        font-weight: var(--font-weight-bold);
+        font-size: var(--text-h4);
+        line-height: var(--leading-tight);
+        font-weight: var(--weight-bold);
       }
 
       .demo-note {
         margin: 0;
-        color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-small);
-        line-height: var(--font-height-regular);
+        color: var(--text-tertiary);
+        font-size: var(--text-xs);
+        line-height: var(--leading-normal);
       }
 
       .demo-stage {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--spacing-4);
+        gap: var(--space-4);
       }
 
       .demo-row {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-end;
-        gap: var(--spacing-4);
+        gap: var(--space-4);
       }
 
       .demo-stack {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--spacing-1);
+        gap: var(--space-1);
       }
 
       .demo-meta {
-        color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-small);
+        color: var(--text-tertiary);
+        font-size: var(--text-xs);
       }
 
       /* ═══════════════════════ 输入框本体 ═══════════════════════ */
@@ -92,9 +93,9 @@
         display: inline-flex;
         align-items: center;
         gap: var(--input-affix-gap);
-        border: 1px solid var(--color-border-neutral);
+        border: 1px solid var(--border-default);
         border-radius: var(--input-radius);
-        background: var(--color-container-bg-neutral-bright);
+        background: var(--card-bg);
         outline: none;
         transition:
           border-color var(--motion-fast) var(--ease-standard),
@@ -102,31 +103,31 @@
       }
 
       .xft-input:focus-within {
-        border-color: var(--color-border-accent-regular);
-        box-shadow: 0 0 0 2px var(--color-bg-accent-light);
+        border-color: var(--accent-border);
+        box-shadow: 0 0 0 2px var(--accent-bg);
       }
 
       .xft-input:hover {
-        border-color: var(--color-border-accent-regular-hover);
+        border-color: var(--accent-border-hover);
       }
 
       .xft-input.is-error {
-        border-color: var(--color-border-error-regular);
+        border-color: var(--error-border);
       }
 
       .xft-input.is-error:focus-within {
-        box-shadow: 0 0 0 2px var(--color-bg-error-light);
+        box-shadow: 0 0 0 2px var(--error-bg);
       }
 
       .xft-input[disabled],
       .xft-input.is-disabled {
-        background: var(--color-container-bg-neutral-gray);
+        background: var(--card-bg-muted);
         cursor: not-allowed;
       }
 
       .xft-input[disabled] input,
       .xft-input.is-disabled input {
-        color: var(--color-text-neutral-gray20);
+        color: var(--text-quaternary);
         cursor: not-allowed;
       }
 
@@ -136,13 +137,13 @@
         padding: 0;
         border: 0;
         background: transparent;
-        color: var(--color-text-neutral-gray50);
-        font-family: var(--font-family-primary);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
         outline: none;
       }
 
       .xft-input-core::placeholder {
-        color: var(--color-text-neutral-gray10);
+        color: var(--text-disabled);
       }
 
       .xft-input-sm {
@@ -151,7 +152,7 @@
       }
 
       .xft-input-sm .xft-input-core {
-        font-size: var(--font-size-small);
+        font-size: var(--text-xs);
         line-height: var(--input-height-sm);
       }
 
@@ -161,7 +162,7 @@
       }
 
       .xft-input-md .xft-input-core {
-        font-size: var(--font-size-regular);
+        font-size: var(--text-sm);
         line-height: var(--input-height-md);
       }
 
@@ -171,15 +172,15 @@
       }
 
       .xft-input-lg .xft-input-core {
-        font-size: var(--font-size-large);
+        font-size: var(--text-base);
         line-height: var(--input-height-lg);
       }
 
       .xft-input-affix {
         display: inline-flex;
         align-items: center;
-        color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-regular);
+        color: var(--text-tertiary);
+        font-size: var(--text-sm);
         flex-shrink: 0;
       }
 
@@ -192,17 +193,20 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: var(--color-text-neutral-gray20);
-        color: var(--color-container-bg-neutral-bright);
+        background: var(--text-quaternary);
+        color: var(--card-bg);
         font-size: 10px;
         line-height: 1;
         cursor: pointer;
         flex-shrink: 0;
       }
+      /* /FROZEN */
     </style>
   </head>
   <body>
+    <!-- FROZEN: 组件外层容器结构 -->
     <main class="demo-page">
+      <!-- EDITABLE: 输入值、placeholder -->
 
       <section class="demo-card">
         <h1 class="demo-title">基础形态</h1>
@@ -251,7 +255,7 @@
               <span class="demo-meta">默认</span>
             </div>
             <div class="demo-stack">
-              <span class="xft-input xft-input-md" style="width:200px;border-color:var(--color-border-accent-regular-hover);">
+              <span class="xft-input xft-input-md" style="width:200px;border-color:var(--accent-border-hover);">
                 <input class="xft-input-core" type="text" value="hover 态" />
               </span>
               <span class="demo-meta">hover</span>
@@ -259,7 +263,7 @@
           </div>
           <div class="demo-row">
             <div class="demo-stack">
-              <span class="xft-input xft-input-md" style="width:200px;border-color:var(--color-border-accent-regular);box-shadow:0 0 0 2px var(--color-bg-accent-light);">
+              <span class="xft-input xft-input-md" style="width:200px;border-color:var(--accent-border);box-shadow:0 0 0 2px var(--accent-bg);">
                 <input class="xft-input-core" type="text" value="focus 态" />
               </span>
               <span class="demo-meta">focus</span>
@@ -268,7 +272,7 @@
               <span class="xft-input xft-input-md is-error" style="width:200px;">
                 <input class="xft-input-core" type="text" value="错误内容" />
               </span>
-              <span class="demo-meta" style="color:var(--color-text-error-regular);">error</span>
+              <span class="demo-meta" style="color:var(--error-text);">error</span>
             </div>
             <div class="demo-stack">
               <span class="xft-input xft-input-md is-disabled" style="width:200px;">
@@ -299,6 +303,8 @@
         </div>
       </section>
 
+      <!-- /EDITABLE -->
     </main>
+    <!-- /FROZEN -->
   </body>
 </html>

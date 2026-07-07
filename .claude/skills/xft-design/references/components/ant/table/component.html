@@ -6,15 +6,16 @@
     <title>表格组件参考</title>
     <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
     <style>
+      /* FROZEN: CSS变量、表格结构样式、行高、状态样式 */
       :root {
         --table-row-height-compact: 40px;
         --table-row-height-default: 48px;
         --table-row-height-relaxed: 56px;
-        --table-cell-padding-inline: var(--spacing-4);
-        --table-cell-padding-block-compact: var(--spacing-2);
-        --table-cell-padding-block-default: var(--spacing-3);
-        --table-cell-padding-block-relaxed: var(--spacing-4);
-        --table-action-gap: var(--spacing-3);
+        --table-cell-padding-inline: var(--space-4);
+        --table-cell-padding-block-compact: var(--space-2);
+        --table-cell-padding-block-default: var(--space-3);
+        --table-cell-padding-block-relaxed: var(--space-4);
+        --table-action-gap: var(--space-3);
         --table-sticky-shadow: inset 12px 0 12px -12px rgba(19, 34, 64, 0.12);
       }
 
@@ -24,16 +25,16 @@
 
       body {
         margin: 0;
-        padding: var(--spacing-8);
-        background: var(--color-layout-bg-neutral-gray);
-        color: var(--color-text-neutral-gray50);
-        font-family: var(--font-family-primary);
+        padding: var(--space-8);
+        background: var(--page-bg);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
       }
 
       .table-demo-page {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-6);
+        gap: var(--space-6);
         max-width: 1200px;
         margin: 0 auto;
       }
@@ -41,40 +42,40 @@
       .table-demo-card {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-4);
-        padding: var(--spacing-6);
-        border: 1px solid var(--color-border-neutral);
-        border-radius: var(--border-radius-large);
-        background: var(--color-container-bg-neutral-bright);
-        box-shadow: var(--shadow-small-bottom);
+        gap: var(--space-4);
+        padding: var(--space-6);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-lg);
+        background: var(--card-bg);
+        box-shadow: var(--shadow-toast);
       }
 
       .table-demo-title {
         margin: 0;
-        font-size: var(--font-size-heading-4);
-        line-height: var(--font-height-tight);
-        font-weight: var(--font-weight-bold);
+        font-size: var(--text-h4);
+        line-height: var(--leading-tight);
+        font-weight: var(--weight-bold);
       }
 
       .table-demo-note {
         margin: 0;
-        color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-small);
-        line-height: var(--font-height-regular);
+        color: var(--text-tertiary);
+        font-size: var(--text-xs);
+        line-height: var(--leading-normal);
       }
 
       .table-demo-stack {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-4);
+        gap: var(--space-4);
       }
 
       .xft-table-wrap {
         position: relative;
         overflow-x: auto;
-        border: 1px solid var(--color-divider-neutral);
-        border-radius: var(--border-radius-large);
-        background: var(--color-container-bg-neutral-bright);
+        border: 1px solid var(--border-divider);
+        border-radius: var(--radius-lg);
+        background: var(--card-bg);
       }
 
       .xft-table {
@@ -82,16 +83,16 @@
         min-width: 720px;
         border-collapse: separate;
         border-spacing: 0;
-        font-size: var(--font-size-regular);
+        font-size: var(--text-sm);
       }
 
       .xft-table thead th {
         height: var(--table-row-height-default);
         padding: 0 var(--table-cell-padding-inline);
-        border-bottom: 1px solid var(--color-divider-neutral);
-        background: var(--color-container-bg-neutral-lightgray);
-        color: var(--color-text-neutral-gray40);
-        font-weight: var(--font-weight-bold);
+        border-bottom: 1px solid var(--border-divider);
+        background: var(--card-bg-subtle);
+        color: var(--text-secondary);
+        font-weight: var(--weight-bold);
         text-align: left;
         vertical-align: middle;
         white-space: nowrap;
@@ -100,10 +101,10 @@
       .xft-table tbody td {
         height: var(--table-row-height-default);
         padding: 0 var(--table-cell-padding-inline);
-        border-bottom: 1px solid var(--color-divider-neutral);
-        color: var(--color-text-neutral-gray50);
+        border-bottom: 1px solid var(--border-divider);
+        color: var(--text-primary);
         vertical-align: middle;
-        background: var(--color-container-bg-neutral-bright);
+        background: var(--card-bg);
       }
 
       .xft-table tbody tr:last-child td {
@@ -111,11 +112,11 @@
       }
 
       .xft-table tbody tr:hover td {
-        background: var(--color-bg-accent-light);
+        background: var(--accent-bg);
       }
 
       .xft-table tbody tr.is-selected td {
-        background: var(--color-bg-accent-subtle);
+        background: var(--accent-bg-subtle);
       }
 
       .xft-table-compact thead th,
@@ -158,7 +159,7 @@
       }
 
       .xft-table-link {
-        color: var(--color-text-accent-regular);
+        color: var(--accent-text);
         text-decoration: none;
       }
 
@@ -194,24 +195,24 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: var(--spacing-2);
-        padding: var(--spacing-8) var(--spacing-6);
-        border: 1px dashed var(--color-divider-neutral);
-        border-radius: var(--border-radius-large);
-        color: var(--color-text-neutral-gray30);
+        gap: var(--space-2);
+        padding: var(--space-8) var(--space-6);
+        border: 1px dashed var(--border-divider);
+        border-radius: var(--radius-lg);
+        color: var(--text-tertiary);
         text-align: center;
       }
 
       .xft-table-empty-title {
         margin: 0;
-        color: var(--color-text-neutral-gray50);
-        font-size: var(--font-size-heading-5);
-        font-weight: var(--font-weight-bold);
+        color: var(--text-primary);
+        font-size: var(--text-h5);
+        font-weight: var(--weight-bold);
       }
 
       .xft-table-empty-note {
         margin: 0;
-        font-size: var(--font-size-regular);
+        font-size: var(--text-sm);
       }
 
       .xft-table-loading {
@@ -231,28 +232,31 @@
       .xft-table-loading-indicator {
         display: inline-flex;
         align-items: center;
-        gap: var(--spacing-2);
-        padding: var(--spacing-3) var(--spacing-4);
-        border-radius: var(--border-radius-regular);
-        background: var(--color-container-bg-neutral-bright);
-        box-shadow: var(--shadow-small-bottom);
-        color: var(--color-text-neutral-gray40);
-        font-size: var(--font-size-small);
+        gap: var(--space-2);
+        padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-md);
+        background: var(--card-bg);
+        box-shadow: var(--shadow-toast);
+        color: var(--text-secondary);
+        font-size: var(--text-xs);
       }
 
       .xft-table-loading-dot {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: var(--color-bg-accent-regular);
+        background: var(--accent);
         box-shadow:
-          12px 0 0 var(--color-bg-accent-regular),
-          24px 0 0 var(--color-bg-accent-regular);
+          12px 0 0 var(--accent),
+          24px 0 0 var(--accent);
       }
+      /* /FROZEN */
     </style>
   </head>
   <body>
+    <!-- FROZEN: 组件外层容器结构 -->
     <main class="table-demo-page">
+      <!-- EDITABLE: 表头列定义、表体行数据 -->
       <section class="table-demo-card">
         <h1 class="table-demo-title">基础形态</h1>
         <p class="table-demo-note">标准表格包含选择列、普通文本列、状态内容、数字列和操作列。页面级操作与分页不在本组件中重复实现。</p>
@@ -480,6 +484,8 @@
           </div>
         </div>
       </section>
+      <!-- /EDITABLE -->
     </main>
+    <!-- /FROZEN -->
   </body>
 </html>

@@ -77,22 +77,46 @@ pane header -> filter/action/form/detail/table
 ## 7. HTML Skeleton
 
 ```html
+<!-- EDITABLE: 区域组合 - 按需求裁剪区域是否出现、调整区域顺序 -->
 <div class="xftv0-layout xftv0-layout-master-detail">
-  <section data-region="header">
-    <!-- PAGE_HEADER_BLOCK -->
-  </section>
+  <!-- Surface 1：页面标题（可选） -->
+  <div class="xftv0-surface">
+    <section data-region="header">
+      <!-- EDITABLE: 此处使用 references/blocks/page-header.html -->
+    </section>
+  </div>
 
-  <section data-region="split-content">
-    <aside data-region="master-pane">
-      <!-- MASTER_PANE_BLOCK -->
-    </aside>
+  <!-- Surface 2：主从联动区域 -->
+  <div class="xftv0-surface">
+    <div class="xftv0-split" style="display: flex; gap: var(--space-6);">
+      <aside data-region="master-pane" style="flex: 0 0 260px; min-width: 0;">
+        <!-- EDITABLE: 此处使用 references/blocks/tree-panel.html 或 list-panel -->
+      </aside>
 
-    <main data-region="detail-pane">
-      <!-- DETAIL_PANE_BLOCK -->
-    </main>
-  </section>
+      <main data-region="detail-pane" style="flex: 1; min-width: 0;">
+        <!-- EDITABLE: 此处按任务使用 filter-bar、action-bar、table、form、detail-section -->
+      </main>
+    </div>
+  </div>
 </div>
+<!-- /EDITABLE -->
 ```
+
+## 7.1 Composition
+
+默认包裹策略：
+
+- Surface 1 包裹 header（可选，无 header 时省略）。
+- Surface 2 包裹 split-content（master-pane + detail-pane）：主从联动是一个功能单元。
+- 左右面板之间用 `gap: var(--space-6)` 分隔。
+- master-pane 默认宽度 260px（可按需求调整），使用 `flex: 0 0` 固定。
+- detail-pane 使用 `flex: 1` 自适应。
+
+裁剪规则：
+
+- master-pane 内容较轻时可收窄至 200px。
+- detail-pane 内部可继续使用 Surface/Wrapper 做二次组合（使用 `.xftv0-surface--nested`）。
+- 无 header 时直接从 Surface 2 开始。
 
 ## 8. Checklist
 

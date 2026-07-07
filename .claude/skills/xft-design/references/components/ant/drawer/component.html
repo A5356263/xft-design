@@ -6,6 +6,7 @@
     <title>Drawer Component Reference</title>
     <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
     <style>
+      /* FROZEN: CSS变量、抽屉结构样式、宽度档位、动画样式 */
       :root {
         --drawer-width-480: 480px;
         --drawer-width-740: 740px;
@@ -19,16 +20,16 @@
 
       body {
         margin: 0;
-        padding: var(--spacing-8);
-        background: var(--color-layout-bg-neutral-gray);
-        color: var(--color-text-neutral-gray50);
-        font-family: var(--font-family-primary);
+        padding: var(--space-8);
+        background: var(--page-bg);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
       }
 
       .demo-page {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-6);
+        gap: var(--space-6);
         max-width: 1280px;
         margin: 0 auto;
       }
@@ -36,32 +37,32 @@
       .demo-card {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-4);
-        padding: var(--spacing-6);
-        border: 1px solid var(--color-border-neutral);
-        border-radius: var(--border-radius-large);
-        background: var(--color-container-bg-neutral-bright);
-        box-shadow: var(--shadow-small-bottom);
+        gap: var(--space-4);
+        padding: var(--space-6);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-lg);
+        background: var(--card-bg);
+        box-shadow: var(--shadow-toast);
       }
 
       .demo-title {
         margin: 0;
-        font-size: var(--font-size-heading-4);
-        line-height: var(--font-height-tight);
-        font-weight: var(--font-weight-bold);
+        font-size: var(--text-h4);
+        line-height: var(--leading-tight);
+        font-weight: var(--weight-bold);
       }
 
       .demo-note {
         margin: 0;
-        color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-small);
-        line-height: var(--font-height-regular);
+        color: var(--text-tertiary);
+        font-size: var(--text-xs);
+        line-height: var(--leading-normal);
       }
 
       .demo-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--spacing-3);
+        gap: var(--space-3);
       }
 
       .xft-btn {
@@ -70,20 +71,20 @@
         justify-content: center;
         height: 32px;
         padding: 0 14px;
-        border: 1px solid var(--color-border-neutral);
-        border-radius: var(--border-radius-regular);
-        background: var(--color-container-bg-neutral-bright);
-        color: var(--color-text-neutral-gray40);
-        font-size: var(--font-size-regular);
-        font-weight: var(--font-weight-regular);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-regular);
         white-space: nowrap;
         cursor: pointer;
       }
 
       .xft-btn-primary {
-        border-color: var(--color-border-accent-regular);
-        background: var(--color-bg-accent-regular);
-        color: var(--color-text-neutral-inverse50);
+        border-color: var(--accent-border);
+        background: var(--accent);
+        color: var(--text-on-dark);
       }
 
       .xft-drawer-overlay {
@@ -106,8 +107,8 @@
         flex-direction: column;
         width: min(100%, var(--drawer-width-740));
         height: 100%;
-        background: var(--color-container-bg-neutral-bright);
-        box-shadow: var(--shadow-large-left);
+        background: var(--card-bg);
+        box-shadow: var(--shadow-modal-left);
         overflow: hidden;
       }
 
@@ -131,18 +132,18 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: var(--spacing-3);
-        padding: var(--spacing-4) var(--spacing-5);
-        border-bottom: 1px solid var(--color-divider-neutral);
+        gap: var(--space-3);
+        padding: var(--space-4) var(--space-5);
+        border-bottom: 1px solid var(--border-divider);
         flex-shrink: 0;
       }
 
       .xft-drawer-title {
         margin: 0;
-        font-size: var(--font-size-heading-5);
-        line-height: var(--font-height-tight);
-        font-weight: var(--font-weight-bold);
-        color: var(--color-text-neutral-gray50);
+        font-size: var(--text-h5);
+        line-height: var(--leading-tight);
+        font-weight: var(--weight-bold);
+        color: var(--text-primary);
       }
 
       .xft-drawer-close {
@@ -153,9 +154,9 @@
         height: 24px;
         padding: 0;
         border: 0;
-        border-radius: var(--border-radius-small);
+        border-radius: var(--radius-sm);
         background: transparent;
-        color: var(--color-text-neutral-gray30);
+        color: var(--text-tertiary);
         font-size: 18px;
         line-height: 1;
         cursor: pointer;
@@ -163,18 +164,18 @@
       }
 
       .xft-drawer-close:hover {
-        background: var(--color-container-bg-neutral-gray);
-        color: var(--color-text-neutral-gray40);
+        background: var(--card-bg-muted);
+        color: var(--text-secondary);
       }
 
       .xft-drawer-body {
         flex: 1 1 auto;
         min-height: 0;
-        padding: var(--spacing-5);
+        padding: var(--space-5);
         overflow-y: auto;
-        color: var(--color-text-neutral-gray40);
-        font-size: var(--font-size-regular);
-        line-height: var(--font-height-regular);
+        color: var(--text-secondary);
+        font-size: var(--text-sm);
+        line-height: var(--leading-normal);
       }
 
       .xft-drawer-body > :first-child {
@@ -189,31 +190,31 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: var(--spacing-2);
-        padding: 12px var(--spacing-5);
-        border-top: 1px solid var(--color-divider-neutral);
+        gap: var(--space-2);
+        padding: 12px var(--space-5);
+        border-top: 1px solid var(--border-divider);
         flex-shrink: 0;
       }
 
       .xft-drawer-detail {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-3);
+        gap: var(--space-3);
       }
 
       .xft-drawer-detail-row {
         display: flex;
-        gap: var(--spacing-2);
+        gap: var(--space-2);
       }
 
       .xft-drawer-detail-label {
-        color: var(--color-text-neutral-gray30);
+        color: var(--text-tertiary);
       }
 
       .xft-drawer-form {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--spacing-4);
+        gap: var(--space-4);
       }
 
       .xft-field {
@@ -223,9 +224,9 @@
       }
 
       .xft-field label {
-        font-size: var(--font-size-regular);
-        font-weight: var(--font-weight-regular);
-        color: var(--color-text-neutral-gray40);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-regular);
+        color: var(--text-secondary);
       }
 
       .xft-field input,
@@ -233,15 +234,15 @@
         width: 100%;
         height: 32px;
         padding: 0 11px;
-        border: 1px solid var(--color-border-neutral);
-        border-radius: var(--border-radius-regular);
-        background: var(--color-container-bg-neutral-bright);
-        color: var(--color-text-neutral-gray50);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        background: var(--card-bg);
+        color: var(--text-primary);
         font: inherit;
       }
 
       .xft-field input::placeholder {
-        color: var(--color-text-neutral-gray20);
+        color: var(--text-quaternary);
       }
 
       @media (max-width: 900px) {
@@ -252,13 +253,16 @@
 
       @media (max-width: 640px) {
         body {
-          padding: var(--spacing-4);
+          padding: var(--space-4);
         }
       }
+      /* /FROZEN */
     </style>
   </head>
   <body>
+    <!-- FROZEN: 组件外层容器结构 -->
     <main class="demo-page">
+      <!-- EDITABLE: 抽屉标题、正文内容、按钮文案 -->
       <section class="demo-card">
         <h1 class="demo-title">基础形态</h1>
         <p class="demo-note">默认基线使用 740 宽度档位，抽屉从右侧贴边展开，保持 header、body、footer actions 三段结构，打开关闭交给 runtime overlay 契约。</p>
@@ -293,6 +297,7 @@
           <button class="xft-btn" type="button" data-overlay-open="drawer-demo-form">表单承载</button>
         </div>
       </section>
+      <!-- /EDITABLE -->
     </main>
 
     <section class="xft-drawer-overlay" id="drawer-demo-basic" data-overlay aria-hidden="true" hidden>
@@ -302,7 +307,9 @@
           <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
         </header>
         <div class="xft-drawer-body">
+          <!-- EDITABLE: 抽屉正文内容 -->
           <p>这里是默认抽屉正文，可承载详情、表单、配置项或较长说明内容。</p>
+          <!-- /EDITABLE -->
         </div>
         <footer class="xft-drawer-footer">
           <button class="xft-btn" type="button" data-overlay-close>取消</button>
@@ -318,7 +325,9 @@
           <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
         </header>
         <div class="xft-drawer-body">
+          <!-- EDITABLE: 抽屉正文内容 -->
           <p>480 适合轻量确认、较短说明或少量配置项。</p>
+          <!-- /EDITABLE -->
         </div>
         <footer class="xft-drawer-footer">
           <button class="xft-btn" type="button" data-overlay-close>取消</button>
@@ -334,7 +343,9 @@
           <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
         </header>
         <div class="xft-drawer-body">
+          <!-- EDITABLE: 抽屉正文内容 -->
           <p>740 适合标准后台配置、较完整表单与中等信息量任务。</p>
+          <!-- /EDITABLE -->
         </div>
         <footer class="xft-drawer-footer">
           <button class="xft-btn" type="button" data-overlay-close>取消</button>
@@ -350,7 +361,9 @@
           <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
         </header>
         <div class="xft-drawer-body">
+          <!-- EDITABLE: 抽屉正文内容 -->
           <p>1060 适合需要更丰富横向空间的配置、对比或复合信息查看场景。</p>
+          <!-- /EDITABLE -->
         </div>
         <footer class="xft-drawer-footer">
           <button class="xft-btn" type="button" data-overlay-close>取消</button>
@@ -366,7 +379,9 @@
           <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
         </header>
         <div class="xft-drawer-body">
+          <!-- EDITABLE: 抽屉正文内容 -->
           <p>1200 只用于内容信息量明显增加时的查看或配置任务，不作为默认档位。</p>
+          <!-- /EDITABLE -->
         </div>
         <footer class="xft-drawer-footer">
           <button class="xft-btn" type="button" data-overlay-close>关闭</button>
@@ -381,6 +396,7 @@
           <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
         </header>
         <div class="xft-drawer-body">
+          <!-- EDITABLE: 详情数据内容 -->
           <div class="xft-drawer-detail">
             <div class="xft-drawer-detail-row">
               <span class="xft-drawer-detail-label">姓名：</span>
@@ -399,6 +415,7 @@
               <span>2026-07-05 16:20</span>
             </div>
           </div>
+          <!-- /EDITABLE -->
         </div>
         <footer class="xft-drawer-footer">
           <button class="xft-btn" type="button" data-overlay-close>关闭</button>
@@ -413,6 +430,7 @@
           <button class="xft-drawer-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
         </header>
         <div class="xft-drawer-body">
+          <!-- EDITABLE: 表单字段内容 -->
           <div class="xft-drawer-form">
             <div class="xft-field">
               <label for="drawer-name">姓名</label>
@@ -435,6 +453,7 @@
               </select>
             </div>
           </div>
+          <!-- /EDITABLE -->
         </div>
         <footer class="xft-drawer-footer">
           <button class="xft-btn" type="button" data-overlay-close>取消</button>
@@ -443,6 +462,7 @@
       </div>
     </section>
 
+    <!-- /FROZEN -->
     <script src="../../../../runtime/basic-interactions.js"></script>
   </body>
 </html>

@@ -3,6 +3,7 @@
   data-menu-root
   aria-label="左侧菜单"
 >
+  <!-- FROZEN: 侧边栏样式和容器结构 -->
   <style>
     .xftv0-sidebar-menu {
       --xftv0-sidebar-width: 188px;
@@ -10,8 +11,8 @@
 
       width: var(--xftv0-sidebar-width);
       flex: 0 0 var(--xftv0-sidebar-width);
-      background: var(--color-container-bg-neutral-bright);
-      border-right: 1px solid var(--color-divider-neutral);
+      background: var(--card-bg);
+      border-right: 1px solid var(--border-divider);
       padding: 8px 2px 0 8px;
       overflow-y: auto;
       overflow-x: hidden;
@@ -40,7 +41,7 @@
       border: 0;
       border-radius: 6px;
       background: transparent;
-      color: var(--color-text-neutral-gray40, rgba(19, 34, 64, 0.85));
+      color: var(--text-secondary, rgba(19, 34, 64, 0.85));
       cursor: pointer;
       font-size: 14px;
       line-height: 24px;
@@ -50,18 +51,18 @@
 
     .xftv0-sidebar-item:hover,
     .xftv0-sidebar-group-title:hover {
-      background: var(--color-container-bg-neutral-bright-hover, rgba(19, 34, 64, 0.05));
-      color: var(--color-text-neutral-gray50, rgba(19, 34, 64, 0.95));
+      background: var(--card-bg-hover, rgba(19, 34, 64, 0.05));
+      color: var(--text-primary, rgba(19, 34, 64, 0.95));
     }
 
     .xftv0-sidebar-item.is-active {
-      color: var(--color-text-accent-regular, #1966ff);
-      background: var(--color-bg-accent-light, #ebf3ff);
+      color: var(--accent-text, #1966ff);
+      background: var(--accent-bg, #ebf3ff);
       font-weight: 500;
     }
 
     .xftv0-sidebar-group-title.is-selected {
-      color: var(--color-text-accent-regular, #1966ff);
+      color: var(--accent-text, #1966ff);
     }
 
     .xftv0-sidebar-item.level-2 {
@@ -95,7 +96,9 @@
       transform: rotate(-180deg);
     }
   </style>
+  <!-- /FROZEN -->
 
+  <!-- EDITABLE: 菜单项列表 - 菜单名称、图标、层级按业务需求配置 -->
   <div data-slot="sidebar_menu_slot">
     <button class="xftv0-sidebar-item" type="button" data-menu-item aria-current="false">
       <svg class="xftv0-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -154,5 +157,8 @@
       </div>
     </section>
   </div>
+  <!-- /EDITABLE -->
+  <!-- FROZEN: 侧边栏样式和容器结构 -->
+  <!-- /FROZEN -->
 
 </aside>

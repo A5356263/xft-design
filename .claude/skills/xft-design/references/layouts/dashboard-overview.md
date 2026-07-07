@@ -69,24 +69,52 @@ header -> key metrics -> primary work area -> secondary panels
 ## 7. HTML Skeleton
 
 ```html
+<!-- EDITABLE: 区域组合 - 按需求裁剪区域是否出现、调整区域顺序 -->
 <div class="xftv0-layout xftv0-layout-dashboard-overview">
-  <section data-region="header">
-    <!-- PAGE_HEADER_BLOCK -->
-  </section>
+  <!-- Surface 1：页面标题 -->
+  <div class="xftv0-surface">
+    <section data-region="header">
+      <!-- EDITABLE: 此处使用 references/blocks/page-header.html -->
+    </section>
+  </div>
 
-  <section data-region="key-metrics">
-    <!-- KEY_METRICS_BLOCK -->
-  </section>
+  <!-- Surface 2：关键指标 -->
+  <div class="xftv0-surface">
+    <section data-region="key-metrics">
+      <!-- EDITABLE: 此处使用 references/blocks/metric-cards.html -->
+    </section>
+  </div>
 
-  <section data-region="primary-work-area">
-    <!-- PRIMARY_WORK_AREA_BLOCK -->
-  </section>
+  <!-- Surface 3：主工作区 -->
+  <div class="xftv0-surface">
+    <section data-region="primary-work-area">
+      <!-- EDITABLE: 此处按任务使用 table、action-bar、detail-section -->
+    </section>
+  </div>
 
-  <section data-region="secondary-panels">
-    <!-- SECONDARY_PANELS_BLOCK -->
-  </section>
+  <!-- Surface 4（可选）：次级面板 -->
+  <div class="xftv0-surface">
+    <section data-region="secondary-panels">
+      <!-- EDITABLE: 此处使用 references/blocks/info-panel.html -->
+    </section>
+  </div>
 </div>
+<!-- /EDITABLE -->
 ```
+
+## 7.1 Composition
+
+默认包裹策略：
+
+- Dashboard 的每个模块通常独立成 Surface（指标卡、工作区、次级面板各自独立）。
+- Surface 之间由 Shell 的 content-inner gap（spacing-6）自动间距。
+- key-metrics 内部的指标卡排列由 metric-cards block 自身控制。
+
+裁剪规则：
+
+- 无 header 时省略 Surface 1。
+- 无次级面板时省略 Surface 4。
+- 指标卡与主工作区可合并为一个 Surface（指标卡作为工作区顶部摘要）。
 
 ## 8. Checklist
 

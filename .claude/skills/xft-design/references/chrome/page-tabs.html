@@ -3,6 +3,7 @@
   data-tabs-root
   aria-label="页面页签"
 >
+  <!-- FROZEN: 页签栏样式和容器结构 -->
   <style>
     .xftv0-page-tabs {
       --xftv0-page-tabs-height: 32px;
@@ -13,7 +14,7 @@
       width: 100%;
       height: var(--xftv0-page-tabs-height);
       background: #e7e9ec;
-      border-bottom: 1px solid var(--color-divider-neutral);
+      border-bottom: 1px solid var(--border-divider);
       color: rgba(19, 34, 64, 0.85);
       font-size: 12px;
       line-height: 20px;
@@ -143,8 +144,10 @@
       height: 16px;
     }
   </style>
+  <!-- /FROZEN -->
 
   <div class="xftv0-page-tabs-track">
+    <!-- EDITABLE: 标签页列表 - 标签名称按业务需求配置 -->
     <div class="xftv0-page-tabs-list" data-slot="page_tabs_slot">
       <button class="xftv0-page-tab" type="button" data-tab-trigger aria-selected="false">
         <span class="xftv0-page-tab-name">首页</span>
@@ -166,6 +169,8 @@
         </span>
       </button>
     </div>
+    <!-- /EDITABLE -->
+    <!-- FROZEN: 页签栏样式和容器结构 -->
   </div>
 
   <div class="xftv0-page-tabs-ops">
@@ -187,5 +192,6 @@
       </svg>
     </button>
   </div>
+  <!-- /FROZEN -->
 
 </div>

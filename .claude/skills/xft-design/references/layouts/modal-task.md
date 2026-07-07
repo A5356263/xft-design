@@ -67,20 +67,33 @@ modal header -> modal body -> footer actions
 ## 7. HTML Skeleton
 
 ```html
+<!-- EDITABLE: 区域组合 - 按需求裁剪区域是否出现、调整区域顺序 -->
 <div class="xftv0-layout xftv0-layout-modal-task" data-region="modal">
   <section data-region="modal-header">
-    <!-- modal component header -->
+    <!-- EDITABLE: 此处使用 references/components/ant/modal/component.html 的 header 部分 -->
   </section>
 
-  <section data-region="modal-body">
-    <!-- modal body task content -->
+  <section data-region="modal-body" style="padding: var(--space-6); overflow-y: auto;">
+    <!-- EDITABLE: 此处按任务使用 references/components/ant/form/component.html 或 table component -->
   </section>
 
-  <section data-region="footer-actions">
-    <!-- footer actions -->
+  <section data-region="footer-actions" style="padding: var(--space-4) var(--space-6); border-top: 1px solid var(--border-default);">
+    <!-- EDITABLE: 底部确认、取消、关闭或提交动作 -->
   </section>
 </div>
+<!-- /EDITABLE -->
 ```
+
+## 7.1 Composition
+
+Modal 不使用 `.xftv0-surface`（Modal 组件本身已提供容器）。
+
+间距规则：
+
+- modal-body padding: spacing-6（24px）。
+- footer-actions padding: spacing-4（16px）水平 spacing-6（24px），顶部 border 分隔。
+- modal-header 间距由 Modal component 内部定义，不在此层设置。
+- modal body 内无匹配 block 资产时，必须复用 overlay 已有的 class（`.xftv0-inline-note`、`.xftv0-checkbox-group`、`.xftv0-tag-row`、`.xft-btn`、`.xft-tag`）组织内容，配合 token inline style 控制间距。禁止发明新 class。
 
 ## 8. Checklist
 

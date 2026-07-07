@@ -1,4 +1,5 @@
 <style>
+  /* FROZEN: CSS变量定义、grid布局计算、控件尺寸/间距/hover/focus状态样式 */
   .xftv0-filter-region-wrapper {
     display: flex;
     flex-direction: column;
@@ -12,10 +13,10 @@
     --xftv0-filter-control-width: 240px;
     --xftv0-filter-control-height: 32px;
     --xftv0-filter-control-padding-inline: 11px;
-    --xftv0-filter-field-inline-gap: var(--spacing-2, 8px);
-    --xftv0-filter-field-row-gap: var(--spacing-4, 16px);
-    --xftv0-filter-field-column-gap: var(--spacing-6, 24px);
-    --xftv0-filter-action-gap: var(--spacing-3, 12px);
+    --xftv0-filter-field-inline-gap: var(--space-2, 8px);
+    --xftv0-filter-field-row-gap: var(--space-4, 16px);
+    --xftv0-filter-field-column-gap: var(--space-6, 24px);
+    --xftv0-filter-action-gap: var(--space-3, 12px);
     --xftv0-filter-field-block-width: calc(
       var(--xftv0-filter-label-width) +
       var(--xftv0-filter-field-inline-gap) +
@@ -24,8 +25,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    column-gap: var(--spacing-6, 24px);
-    row-gap: var(--spacing-6, 24px);
+    column-gap: var(--space-6, 24px);
+    row-gap: var(--space-6, 24px);
   }
 
   .xftv0-filter-region-fields {
@@ -57,10 +58,10 @@
 
   .xftv0-filter-region-field-label {
     width: var(--xftv0-filter-label-width);
-    color: var(--color-text-neutral-gray50, rgba(19, 34, 64, 0.95));
-    font-size: var(--font-size-large, 16px);
+    color: var(--text-primary, rgba(19, 34, 64, 0.95));
+    font-size: var(--text-base, 16px);
     line-height: 24px;
-    font-weight: var(--font-weight-regular, 400);
+    font-weight: var(--weight-regular, 400);
     white-space: nowrap;
     text-align: right;
   }
@@ -76,12 +77,12 @@
     width: 100%;
     height: var(--xftv0-filter-control-height);
     padding: 0 var(--xftv0-filter-control-padding-inline);
-    border: 1px solid var(--color-border-neutral, rgba(19, 34, 64, 0.15));
-    border-radius: var(--border-radius-regular, 6px);
-    background: var(--color-container-bg-neutral-bright, #fff);
-    color: var(--color-text-neutral-gray50, rgba(19, 34, 64, 0.95));
-    font-size: var(--font-size-regular, 14px);
-    font-family: var(--font-family-primary, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif);
+    border: 1px solid var(--border-default, rgba(19, 34, 64, 0.15));
+    border-radius: var(--radius-md, 6px);
+    background: var(--card-bg, #fff);
+    color: var(--text-primary, rgba(19, 34, 64, 0.95));
+    font-size: var(--text-sm, 14px);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif);
     outline: none;
     transition:
       border-color var(--motion-fast, 150ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
@@ -91,22 +92,22 @@
   .xftv0-filter-region-field-control .input::placeholder,
   .xftv0-filter-region-field-control .xftv0-input::placeholder,
   .xftv0-filter-region-field-control .xftv0-datepicker::placeholder {
-    color: var(--color-text-neutral-gray10, rgba(19, 34, 64, 0.25));
+    color: var(--text-disabled, rgba(19, 34, 64, 0.25));
   }
 
   .xftv0-filter-region-field-control .input:hover,
   .xftv0-filter-region-field-control .xftv0-input:hover,
   .xftv0-filter-region-field-control .xftv0-select:hover,
   .xftv0-filter-region-field-control .xftv0-datepicker:hover {
-    border-color: var(--color-border-accent-regular-hover, #4086ff);
+    border-color: var(--accent-border-hover, #4086ff);
   }
 
   .xftv0-filter-region-field-control .input:focus,
   .xftv0-filter-region-field-control .xftv0-input:focus,
   .xftv0-filter-region-field-control .xftv0-select:focus,
   .xftv0-filter-region-field-control .xftv0-datepicker:focus {
-    border-color: var(--color-border-accent-regular, #1966ff);
-    box-shadow: 0 0 0 2px var(--color-bg-accent-light, #ebf3ff);
+    border-color: var(--accent-border, #1966ff);
+    box-shadow: 0 0 0 2px var(--accent-bg, #ebf3ff);
   }
 
   .xftv0-filter-region-field-control select.input,
@@ -121,12 +122,12 @@
 
   .xftv0-filter-region-field-control select.input.is-placeholder,
   .xftv0-filter-region-field-control .xftv0-select.is-placeholder {
-    color: var(--color-text-neutral-gray10, rgba(19, 34, 64, 0.25));
+    color: var(--text-disabled, rgba(19, 34, 64, 0.25));
   }
 
   .xftv0-filter-region-field-control select.input option,
   .xftv0-filter-region-field-control .xftv0-select option {
-    color: var(--color-text-neutral-gray50, rgba(19, 34, 64, 0.95));
+    color: var(--text-primary, rgba(19, 34, 64, 0.95));
   }
 
   .xftv0-filter-region-actions {
@@ -151,12 +152,12 @@
     gap: 6px;
     height: var(--xftv0-filter-control-height);
     padding: 0 14px;
-    border: 1px solid var(--color-border-neutral, rgba(19, 34, 64, 0.15));
-    border-radius: var(--border-radius-regular, 6px);
-    background: var(--color-container-bg-neutral-bright, #fff);
-    color: var(--color-text-neutral-gray40, rgba(19, 34, 64, 0.85));
-    font-size: var(--font-size-regular, 14px);
-    font-family: var(--font-family-primary, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif);
+    border: 1px solid var(--border-default, rgba(19, 34, 64, 0.15));
+    border-radius: var(--radius-md, 6px);
+    background: var(--card-bg, #fff);
+    color: var(--text-secondary, rgba(19, 34, 64, 0.85));
+    font-size: var(--text-sm, 14px);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif);
     white-space: nowrap;
     cursor: pointer;
     transition:
@@ -167,28 +168,28 @@
 
   .xftv0-filter-region-actions .btn:hover,
   .xftv0-filter-region-actions .xftv0-button:hover {
-    border-color: var(--color-border-accent-regular, #1966ff);
-    color: var(--color-text-accent-regular, #1966ff);
+    border-color: var(--accent-border, #1966ff);
+    color: var(--accent-text, #1966ff);
   }
 
   .xftv0-filter-region-actions .btn:focus-visible,
   .xftv0-filter-region-actions .xftv0-button:focus-visible {
-    outline: 2px solid var(--color-border-accent-regular, #1966ff);
+    outline: 2px solid var(--accent-border, #1966ff);
     outline-offset: 2px;
   }
 
   .xftv0-filter-region-actions .btn-primary,
   .xftv0-filter-region-actions .xftv0-button-primary {
-    border-color: var(--color-border-accent-regular, #1966ff);
-    background: var(--color-bg-accent-regular, #1966ff);
-    color: var(--color-text-neutral-inverse50, #fff);
+    border-color: var(--accent-border, #1966ff);
+    background: var(--accent, #1966ff);
+    color: var(--text-on-dark, #fff);
   }
 
   .xftv0-filter-region-actions .btn-primary:hover,
   .xftv0-filter-region-actions .xftv0-button-primary:hover {
-    border-color: var(--color-border-accent-regular-hover, #4086ff);
-    background: var(--color-bg-accent-regular-hover, #4086ff);
-    color: var(--color-text-neutral-inverse50, #fff);
+    border-color: var(--accent-border-hover, #4086ff);
+    background: var(--accent-hover, #4086ff);
+    color: var(--text-on-dark, #fff);
   }
 
   .xftv0-filter-region-toggle-button {
@@ -199,10 +200,10 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--color-text-accent-regular, #1966ff);
-    font-size: var(--font-size-regular, 14px);
-    line-height: var(--font-height-regular, 1.6);
-    font-weight: var(--font-weight-regular, 400);
+    color: var(--accent-text, #1966ff);
+    font-size: var(--text-sm, 14px);
+    line-height: var(--leading-normal, 1.6);
+    font-weight: var(--weight-regular, 400);
     cursor: pointer;
   }
 
@@ -237,11 +238,14 @@
       justify-content: flex-start;
     }
   }
+  /* /FROZEN */
 </style>
 
+<!-- FROZEN: 外层容器结构和折叠根节点 -->
 <div class="xftv0-filter-region-wrapper">
   <div class="xftv0-filter-region" data-collapse-root data-collapse-expanded="false">
     <section class="xftv0-filter-region-fields">
+      <!-- EDITABLE: 筛选字段 - 按需求改字段数量、字段名称、字段类型 -->
       <div class="xftv0-filter-region-slot-group">
         <div class="xftv0-filter-region-field-item">
           <span class="xftv0-filter-region-field-label">姓名</span>
@@ -289,8 +293,10 @@
           </div>
         </div>
       </div>
+      <!-- /EDITABLE -->
     </section>
 
+    <!-- FROZEN: 查询/重置按钮和展开收起控件 -->
     <nav class="xftv0-filter-region-actions">
       <button class="xftv0-button btn" type="button">重置</button>
       <button class="xftv0-button xftv0-button-primary btn btn-primary" type="button">查询</button>
@@ -300,10 +306,13 @@
         <span class="xftv0-filter-region-toggle-arrow">▼</span>
       </button>
     </nav>
+    <!-- /FROZEN -->
   </div>
 </div>
+<!-- /FROZEN -->
 
 <script>
+  /* FROZEN: 字段宽度自适应计算、select placeholder同步、resize监听 */
   (function () {
     function clamp(value, min, max) {
       return Math.max(min, Math.min(max, value));
@@ -397,4 +406,5 @@
         .forEach(computeFieldMetrics);
     });
   })();
+  /* /FROZEN */
 </script>

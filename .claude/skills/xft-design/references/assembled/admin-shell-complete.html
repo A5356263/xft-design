@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Admin Shell — Pre-assembled</title>
+  <style>
+    /* ═══════════════════════════════════════════════
+       FROZEN: tokens.css — 设计系统 token
+       ═══════════════════════════════════════════════ */
+    :root {
+      --page-bg: #f3f4f6;
+      --page-bg-bright: #ffffff;
+      --page-bg-inverse: #132240;
+      --card-bg: #ffffff;
+      --card-bg-hover: rgba(19, 34, 64, 0.05);
+      --card-bg-active: rgba(19, 34, 64, 0.1);
+      --card-bg-subtle: rgba(19, 34, 64, 0.02);
+      --card-bg-muted: rgba(19, 34, 64, 0.05);
+      --card-bg-muted-hover: rgba(19, 34, 64, 0.1);
+      --card-bg-muted-active: rgba(19, 34, 64, 0.15);
+      --card-bg-inverse: rgba(19, 34, 64, 0.95);
+      --text-primary: rgba(19, 34, 64, 0.95);
+      --text-secondary: rgba(19, 34, 64, 0.85);
+      --text-tertiary: rgba(19, 34, 64, 0.65);
+      --text-quaternary: rgba(19, 34, 64, 0.45);
+      --text-disabled: rgba(19, 34, 64, 0.25);
+      --text-on-dark: #ffffff;
+      --text-on-dark-secondary: rgba(255, 255, 255, 0.9);
+      --text-on-dark-tertiary: rgba(255, 255, 255, 0.7);
+      --text-on-dark-disabled: rgba(255, 255, 255, 0.5);
+      --border-default: rgba(19, 34, 64, 0.15);
+      --border-divider: rgba(19, 34, 64, 0.1);
+      --accent: #1966ff;
+      --accent-hover: #4086ff;
+      --accent-active: #0b50d9;
+      --accent-bg: #EBF3FF;
+      --accent-bg-hover: #D4E5FF;
+      --accent-bg-active: #99C2FF;
+      --accent-bg-subtle: #F5F8FF;
+      --accent-border: #1966ff;
+      --accent-border-hover: #4086ff;
+      --accent-border-active: #0b50d9;
+      --accent-text: #1966ff;
+      --accent-text-hover: #4086ff;
+      --accent-text-active: #0b50d9;
+      --error: #fa4332;
+      --error-hover: #ff6052;
+      --error-active: #d93021;
+      --error-bg: #fff3f2;
+      --error-bg-hover: #ffdcd9;
+      --error-bg-active: #ffb9b2;
+      --error-border: #fa4332;
+      --error-border-hover: #ff6052;
+      --error-border-active: #d93021;
+      --error-border-light: #ffb9b2;
+      --error-text: #fa4332;
+      --error-text-hover: #ff6052;
+      --error-text-active: #d93021;
+      --warning: #ff9326;
+      --warning-hover: #ffac4d;
+      --warning-active: #e57717;
+      --warning-bg: #fff7e8;
+      --warning-bg-hover: #ffe8bf;
+      --warning-bg-active: #ffdba6;
+      --warning-border: #ff9326;
+      --warning-border-light: #ffdba6;
+      --warning-text: #e57717;
+      --warning-text-hover: #ff9326;
+      --warning-text-active: #a64d08;
+      --success: #0ac767;
+      --success-hover: #31de88;
+      --success-active: #00a653;
+      --success-bg: #edfaf4;
+      --success-bg-hover: #c2f2da;
+      --success-bg-active: #8eedbe;
+      --success-border: #0ac767;
+      --success-border-light: #8eedbe;
+      --success-text: #0ac767;
+      --success-text-hover: #31de88;
+      --success-text-active: #00a653;
+      --info: #1966ff;
+      --info-hover: #4086ff;
+      --info-active: #0b50d9;
+      --info-bg: #ebf3ff;
+      --info-bg-hover: #d4e5ff;
+      --info-bg-active: #99c2ff;
+      --info-border: #1966ff;
+      --info-border-light: #99c2ff;
+      --info-text: #1966ff;
+      --info-text-hover: #4086ff;
+      --info-text-active: #0b50d9;
+      --text-xs: 12px;
+      --text-sm: 14px;
+      --text-base: 16px;
+      --text-h6: 14px;
+      --text-h5: 16px;
+      --text-h4: 18px;
+      --text-h3: 20px;
+      --text-h2: 24px;
+      --text-h1: 32px;
+      --weight-regular: 400;
+      --weight-bold: 600;
+      --leading-tight: 1.37;
+      --leading-normal: 1.6;
+      --leading-loose: 1.75;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 12px;
+      --space-0: 0;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-7: 32px;
+      --space-8: 40px;
+      --space-9: 48px;
+      --space-10: 64px;
+      --space-11: 80px;
+      --space-12: 160px;
+      --shadow-toast: 0px 4px 12px 0 rgba(19, 34, 64, 0.08);
+      --shadow-card: 0 8px 20px 0 rgba(19, 34, 64, 0.16);
+      --shadow-modal: 0 12px 32px 0 rgba(19, 34, 64, 0.2);
+      --shadow-float: 0 4px 16px 0 rgba(25, 102, 255, 0.3);
+      --shadow-sticky-bottom: 0 -4px 12px 0 rgba(19, 34, 64, 0.05);
+      --shadow-subtle: 0 2px 8px 0 rgba(19, 34, 64, 0.04);
+      --motion-fast: 150ms;
+      --motion-base: 220ms;
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* ═══════════════════════════════════════════════
+       FROZEN: Shell 布局
+       ═══════════════════════════════════════════════ */
+    :root {
+      --xftv0-shell-topbar-height: 48px;
+      --xftv0-shell-sidebar-width: 188px;
+      --xftv0-shell-tabs-height: 32px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text-primary);
+      background: var(--page-bg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 22px;
+      overflow: hidden;
+    }
+
+    .xftv0-admin-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-bg);
+    }
+
+    .xftv0-admin-shell-topbar-slot {
+      flex: 0 0 var(--xftv0-shell-topbar-height);
+      min-height: var(--xftv0-shell-topbar-height);
+    }
+
+    .xftv0-admin-shell-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      min-width: 0;
+      background: #ffffff;
+    }
+
+    .xftv0-admin-shell-sidebar-slot {
+      width: var(--xftv0-shell-sidebar-width);
+      flex: 0 0 var(--xftv0-shell-sidebar-width);
+      min-width: var(--xftv0-shell-sidebar-width);
+      min-height: 0;
+    }
+
+    .xftv0-admin-shell-main {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    .xftv0-admin-shell-tabs-slot {
+      flex: 0 0 auto;
+      min-height: var(--xftv0-shell-tabs-height);
+    }
+
+    .xftv0-admin-shell-content {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      background: var(--page-bg);
+      padding: var(--space-6);
+    }
+
+    .xftv0-admin-shell-content-inner {
+      min-height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .xftv0-surface {
+      background: var(--card-bg);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+    }
+
+    .xftv0-surface--nested {
+      background: var(--card-bg);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+    }
+
+    .xftv0-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    /* ═══════════════════════════════════════════════
+       FROZEN: Topbar 样式
+       ═══════════════════════════════════════════════ */
+    .xftv0-topbar {
+      --xftv0-topbar-height: 48px;
+      --xftv0-topbar-gradient-start: #3c8aff;
+      --xftv0-topbar-gradient-end: #4255ff;
+      --xftv0-topbar-text: rgba(249, 249, 250, 0.98);
+      --xftv0-topbar-text-muted: rgba(255, 255, 255, 0.72);
+      --xftv0-topbar-hover: rgba(249, 249, 250, 0.1);
+
+      height: var(--xftv0-topbar-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 16px 0 14px;
+      background: linear-gradient(117.84deg, var(--xftv0-topbar-gradient-start), var(--xftv0-topbar-gradient-end));
+      color: var(--xftv0-topbar-text);
+    }
+
+    .xftv0-topbar *,
+    .xftv0-topbar *::before,
+    .xftv0-topbar *::after { box-sizing: border-box; }
+    .xftv0-topbar button { font: inherit; }
+
+    .xftv0-topbar-left,
+    .xftv0-topbar-center,
+    .xftv0-topbar-right {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .xftv0-topbar-left { flex: 1 1 auto; gap: 8px; }
+    .xftv0-topbar-center { flex: 0 0 auto; }
+    .xftv0-topbar-right { flex: 0 0 auto; gap: 4px; }
+
+    .xftv0-topbar-brand {
+      padding: 0 16px 0 6px;
+      color: var(--xftv0-topbar-text);
+      font-size: 22px;
+      line-height: 26px;
+      font-family: "Alimama_ShuHeiTi_Bold", "PingFang SC", "Microsoft YaHei", sans-serif;
+      white-space: nowrap;
+    }
+
+    .xftv0-topbar-divider {
+      width: 1px; height: 18px;
+      background: rgba(255, 255, 255, 0.2);
+      flex: 0 0 1px; margin: 0 4px;
+    }
+
+    .xftv0-topbar-chip,
+    .xftv0-topbar-action,
+    .xftv0-topbar-user,
+    .xftv0-topbar-search {
+      border: 0; background: transparent; color: inherit;
+      border-radius: 6px; display: inline-flex; align-items: center;
+      cursor: pointer; min-width: 0;
+    }
+
+    .xftv0-topbar-chip, .xftv0-topbar-user { padding: 4px 8px 4px 6px; gap: 4px; }
+    .xftv0-topbar-action { padding: 4px; justify-content: center; }
+
+    .xftv0-topbar-chip:hover,
+    .xftv0-topbar-action:hover,
+    .xftv0-topbar-user:hover { background: var(--xftv0-topbar-hover); }
+
+    .xftv0-topbar-search {
+      width: 240px; height: 32px; gap: 6px; padding: 0 8px;
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--xftv0-topbar-text-muted);
+    }
+    .xftv0-topbar-search:hover { background: rgba(255, 255, 255, 0.34); }
+
+    .xftv0-topbar-search-label,
+    .xftv0-topbar-chip-label,
+    .xftv0-topbar-user-name {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .xftv0-topbar-chip-label, .xftv0-topbar-user-name { font-size: 14px; line-height: 22px; }
+
+    .xftv0-topbar-user-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #1966ff; color: #fff; font-size: 11px; flex: 0 0 28px;
+    }
+
+    .xftv0-topbar-icon { width: 16px; height: 16px; flex: 0 0 16px; }
+    .xftv0-topbar-icon-lg { width: 24px; height: 24px; flex: 0 0 24px; }
+    .xftv0-topbar-caret { width: 8px; height: 8px; flex: 0 0 8px; }
+
+    /* ═══════════════════════════════════════════════
+       FROZEN: Sidebar Menu 样式
+       ═══════════════════════════════════════════════ */
+    .xftv0-sidebar-menu {
+      --xftv0-sidebar-width: 188px;
+      --xftv0-sidebar-item-height: 40px;
+
+      width: var(--xftv0-sidebar-width);
+      flex: 0 0 var(--xftv0-sidebar-width);
+      background: var(--card-bg);
+      border-right: 1px solid var(--border-divider);
+      padding: 8px 2px 0 8px;
+      overflow-y: auto; overflow-x: hidden;
+    }
+
+    .xftv0-sidebar-menu *,
+    .xftv0-sidebar-menu *::before,
+    .xftv0-sidebar-menu *::after { box-sizing: border-box; }
+    .xftv0-sidebar-menu button { font: inherit; }
+
+    .xftv0-sidebar-item,
+    .xftv0-sidebar-group-title {
+      width: 100%; min-width: 0;
+      height: var(--xftv0-sidebar-item-height);
+      display: flex; align-items: center; gap: 4px;
+      padding: 8px 4px 8px 8px; margin-bottom: 8px;
+      border: 0; border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer; font-size: 14px; line-height: 24px;
+      text-align: left; transition: background 0.15s ease;
+    }
+
+    .xftv0-sidebar-item:hover,
+    .xftv0-sidebar-group-title:hover {
+      background: var(--card-bg-hover);
+      color: var(--text-primary);
+    }
+
+    .xftv0-sidebar-item.is-active {
+      color: var(--accent-text);
+      background: var(--accent-bg);
+      font-weight: 500;
+    }
+
+    .xftv0-sidebar-group-title.is-selected { color: var(--accent-text); }
+    .xftv0-sidebar-item.level-2 { padding-left: 36px; }
+
+    .xftv0-sidebar-icon { width: 24px; height: 24px; flex: 0 0 24px; color: inherit; }
+    .xftv0-sidebar-label { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .xftv0-sidebar-arrow { width: 16px; height: 16px; flex: 0 0 16px; color: inherit; transition: transform 0.2s ease; }
+    .xftv0-sidebar-group-title[aria-expanded="false"] .xftv0-sidebar-arrow { transform: rotate(-180deg); }
+
+    /* ═══════════════════════════════════════════════
+       FROZEN: Page Tabs 样式
+       ═══════════════════════════════════════════════ */
+    .xftv0-page-tabs {
+      --xftv0-page-tabs-height: 32px;
+      --xftv0-page-tabs-item-width: 128px;
+      --xftv0-page-tabs-right-width: 112px;
+
+      display: flex; width: 100%;
+      height: var(--xftv0-page-tabs-height);
+      background: #e7e9ec;
+      border-bottom: 1px solid var(--border-divider);
+      color: rgba(19, 34, 64, 0.85);
+      font-size: 12px; line-height: 20px;
+    }
+
+    .xftv0-page-tabs *,
+    .xftv0-page-tabs *::before,
+    .xftv0-page-tabs *::after { box-sizing: border-box; }
+    .xftv0-page-tabs button { font: inherit; }
+
+    .xftv0-page-tabs-track { display: flex; flex: 1 1 auto; overflow: hidden; min-width: 0; }
+    .xftv0-page-tabs-list { display: flex; min-width: 0; }
+
+    .xftv0-page-tab {
+      position: relative; display: flex; align-items: center; gap: 8px;
+      width: var(--xftv0-page-tabs-item-width);
+      flex: 0 0 var(--xftv0-page-tabs-item-width);
+      height: var(--xftv0-page-tabs-height);
+      padding: 6px 12px; border: 0;
+      border-radius: 8px 8px 0 0;
+      background: transparent; color: inherit; cursor: pointer;
+    }
+
+    .xftv0-page-tab::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 1px; height: 16px;
+      background: rgba(19, 34, 64, 0.1);
+    }
+
+    .xftv0-page-tab:first-child::before,
+    .xftv0-page-tab.is-active::before,
+    .xftv0-page-tab:hover::before,
+    .xftv0-page-tab.is-active + .xftv0-page-tab::before,
+    .xftv0-page-tab:hover + .xftv0-page-tab::before { width: 0; }
+
+    .xftv0-page-tab-name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .xftv0-page-tab-close {
+      width: 16px; height: 16px; flex: 0 0 16px;
+      display: none; align-items: center; justify-content: center;
+      border-radius: 50%; background: transparent;
+    }
+
+    .xftv0-page-tab:hover { background: #dcdee2; }
+    .xftv0-page-tab:hover .xftv0-page-tab-close,
+    .xftv0-page-tab.is-active .xftv0-page-tab-close { display: inline-flex; }
+    .xftv0-page-tab.is-active { background: #f3f4f6; color: rgba(19, 34, 64, 0.95); }
+
+    .xftv0-page-tabs-ops {
+      width: var(--xftv0-page-tabs-right-width);
+      flex: 0 0 var(--xftv0-page-tabs-right-width);
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 4px 16px 4px 8px;
+      background: #f3f4f6;
+      box-shadow: -4px 0 12px rgba(19, 34, 64, 0.08);
+    }
+
+    .xftv0-page-tabs-op {
+      width: 24px; height: 24px; border: 0; border-radius: 4px;
+      background: transparent; color: rgba(19, 34, 64, 0.65);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .xftv0-page-tabs-op:hover { background: rgba(19, 34, 64, 0.05); }
+    .xftv0-page-tabs-op svg, .xftv0-page-tab-close svg { width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+  <!-- FROZEN: 页面壳 + topbar + sidebar + page-tabs 已拼合 -->
+  <div class="xftv0-admin-shell">
+
+    <!-- ── Topbar ── -->
+    <div class="xftv0-admin-shell-topbar-slot">
+      <header class="xftv0-topbar" data-disclosure-root aria-label="顶部导航">
+        <div class="xftv0-topbar-left">
+          <div class="xftv0-topbar-brand">企业管理台</div>
+          <button class="xftv0-topbar-chip" type="button" data-disclosure-trigger data-disclosure-id="topbar-tenant" aria-expanded="false">
+            <svg class="xftv0-topbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 19.5h14" /><path d="M7 18V8.2l5-3 5 3V18" /><path d="M9.5 10.5h5" />
+            </svg>
+            <span class="xftv0-topbar-chip-label">杭州示例企业</span>
+            <svg class="xftv0-topbar-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="xftv0-topbar-divider"></div>
+          <!-- EDITABLE: 应用导航 - 按业务需求配置导航入口 -->
+          <div data-slot="topbar_app_nav_slot">
+            <button class="xftv0-topbar-chip" type="button">
+              <svg class="xftv0-topbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="4" y="4" width="6" height="6" rx="1.5" />
+                <rect x="14" y="4" width="6" height="6" rx="1.5" />
+                <rect x="4" y="14" width="6" height="6" rx="1.5" />
+                <rect x="14" y="14" width="6" height="6" rx="1.5" />
+              </svg>
+              <span class="xftv0-topbar-chip-label">应用中心</span>
+            </button>
+          </div>
+          <!-- /EDITABLE -->
+        </div>
+
+        <div class="xftv0-topbar-center">
+          <button class="xftv0-topbar-search" type="button" aria-label="全局搜索">
+            <svg class="xftv0-topbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" />
+            </svg>
+            <span class="xftv0-topbar-search-label">搜索菜单、页面或成员</span>
+          </button>
+        </div>
+
+        <div class="xftv0-topbar-right">
+          <button class="xftv0-topbar-action" type="button" aria-label="消息中心">
+            <svg class="xftv0-topbar-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6.5 10a5.5 5.5 0 1 1 11 0v2.2c0 2.2 1.1 4 2.5 4.8H4c1.4-.8 2.5-2.6 2.5-4.8V10Z" />
+              <path d="M10.2 19a2 2 0 0 0 3.6 0" />
+            </svg>
+          </button>
+          <button class="xftv0-topbar-action" type="button" aria-label="帮助中心">
+            <svg class="xftv0-topbar-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" /><path d="M12 10.5v5" /><circle cx="12" cy="7.8" r=".8" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <div class="xftv0-topbar-divider"></div>
+          <!-- EDITABLE: 用户信息 - 用户名和头像按实际用户展示 -->
+          <button class="xftv0-topbar-user" type="button" data-disclosure-trigger data-disclosure-id="topbar-user" aria-expanded="false">
+            <span class="xftv0-topbar-user-avatar">用</span>
+            <span class="xftv0-topbar-user-name">用户名</span>
+            <svg class="xftv0-topbar-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <!-- /EDITABLE -->
+        </div>
+      </header>
+    </div>
+
+    <div class="xftv0-admin-shell-body">
+
+      <!-- ── Sidebar Menu ── -->
+      <div class="xftv0-admin-shell-sidebar-slot">
+        <aside class="xftv0-sidebar-menu" data-menu-root aria-label="左侧菜单">
+          <!-- EDITABLE: 菜单项列表 - 菜单名称、图标、层级按业务需求配置 -->
+          <div data-slot="sidebar_menu_slot">
+            <button class="xftv0-sidebar-item" type="button" data-menu-item aria-current="false">
+              <svg class="xftv0-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" />
+                <rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" />
+              </svg>
+              <span class="xftv0-sidebar-label">工作台</span>
+            </button>
+
+            <section data-menu-group>
+              <button class="xftv0-sidebar-group-title is-selected" type="button" data-menu-toggle aria-expanded="true">
+                <svg class="xftv0-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M8 6.5h11" /><path d="M8 12h11" /><path d="M8 17.5h11" />
+                  <circle cx="4.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+                  <circle cx="4.5" cy="12" r=".8" fill="currentColor" stroke="none" />
+                  <circle cx="4.5" cy="17.5" r=".8" fill="currentColor" stroke="none" />
+                </svg>
+                <span class="xftv0-sidebar-label">员工台账</span>
+                <svg class="xftv0-sidebar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m6 15 6-6 6 6" />
+                </svg>
+              </button>
+              <div data-menu-panel>
+                <button class="xftv0-sidebar-item level-2 is-active" type="button" data-menu-item aria-current="page">
+                  <span class="xftv0-sidebar-label">员工台账列表</span>
+                </button>
+                <button class="xftv0-sidebar-item level-2" type="button" data-menu-item aria-current="false">
+                  <span class="xftv0-sidebar-label">成员分组</span>
+                </button>
+              </div>
+            </section>
+
+            <section data-menu-group>
+              <button class="xftv0-sidebar-group-title" type="button" data-menu-toggle aria-expanded="false">
+                <svg class="xftv0-sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M8 6.5h11" /><path d="M8 12h11" /><path d="M8 17.5h11" />
+                  <circle cx="4.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+                  <circle cx="4.5" cy="12" r=".8" fill="currentColor" stroke="none" />
+                  <circle cx="4.5" cy="17.5" r=".8" fill="currentColor" stroke="none" />
+                </svg>
+                <span class="xftv0-sidebar-label">系统设置</span>
+                <svg class="xftv0-sidebar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m6 15 6-6 6 6" />
+                </svg>
+              </button>
+              <div data-menu-panel hidden>
+                <button class="xftv0-sidebar-item level-2" type="button" data-menu-item aria-current="false">
+                  <span class="xftv0-sidebar-label">字段配置</span>
+                </button>
+              </div>
+            </section>
+          </div>
+          <!-- /EDITABLE -->
+        </aside>
+      </div>
+
+      <!-- ── Main Content ── -->
+      <main class="xftv0-admin-shell-main">
+
+        <!-- ── Page Tabs ── -->
+        <div class="xftv0-admin-shell-tabs-slot">
+          <div class="xftv0-page-tabs" data-tabs-root aria-label="页面页签">
+            <div class="xftv0-page-tabs-track">
+              <!-- EDITABLE: 标签页列表 - 标签名称按业务需求配置 -->
+              <div class="xftv0-page-tabs-list" data-slot="page_tabs_slot">
+                <button class="xftv0-page-tab" type="button" data-tab-trigger aria-selected="false">
+                  <span class="xftv0-page-tab-name">首页</span>
+                </button>
+                <button class="xftv0-page-tab" type="button" data-tab-trigger aria-selected="false">
+                  <span class="xftv0-page-tab-name">组织管理</span>
+                  <span class="xftv0-page-tab-close" data-tab-close aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M3.71 3.71a1 1 0 011.41 0L8 6.59l2.88-2.88a1 1 0 111.41 1.41L9.41 8l2.88 2.88a1 1 0 01-1.41 1.41L8 9.41l-2.88 2.88a1 1 0 01-1.41-1.41L6.59 8 3.71 5.12a1 1 0 010-1.41z" />
+                    </svg>
+                  </span>
+                </button>
+                <button class="xftv0-page-tab is-active" type="button" data-tab-trigger aria-selected="true">
+                  <span class="xftv0-page-tab-name">员工台账列表</span>
+                  <span class="xftv0-page-tab-close" data-tab-close aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M3.71 3.71a1 1 0 011.41 0L8 6.59l2.88-2.88a1 1 0 111.41 1.41L9.41 8l2.88 2.88a1 1 0 01-1.41 1.41L8 9.41l-2.88 2.88a1 1 0 01-1.41-1.41L6.59 8 3.71 5.12a1 1 0 010-1.41z" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <!-- /EDITABLE -->
+            </div>
+
+            <div class="xftv0-page-tabs-ops">
+              <button class="xftv0-page-tabs-op" type="button" aria-label="上一页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
+              <button class="xftv0-page-tabs-op" type="button" aria-label="下一页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+              </button>
+              <button class="xftv0-page-tabs-op" type="button" aria-label="更多页签">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Page Content ── -->
+        <section class="xftv0-admin-shell-content">
+          <div class="xftv0-admin-shell-content-inner">
+            <!-- /FROZEN -->
+            <!-- EDITABLE: 页面主内容 - 按 layout 骨架填充，使用 .xftv0-surface 包裹区域组 -->
+            <!-- PAGE_CONTENT_SLOT -->
+            <!-- /EDITABLE -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- EDITABLE: 弹层内容 - 按需求添加 modal/drawer -->
+    <div id="overlay-root">
+      <!-- OVERLAY_SLOT -->
+    </div>
+    <!-- /EDITABLE -->
+  </div>
+  <!-- /FROZEN -->
+</body>
+</html>

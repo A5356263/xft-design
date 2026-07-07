@@ -1,3 +1,4 @@
+<!-- FROZEN: 弹层样式 -->
 <style>
   :root {
     --copy-modal-width: 740px;
@@ -24,9 +25,9 @@
     flex-direction: column;
     width: min(100%, var(--copy-modal-width));
     max-height: var(--copy-modal-max-height);
-    background: var(--color-container-bg-neutral-bright);
-    border-radius: var(--border-radius-large);
-    box-shadow: var(--shadow-regular-bottom);
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
     overflow: hidden;
   }
 
@@ -34,18 +35,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-3);
-    padding: var(--spacing-4) var(--spacing-5);
-    border-bottom: 1px solid var(--color-divider-neutral);
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--border-divider);
     flex-shrink: 0;
   }
 
   .xft-modal-title {
     margin: 0;
-    font-size: var(--font-size-heading-5);
-    line-height: var(--font-height-tight);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text-neutral-gray50);
+    font-size: var(--text-h5);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
   }
 
   .xft-modal-close {
@@ -56,9 +57,9 @@
     height: 24px;
     padding: 0;
     border: 0;
-    border-radius: var(--border-radius-small);
+    border-radius: var(--radius-sm);
     background: transparent;
-    color: var(--color-text-neutral-gray30);
+    color: var(--text-tertiary);
     font-size: 18px;
     line-height: 1;
     cursor: pointer;
@@ -67,39 +68,39 @@
 
   .xft-modal-body {
     flex: 1 1 auto;
-    padding: var(--spacing-5);
+    padding: var(--space-5);
     overflow-y: auto;
-    color: var(--color-text-neutral-gray40);
-    font-size: var(--font-size-regular);
-    line-height: var(--font-height-regular);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
   }
 
   .xft-modal-footer {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--spacing-2);
-    padding: 12px var(--spacing-5);
-    border-top: 1px solid var(--color-divider-neutral);
+    gap: var(--space-2);
+    padding: 12px var(--space-5);
+    border-top: 1px solid var(--border-divider);
     flex-shrink: 0;
   }
 
   .xftv0-checkbox-group {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-3);
-    margin-top: var(--spacing-4);
+    gap: var(--space-3);
+    margin-top: var(--space-4);
   }
 
   .xftv0-checkbox-chip {
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-2);
-    padding: var(--spacing-2) var(--spacing-3);
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
     border-radius: 999px;
-    border: 1px solid var(--color-divider-neutral);
-    background: var(--color-container-bg-neutral-lightgray);
-    color: var(--color-text-neutral-gray50);
+    border: 1px solid var(--border-divider);
+    background: var(--card-bg-subtle);
+    color: var(--text-primary);
   }
 
   .xftv0-checkbox-chip input {
@@ -107,14 +108,14 @@
   }
 
   .xftv0-inline-note {
-    color: var(--color-text-neutral-gray30);
+    color: var(--text-tertiary);
   }
 
   .xftv0-tag-row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-2);
-    margin-top: var(--spacing-4);
+    gap: var(--space-2);
+    margin-top: var(--space-4);
   }
 
   .xftv0-tag {
@@ -123,9 +124,9 @@
     height: 28px;
     padding: 0 10px;
     border-radius: 999px;
-    background: var(--color-container-bg-neutral-lightgray);
-    color: var(--color-text-neutral-gray40);
-    font-size: var(--font-size-small);
+    background: var(--card-bg-subtle);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
   }
 
   .xft-btn {
@@ -134,12 +135,12 @@
     justify-content: center;
     height: 32px;
     padding: 0 14px;
-    border: 1px solid var(--color-border-neutral);
-    border-radius: var(--border-radius-regular);
-    background: var(--color-container-bg-neutral-bright);
-    color: var(--color-text-neutral-gray40);
-    font-size: var(--font-size-regular);
-    font-weight: var(--font-weight-regular);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-regular);
     white-space: nowrap;
     cursor: pointer;
     transition:
@@ -150,33 +151,33 @@
   }
 
   .xft-btn:hover {
-    border-color: var(--color-border-accent-regular);
-    color: var(--color-text-accent-regular);
+    border-color: var(--accent-border);
+    color: var(--accent-text);
   }
 
   .xft-btn:focus-visible {
-    outline: 2px solid var(--color-border-accent-regular);
+    outline: 2px solid var(--accent-border);
     outline-offset: 2px;
   }
 
   .xft-btn[disabled] {
-    color: var(--color-text-neutral-gray10);
-    border-color: var(--color-border-neutral);
-    background: var(--color-container-bg-neutral-gray);
+    color: var(--text-disabled);
+    border-color: var(--border-default);
+    background: var(--card-bg-muted);
     cursor: not-allowed;
     box-shadow: none;
   }
 
   .xft-btn-primary {
-    border-color: var(--color-border-accent-regular);
-    background: var(--color-bg-accent-regular);
-    color: var(--color-text-neutral-inverse50);
+    border-color: var(--accent-border);
+    background: var(--accent);
+    color: var(--text-on-dark);
   }
 
   .xft-btn-primary:hover {
-    border-color: var(--color-border-accent-regular-hover);
-    background: var(--color-bg-accent-regular-hover);
-    color: var(--color-text-neutral-inverse50);
+    border-color: var(--accent-border-hover);
+    background: var(--accent-hover);
+    color: var(--text-on-dark);
   }
 
   @media (max-width: 640px) {
@@ -196,29 +197,37 @@
     }
   }
 </style>
+<!-- /FROZEN -->
 
-<section class="xft-modal-overlay" id="copy-modal" data-overlay aria-hidden="true" hidden>
-  <div class="xft-modal">
-    <header class="xft-modal-header">
-      <h2 class="xft-modal-title">复制配置</h2>
-      <button class="xft-modal-close" type="button" aria-label="关闭" data-overlay-close>&times;</button>
+<!-- FROZEN: 弹层壳结构 - 外层容器、遮罩、标题栏、关闭按钮 -->
+<section class=”xft-modal-overlay” id=”copy-modal” data-overlay aria-hidden=”true” hidden>
+  <div class=”xft-modal”>
+    <header class=”xft-modal-header”>
+      <h2 class=”xft-modal-title”>复制配置</h2>
+      <button class=”xft-modal-close” type=”button” aria-label=”关闭” data-overlay-close>&times;</button>
     </header>
-    <div class="xft-modal-body">
-      <div class="xftv0-inline-note">从“华东大区标准模板”复制基础配置到当前对象。</div>
-      <div class="xftv0-checkbox-group">
-        <label class="xftv0-checkbox-chip"><input type="checkbox" checked />复制基础信息</label>
-        <label class="xftv0-checkbox-chip"><input type="checkbox" checked />复制权限配置</label>
-        <label class="xftv0-checkbox-chip"><input type="checkbox" />复制提醒规则</label>
+    <!-- /FROZEN -->
+    <!-- EDITABLE: 弹层内容区 - body 内容、表单字段 -->
+    <div class=”xft-modal-body”>
+      <div class=”xftv0-inline-note”>从”华东大区标准模板”复制基础配置到当前对象。</div>
+      <div class=”xftv0-checkbox-group”>
+        <label class=”xftv0-checkbox-chip”><input type=”checkbox” checked />复制基础信息</label>
+        <label class=”xftv0-checkbox-chip”><input type=”checkbox” checked />复制权限配置</label>
+        <label class=”xftv0-checkbox-chip”><input type=”checkbox” />复制提醒规则</label>
       </div>
-      <div class="xftv0-tag-row">
-        <span class="xftv0-tag">组织架构</span>
-        <span class="xftv0-tag">审批流</span>
-        <span class="xftv0-tag">通知设置</span>
+      <div class=”xftv0-tag-row”>
+        <span class=”xftv0-tag”>组织架构</span>
+        <span class=”xftv0-tag”>审批流</span>
+        <span class=”xftv0-tag”>通知设置</span>
       </div>
     </div>
-    <footer class="xft-modal-footer">
-      <button class="xft-btn" type="button" data-overlay-close>取消</button>
-      <button class="xft-btn xft-btn-primary" type="button">开始复制</button>
+    <!-- /EDITABLE -->
+    <!-- EDITABLE: 弹层底部操作区 - 确认按钮文案 -->
+    <footer class=”xft-modal-footer”>
+      <button class=”xft-btn” type=”button” data-overlay-close>取消</button>
+      <button class=”xft-btn xft-btn-primary” type=”button”>开始复制</button>
     </footer>
+    <!-- /EDITABLE -->
   </div>
 </section>
+<!-- /FROZEN -->

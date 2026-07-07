@@ -6,30 +6,31 @@
     <title>表单组件参考</title>
     <link rel="stylesheet" href="../../../../design-systems/tokens.css" />
     <style>
+      /* FROZEN: CSS变量、表单布局、label宽度、间距、状态样式 */
       :root {
-        --form-item-gap: var(--spacing-6);
+        --form-item-gap: var(--space-6);
         --form-label-width: 100px;
-        --form-label-padding-inline: 0 var(--spacing-3);
+        --form-label-padding-inline: 0 var(--space-3);
         --form-control-height: 32px;
         --form-control-padding-inline: 11px;
-        --form-control-radius: var(--border-radius-regular);
-        --form-help-gap: var(--spacing-1);
+        --form-control-radius: var(--radius-md);
+        --form-help-gap: var(--space-1);
       }
 
       * { box-sizing: border-box; }
 
       body {
         margin: 0;
-        padding: var(--spacing-8);
-        background: var(--color-layout-bg-neutral-gray);
-        color: var(--color-text-neutral-gray50);
-        font-family: var(--font-family-primary);
+        padding: var(--space-8);
+        background: var(--page-bg);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
       }
 
       .demo-page {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-6);
+        gap: var(--space-6);
         max-width: 960px;
         margin: 0 auto;
       }
@@ -37,26 +38,26 @@
       .demo-card {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-4);
-        padding: var(--spacing-6);
-        border: 1px solid var(--color-border-neutral);
-        border-radius: var(--border-radius-large);
-        background: var(--color-container-bg-neutral-bright);
-        box-shadow: var(--shadow-small-bottom);
+        gap: var(--space-4);
+        padding: var(--space-6);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-lg);
+        background: var(--card-bg);
+        box-shadow: var(--shadow-toast);
       }
 
       .demo-title {
         margin: 0;
-        font-size: var(--font-size-heading-4);
-        line-height: var(--font-height-tight);
-        font-weight: var(--font-weight-bold);
+        font-size: var(--text-h4);
+        line-height: var(--leading-tight);
+        font-weight: var(--weight-bold);
       }
 
       .demo-note {
         margin: 0;
-        color: var(--color-text-neutral-gray30);
-        font-size: var(--font-size-small);
-        line-height: var(--font-height-regular);
+        color: var(--text-tertiary);
+        font-size: var(--text-xs);
+        line-height: var(--leading-normal);
       }
 
       /* ── 演示舞台：限制最大宽度，避免表单横向无限拉长 ── */
@@ -64,7 +65,7 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--spacing-4);
+        gap: var(--space-4);
         max-width: 600px;
       }
 
@@ -102,9 +103,9 @@
         align-items: center;
         min-height: var(--form-control-height);
         padding: var(--form-label-padding-inline);
-        font-size: var(--font-size-regular);
-        line-height: var(--font-height-regular);
-        color: var(--color-text-neutral-gray40);
+        font-size: var(--text-sm);
+        line-height: var(--leading-normal);
+        color: var(--text-secondary);
         flex-shrink: 0;
       }
 
@@ -117,8 +118,8 @@
       .xft-form-required::before {
         content: "*";
         margin-right: 2px;
-        color: var(--color-text-error-regular);
-        font-size: var(--font-size-regular);
+        color: var(--error-text);
+        font-size: var(--text-sm);
       }
 
       /* ── 控件包裹层 ── */
@@ -137,42 +138,42 @@
         width: 100%;
         height: var(--form-control-height);
         padding: 0 var(--form-control-padding-inline);
-        border: 1px solid var(--color-border-neutral);
+        border: 1px solid var(--border-default);
         border-radius: var(--form-control-radius);
-        background: var(--color-container-bg-neutral-bright);
-        color: var(--color-text-neutral-gray50);
-        font-size: var(--font-size-regular);
-        font-family: var(--font-family-primary);
-        line-height: var(--font-height-regular);
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-size: var(--text-sm);
+        font-family: var(--font-sans);
+        line-height: var(--leading-normal);
         outline: none;
         transition: border-color var(--motion-fast) var(--ease-standard);
       }
 
       .xft-form-input::placeholder {
-        color: var(--color-text-neutral-gray10);
+        color: var(--text-disabled);
       }
 
       .xft-form-input:hover {
-        border-color: var(--color-border-accent-regular-hover);
+        border-color: var(--accent-border-hover);
       }
 
       .xft-form-input:focus {
-        border-color: var(--color-border-accent-regular);
-        box-shadow: 0 0 0 2px var(--color-bg-accent-light);
+        border-color: var(--accent-border);
+        box-shadow: 0 0 0 2px var(--accent-bg);
       }
 
       .xft-form-input[disabled] {
-        background: var(--color-container-bg-neutral-gray);
-        color: var(--color-text-neutral-gray20);
+        background: var(--card-bg-muted);
+        color: var(--text-quaternary);
         cursor: not-allowed;
       }
 
       .xft-form-input.is-error {
-        border-color: var(--color-border-error-regular);
+        border-color: var(--error-border);
       }
 
       .xft-form-input.is-error:focus {
-        box-shadow: 0 0 0 2px var(--color-bg-error-light);
+        box-shadow: 0 0 0 2px var(--error-bg);
       }
 
       /* select 近似 input */
@@ -183,12 +184,12 @@
         width: 100%;
         height: var(--form-control-height);
         padding: 0 var(--form-control-padding-inline);
-        border: 1px solid var(--color-border-neutral);
+        border: 1px solid var(--border-default);
         border-radius: var(--form-control-radius);
-        background: var(--color-container-bg-neutral-bright);
-        color: var(--color-text-neutral-gray50);
-        font-size: var(--font-size-regular);
-        font-family: var(--font-family-primary);
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-size: var(--text-sm);
+        font-family: var(--font-sans);
         cursor: pointer;
       }
 
@@ -198,7 +199,7 @@
         height: 0;
         border-left: 5px solid transparent;
         border-right: 5px solid transparent;
-        border-top: 6px solid var(--color-text-neutral-gray30);
+        border-top: 6px solid var(--text-tertiary);
       }
 
       /* textarea 变体 */
@@ -206,14 +207,14 @@
         display: inline-flex;
         width: 100%;
         min-height: 64px;
-        padding: var(--spacing-2) var(--form-control-padding-inline);
-        border: 1px solid var(--color-border-neutral);
+        padding: var(--space-2) var(--form-control-padding-inline);
+        border: 1px solid var(--border-default);
         border-radius: var(--form-control-radius);
-        background: var(--color-container-bg-neutral-bright);
-        color: var(--color-text-neutral-gray50);
-        font-size: var(--font-size-regular);
-        font-family: var(--font-family-primary);
-        line-height: var(--font-height-regular);
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-size: var(--text-sm);
+        font-family: var(--font-sans);
+        line-height: var(--leading-normal);
         outline: none;
         resize: vertical;
       }
@@ -221,28 +222,28 @@
       /* ── 帮助信息 ── */
       .xft-form-help {
         margin: 0;
-        font-size: var(--font-size-small);
-        line-height: var(--font-height-regular);
-        color: var(--color-text-neutral-gray20);
+        font-size: var(--text-xs);
+        line-height: var(--leading-normal);
+        color: var(--text-quaternary);
       }
 
       /* ── 错误信息 ── */
       .xft-form-error {
         margin: 0;
-        font-size: var(--font-size-small);
-        line-height: var(--font-height-regular);
-        color: var(--color-text-error-regular);
+        font-size: var(--text-xs);
+        line-height: var(--leading-normal);
+        color: var(--error-text);
       }
 
       /* ── 表单动作区 ── */
       .xft-form-actions {
         display: flex;
         align-items: center;
-        gap: var(--spacing-2);
+        gap: var(--space-2);
       }
 
       .xft-form-horizontal .xft-form-actions {
-        padding-left: calc(var(--form-label-width) + var(--spacing-3));
+        padding-left: calc(var(--form-label-width) + var(--space-3));
       }
 
       /* ── 按钮 ── */
@@ -252,35 +253,38 @@
         justify-content: center;
         height: var(--form-control-height);
         padding: 0 14px;
-        border: 1px solid var(--color-border-neutral);
+        border: 1px solid var(--border-default);
         border-radius: var(--form-control-radius);
-        background: var(--color-container-bg-neutral-bright);
-        color: var(--color-text-neutral-gray40);
-        font-size: var(--font-size-regular);
-        font-weight: var(--font-weight-regular);
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-regular);
         cursor: pointer;
         white-space: nowrap;
       }
 
       .xft-btn-primary {
-        border-color: var(--color-border-accent-regular);
-        background: var(--color-bg-accent-regular);
-        color: var(--color-text-neutral-inverse50);
+        border-color: var(--accent-border);
+        background: var(--accent);
+        color: var(--text-on-dark);
       }
 
       /* ── 分区标题 ── */
       .xft-form-section-title {
-        margin: var(--spacing-2) 0 0;
-        padding-bottom: var(--spacing-3);
-        border-bottom: 1px solid var(--color-divider-neutral);
-        font-size: var(--font-size-heading-5);
-        font-weight: var(--font-weight-bold);
-        line-height: var(--font-height-tight);
+        margin: var(--space-2) 0 0;
+        padding-bottom: var(--space-3);
+        border-bottom: 1px solid var(--border-divider);
+        font-size: var(--text-h5);
+        font-weight: var(--weight-bold);
+        line-height: var(--leading-tight);
       }
+      /* /FROZEN */
     </style>
   </head>
   <body>
+    <!-- FROZEN: 组件外层容器结构 -->
     <main class="demo-page">
+      <!-- EDITABLE: 表单字段名称、数量、类型、placeholder -->
 
       <!-- ═══════════ 水平表单（B 端最常用） ═══════════ -->
       <section class="demo-card">
@@ -458,6 +462,8 @@
         </div>
       </section>
 
+      <!-- /EDITABLE -->
     </main>
+    <!-- /FROZEN -->
   </body>
 </html>

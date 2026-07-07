@@ -69,24 +69,52 @@ header -> summary -> detail sections -> footer or secondary actions
 ## 7. HTML Skeleton
 
 ```html
+<!-- EDITABLE: 区域组合 - 按需求裁剪区域是否出现、调整区域顺序 -->
 <div class="xftv0-layout xftv0-layout-detail-reading">
-  <section data-region="header">
-    <!-- PAGE_HEADER_BLOCK -->
-  </section>
+  <!-- Surface 1：摘要信息 -->
+  <div class="xftv0-surface">
+    <div class="xftv0-wrapper">
+      <section data-region="header">
+        <!-- EDITABLE: 此处使用 references/blocks/page-header.html -->
+      </section>
 
-  <section data-region="summary">
-    <!-- SUMMARY_SECTION_BLOCK -->
-  </section>
+      <section data-region="summary">
+        <!-- EDITABLE: 此处使用 references/blocks/detail-section.html 或专用摘要 block -->
+      </section>
+    </div>
+  </div>
 
-  <section data-region="detail-sections">
-    <!-- DETAIL_SECTION_BLOCK -->
-  </section>
+  <!-- Surface 2：详情内容 -->
+  <div class="xftv0-surface">
+    <section data-region="detail-sections">
+      <!-- EDITABLE: 此处使用 references/blocks/detail-section.html -->
+    </section>
+  </div>
 
-  <section data-region="secondary-actions">
-    <!-- SECONDARY_ACTIONS_BLOCK -->
-  </section>
+  <!-- Surface 3（可选）：底部操作 -->
+  <div class="xftv0-surface">
+    <section data-region="secondary-actions">
+      <!-- EDITABLE: 此处使用 references/blocks/footer-actions.html -->
+    </section>
+  </div>
 </div>
+<!-- /EDITABLE -->
 ```
+
+## 7.1 Composition
+
+默认包裹策略：
+
+- Surface 1 包裹 header + summary：摘要与标题是"身份 + 概览"的逻辑组。
+- Surface 2 包裹 detail-sections：详情内容是独立阅读区。
+- Surface 3 包裹 secondary-actions（可选）：底部操作独立成卡，避免与详情内容视觉混合。
+- 若底部操作只有一两个按钮，可省略 Surface 3，将操作并入 Surface 2 底部。
+
+裁剪规则：
+
+- summary 极少时，可并入 Surface 2 的第一个 detail-section。
+- 无底部操作时，省略 Surface 3。
+- detail-sections 较多时，可在 Surface 2 内部使用 Divider 分隔各 section（不创建新 Surface）。
 
 ## 8. Checklist
 

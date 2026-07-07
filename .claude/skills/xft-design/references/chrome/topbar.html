@@ -3,6 +3,7 @@
   data-disclosure-root
   aria-label="顶部导航"
 >
+  <!-- FROZEN: 顶部导航样式和容器结构 -->
   <style>
     .xftv0-topbar {
       --xftv0-topbar-height: 48px;
@@ -177,6 +178,8 @@
       </svg>
     </button>
     <div class="xftv0-topbar-divider"></div>
+    <!-- /FROZEN -->
+    <!-- EDITABLE: 应用导航 - 按业务需求配置导航入口 -->
     <div data-slot="topbar_app_nav_slot">
       <button class="xftv0-topbar-chip" type="button">
         <svg class="xftv0-topbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -188,6 +191,8 @@
         <span class="xftv0-topbar-chip-label">应用中心</span>
       </button>
     </div>
+    <!-- /EDITABLE -->
+    <!-- FROZEN: 顶部导航样式和容器结构 -->
   </div>
 
   <div class="xftv0-topbar-center">
@@ -215,6 +220,8 @@
       </svg>
     </button>
     <div class="xftv0-topbar-divider"></div>
+    <!-- /FROZEN -->
+    <!-- EDITABLE: 用户信息 - 用户名和头像按实际用户展示 -->
     <button class="xftv0-topbar-user" type="button" data-disclosure-trigger data-disclosure-id="topbar-user" aria-expanded="false">
       <span class="xftv0-topbar-user-avatar">用</span>
       <span class="xftv0-topbar-user-name">用户名</span>
@@ -222,6 +229,9 @@
         <path d="m6 9 6 6 6-6" />
       </svg>
     </button>
+    <!-- /EDITABLE -->
+    <!-- FROZEN: 顶部导航样式和容器结构 -->
   </div>
 
+  <!-- /FROZEN -->
 </header>
