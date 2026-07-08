@@ -43,10 +43,9 @@
 
 ## 组件层底线
 
-- `summary.md` 只保留组件定位、默认结论、改写边界与关联规则。
+- `references/asset-catalog.md` 统一保留组件定位、默认结论、改写边界与关联规则。
 - `component.html` 统一承接组件真实默认实现，包括结构、样式、状态与已支持轻交互。
-- 不允许把具体实现细节重新堆回 `summary.md`。
-- 不允许在 `summary.md` 与 `component.html` 双写同一实现信息。
+- 不允许在 `asset-catalog.md` 与 `component.html` 双写同一实现信息。
 
 ## 生成底线
 

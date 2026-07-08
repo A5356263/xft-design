@@ -32,7 +32,7 @@
 
 控件实现基线来自：
 
-- `references/components/ant/*/summary.md`（快速判定尺寸档位、间距、状态层级）
+- `references/asset-catalog.md`（快速判定组件定位、尺寸档位、改写边界）
 - `references/components/ant/*/component.html`（继承真实 HTML/CSS 写法）
 - `runtime/`（继承真实交互契约）
 - `design-systems/`（继承 token 与视觉边界）

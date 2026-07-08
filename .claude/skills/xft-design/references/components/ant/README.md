@@ -21,9 +21,10 @@
 
 每个组件目录下包含：
 
-- `summary.md` — 组件定位、尺寸档位、间距、字号字重、状态、适用场景等 10 个固定字段
 - `component.html` — 基础形态 / 尺寸档位 / 状态 / 高频变体四个 section，CSS 优先引用 token
 - `images/` — 可选截图目录
+
+组件定位、改写边界、尺寸档位等摘要信息已统一收入 `references/asset-catalog.md`。
 
 ## 基线原则
 

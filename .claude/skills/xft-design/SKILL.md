@@ -1,6 +1,6 @@
 ---
 name: xft-design
-version: "15"
+version: "16"
 description: 基于页面组织规则、区域职责规则、稳定参考资产与设计系统，直接生成企业 B 端 HTML 高保真原型。
 ---
 
@@ -41,6 +41,48 @@ description: 基于页面组织规则、区域职责规则、稳定参考资产�
 - `design-systems/` 提供视觉基线。
 - `runtime/` 负责公共轻交互。
 - 页面本地 JavaScript 只负责当前页面确定性业务状态。
+
+## 执行模式：复制后修改
+
+本技能的核心工作方式是**复制后修改**，不是参考后重写。
+
+**正确做法（复制后修改）：**
+1. 读取资产代码 → 原样写入输出文件，一个字符都不改
+2. 在输出文件中找到 `<!-- EDITABLE -->` 区域
+3. 只在 EDITABLE 区域内做需求相关的内容替换
+4. FROZEN 区域保持与资产原文完全一致
+
+```html
+<!-- 输出文件中的 FROZEN 区域必须与资产原文逐字符一致 -->
+<style>
+  .xftv0-surface {
+    background: var(--card-bg);        /* ← 与资产原文一致 */
+    border: 1px solid var(--border-default);  /* ← 与资产原文一致 */
+    border-radius: var(--radius-lg);   /* ← 与资产原文一致 */
+    padding: var(--space-6);           /* ← 与资产原文一致 */
+  }
+</style>
+```
+
+**错误做法（参考后重写）——严禁：**
+- 读完资产代码后，自己写一套"类似但不同"的 CSS
+- 把 `var(--card-bg)` 改成 `#ffffff` 或 `var(--color-container-bg-neutral-bright)`
+- 把 `var(--space-6)` 改成 `24px` 或 `var(--spacing-6)`
+- 把 `var(--radius-lg)` 改成 `12px` 或 `8px`
+- 自创 class 名（如 `.my-card`、`.content-area`）代替资产 class
+- 以"看起来更好"或"适配需求"为由修改 FROZEN 区域的 CSS 属性值
+
+```html
+<!-- ❌ 错误示例：AI 自己重写了一套，没有复制资产 -->
+<style>
+  .my-card {
+    background: #ffffff;          /* ← 硬编码，没用 token */
+    padding: 20px;                /* ← 自创间距，没用 token */
+    border-radius: 8px;           /* ← 自创圆角，没用 token */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);  /* ← 自创阴影 */
+  }
+</style>
+```
 
 ## 工作流
 
@@ -97,7 +139,7 @@ description: 基于页面组织规则、区域职责规则、稳定参考资产�
 1. 对应的 `references/layouts/` 文件，获取主内容区骨架和资产映射关系。
 2. 若未使用预组装文件：`references/shells/` → `references/chrome/` 获取页面壳和框架级界面块。
 3. 对应的 `references/blocks/` 文件，获取业务区域块代码。
-4. 对应的 `references/components/ant/` 文件（先 summary.md 判断适用性，再 component.html 获取实现代码）。
+4. 先读取 `references/asset-catalog.md` 了解全部可用资产。再读取对应的 `references/components/ant/` 下 component.html 获取实现代码。
 5. `design-systems/` 下相关文件，获取 token 和视觉边界。
 6. `runtime/README.md`，获取可用交互契约。
 
@@ -105,32 +147,75 @@ description: 基于页面组织规则、区域职责规则、稳定参考资产�
 
 ### Step 4：生成 HTML
 
-**强制程序：复制后修改，不是参考后重写。**
+对每个待生成界面对象，分两个阶段执行。**两个阶段不可合并、不可跳过、不可交叉执行。**
 
-对每个待生成界面对象，按以下顺序生成：
+---
 
-1. **复制**：将匹配到的资产代码原样写入输出文件。包括 `<style>` 内容、HTML 结构、`<script>` 内容。不做任何修改。
-2. **定位**：在输出文件中找到 `<!-- EDITABLE -->` 标记的区域。
-3. **替换**：只在 EDITABLE 区域内，按需求做内容替换（改字段名称、字段数量、文案、数据行等）。
-4. **冻结确认**：`<!-- FROZEN -->` 区域内的代码不做任何修改。
-5. **合成**：按当前 layout 骨架的 Composition 规则，用 `.xftv0-surface` 包裹区域组，用 `.xftv0-wrapper` 控制内部间距。参照 `design-systems/token-recipes.md` 确认所有间距、颜色、圆角、阴影使用 token。
-6. **全局去重**：扫描同一可视视窗内的所有主按钮（`.xft-btn-primary`、`.btn-primary`、`.xftv0-button-primary`）。只保留 1 个 primary，其余去掉 primary class 降为默认按钮。优先级：弹窗确认按钮 > action-bar 主操作 > filter 查询按钮。
+#### Phase A — 纯搬运
 
-约束：
+**目标：把匹配到的资产代码原样写入输出文件。不思考、不判断、不改任何一个字符。**
 
-**资产内部（FROZEN/EDITABLE 区域内）：**
+对 Step 3 确定的资产清单中的每个文件，执行以下操作：
 
-- 不新增 CSS 规则，除非需求明确要求了资产中不存在的结构。
-- 不修改已有 CSS 的属性值（颜色、间距、尺寸、圆角、阴影等）。
-- 不添加资产中不存在的装饰性元素（图标、分隔线、背景色块等）。
-- 不以"看起来更好"为由重写任何 FROZEN 区域的代码。
+1. 读取资产文件的全部代码（`<style>` + HTML + `<script>`）。
+2. 将代码原样写入输出文件。不做任何修改——不改 class 名、不改属性值、不改注释、不调整格式。
+3. 包括 FROZEN 区域和 EDITABLE 区域全部原样写入。EDITABLE 区域中的示例内容也原样写入，Phase B 再替换。
+
+一口气搬完清单中所有资产，中间不停顿、不逐个验证。FROZEN 完整性统一在 Phase B 结束后由 Loop 3 兜底。
+
+**补搬**：Phase B 合成时如果发现需要额外资产（如合成到一半才确定需要某个 modal），允许暂停 Phase B → 复制该资产到输出文件 → 继续 Phase B。这是受控的例外，不是打破 Phase 分离。
+
+---
+
+#### Phase B — 定向修改
+
+**目标：只在 EDITABLE 区域内做需求相关的内容替换。FROZEN 区域碰都不碰。**
+
+1. 在输出文件中定位所有 `<!-- EDITABLE -->` 区域。
+2. 在 EDITABLE 区域内，按需求做内容替换：改字段名称、字段数量、文案、数据行等。
+3. 按当前 layout 骨架的 Composition 规则，在资产之间用 `.xftv0-surface` 包裹区域组，用 `.xftv0-wrapper` 控制内部间距。合成层的所有样式必须使用 `design-systems/token-recipes.md` 中的 token。
+4. 扫描同一可视视窗内的所有主按钮（`.xft-btn-primary`、`.btn-primary`、`.xftv0-button-primary`）。只保留 1 个 primary，其余去掉 primary class 降为默认按钮。优先级：弹窗确认按钮 > action-bar 主操作 > filter 查询按钮。
+
+> **Loop 2 — Token 合规扫描**
+>
+> Phase B 完成后，全页面扫描合成层和 EDITABLE 区域的 CSS：
+> 1. 检查是否存在硬编码颜色值（如 `#fff`、`#333`、`rgba(0,0,0,...)`）。
+> 2. 检查是否存在硬编码间距值（如 `16px`、`20px`、`24px`）。
+> 3. 检查是否存在硬编码圆角值（如 `8px`、`6px`）。
+> 4. 发现硬编码值 → 替换为对应的 token 变量（查 `design-systems/token-recipes.md`）。
+> 5. 通过标准：合成层和 EDITABLE 区域零硬编码值。
+>
+> **硬规则**：FROZEN 标记内的内容不扫描、不修改。即使 FROZEN 内存在硬编码值也跳过（FROZEN 的 token 合规由资产原文保证，不由 Loop 2 负责）。
+>
+> **迭代上限**：最多 2 轮。第 2 轮仍有硬编码值 → 停下来在输出文件末尾标注 `<!-- TOKEN_CHECK: 未通过，剩余问题 [列出] -->`，不继续循环。
+
+> **Loop 3 — FROZEN 完整性回验**
+>
+> Token 合规扫描完成后，重新验证所有 FROZEN 区域。**验证方式：重新生成，不是对比。**
+> 1. 重新读取每个资产的原文。
+> 2. 以 FROZEN 标记为完整单位，将输出文件中对应的 FROZEN 区域**整体重新输出一次**（从资产原文重新生成该 FROZEN 块的全部内容，覆盖输出文件中的对应位置）。
+> 3. 替换时只替换 FROZEN 标记之间的内容，不动 EDITABLE 标记之间的内容。
+> 4. 最多迭代 2 轮。第 2 轮仍有问题 → 停下来标注 `<!-- FROZEN_CHECK: 未通过，受影响资产 [列出] -->`，不继续循环。
+>
+> 此 Loop 防止 Phase B 修改 EDITABLE 区域时"顺手"改了 FROZEN 代码。采用"重新输出"而非"对比差异"，因为 LLM 的生成任务比判别任务更可靠。
+
+---
+
+#### 约束
+
+**FROZEN 区域（Phase A 和 Phase B 均不可修改）：**
+
+- 不新增 CSS 规则。
+- 不修改已有 CSS 的属性值。
+- 不添加装饰性元素。
+- 不以"看起来更好"或"适配需求"为由修改任何 FROZEN 区域的代码。
 
 **合成层（资产之间的包裹和组合）：**
 
-- 必须按当前 layout 骨架的 Section 7.1 Composition 规则，使用 `.xftv0-surface` 包裹区域组。
+- 必须按当前 layout 骨架的 Composition 规则，使用 `.xftv0-surface` 包裹区域组。
 - 合成层的所有样式必须使用 `design-systems/` 的 token，禁止硬编码值。
-- 合成层禁止自创 CSS class（使用 `.xftv0-surface`、`.xftv0-surface--nested`、`.xftv0-wrapper` 或 `design-systems/token-recipes.md` 中定义的 token）。
-- 合成层禁止添加装饰性元素（渐变、玻璃拟态、超大圆角、装饰图标等）。
+- 合成层禁止自创 CSS class（使用 `.xftv0-surface`、`.xftv0-surface--nested`、`.xftv0-wrapper`）。
+- 合成层禁止添加装饰性元素。
 
 **全局：**
 
@@ -139,7 +224,17 @@ description: 基于页面组织规则、区域职责规则、稳定参考资产�
 - 最终产物统一输出到项目根目录 `outout/`。
 - 全页面禁止自创 CSS class。有资产的区域用资产 class；无资产的区域优先复用 overlay / component 已有的 class（如 `.xftv0-inline-note`、`.xftv0-checkbox-group`、`.xftv0-tag-row`、`.xft-btn`、`.xft-tag`），配合 token inline style 组织内容。仅在已有 class 确实无法覆盖时允许新建，新建 class 必须使用 token 变量。
 
-若某个区域无匹配资产：按 `rules/page-structure.md` 的区域规则 + `design-systems/` 的 token 体系直接生成。此情况下不受 EDITABLE/FROZEN 约束（因为没有资产可继承），但必须优先复用当前页面已加载的 overlay / component class（如 `.xftv0-inline-note`、`.xftv0-checkbox-group`、`.xft-btn`、`.xft-tag`），不足时才允许新建 class。新建 class 必须使用 token 变量，禁止硬编码值。
+**无匹配资产的区域：**
+
+按 `rules/page-structure.md` 的区域规则 + `design-systems/` 的 token 体系直接生成。此情况下不受 EDITABLE/FROZEN 约束（因为没有资产可继承），但必须优先复用当前页面已加载的 overlay / component class，不足时才允许新建 class。新建 class 必须使用 token 变量，禁止硬编码值。
+
+**Loop 不覆盖的内容：**
+
+- **页面好不好看**：Loop 2 只检查 token 是否使用了变量，不检查视觉节奏、间距韵律、层级关系是否合理。Loop 3 只检查 FROZEN 代码是否与原文一致，不检查布局是否正确。页面好不好看取决于 Phase B 的合成质量——即 AI 对 layout Composition 规则的执行程度，不取决于 Loop 的检查结果。
+- **交互有没有乱写**：当前技能生成静态 HTML，交互行为由 runtime 层处理。Loop 不验证交互是否正确。如果 AI 在 EDITABLE 区域改了控件结构导致交互异常，应通过 rules/ 和组件资产中的 data-* 属性约定来约束，不通过 Loop 兜底。
+- **内容是否匹配需求**：AI 是否正确理解了 PRD、是否选了合适的资产、是否组织了正确的信息架构——这些是推理层面的事，Loop 不检查。
+
+**Loop 的真正价值**：确保 FROZEN 代码不被篡改 + 确保合成层不出现硬编码值。这两件事是机械可判定的，所以用 Loop 兜底。其余维度靠规则本身的完整度和 AI 的推理能力。
 
 ### Step 5：交互接入
 
@@ -332,7 +427,7 @@ description: 基于页面组织规则、区域职责规则、稳定参考资产�
 6. `references/shells/` 下匹配的文件
 7. `references/chrome/` 下匹配的文件
 8. `references/blocks/` 下匹配的文件
-9. `references/components/ant/` 下匹配的组件（先 summary.md 再 component.html）
+9. `references/asset-catalog.md`（**资产目录，了解全部可用资产**）→ 匹配的 `references/components/ant/` 下 component.html
 10. `design-systems/token-recipes.md`（**合成层 token 配方，生成时直接查表**）
 11. `design-systems/` 下其他相关文件
 12. `runtime/README.md`
